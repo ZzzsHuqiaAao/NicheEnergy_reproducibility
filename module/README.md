@@ -40,14 +40,4 @@ This command exports 31 PDFs (Figures 2–6 and Supplementary Figures S1–S26),
 
 ## Training and scoring
 
-For training new models from processed study inputs and scoring embeddings, see the [training notebooks](../benchmarking/), [dataset configurations](../model/benchmarking/configs/), [environment setup](../model/benchmarking/environments/README.md), [input specifications](../model/benchmarking/data/README.md), [comparator drivers](../model/benchmarking/comparators/README.md), and [scoring notebooks](../benchmark_metrics/).
-
-### NicheEnergy RNA configurations
-
-| Dataset | Batch size | Spatial neighbors | Niche KL weight | Dirichlet weight |
-|---|---:|---:|---:|---:|
-| MTG, STG | 512 | 40 | 0.01 | 3.0 |
-| Mouse whole brain | 500 | 40 | 0.10 | 2.0 |
-| CosMx lymph node | 500 | 10 | 0.10 | 2.0 |
-
-Full-cohort CRC CODEX protein training follows the three-stage procedure implemented in [model/crc.py](../model/crc.py) using the public `nicheenergy` package (`pip install nicheenergy`, Python 3.10) together with the protein likelihood and two-hop aligned context modules in `module/`.
+For training new models from processed study inputs and scoring embeddings, see the [training notebooks](../benchmarking/), [dataset configurations](../model/benchmarking/configs/), [environment setup](../model/benchmarking/environments/README.md), [input specifications](../model/benchmarking/data/README.md), [comparator drivers](../model/benchmarking/comparators/README.md), and [scoring notebooks](../benchmark_metrics/). Full-cohort CRC CODEX protein training follows the three-stage procedure implemented in [model/crc.py](../model/crc.py) using the public `nicheenergy` package (`pip install nicheenergy`, Python 3.10) together with the protein likelihood and two-hop aligned context modules in `module/`.
