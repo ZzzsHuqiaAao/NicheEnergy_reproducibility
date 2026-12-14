@@ -2,7 +2,7 @@
   "GraphST": {
     "dataset": "CRC",
     "environment": "graphst",
-    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_graphst_joint.py",
+    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_graphst_joint.py",
     "arguments": [
       "--gpu",
       "{gpu}",
@@ -14,7 +14,7 @@
   "Stagate_harmony": {
     "dataset": "CRC",
     "environment": "stagate",
-    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_stagate_harmony.py",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_stagate_harmony.py",
     "arguments": [
       "--gpu",
       "{gpu}",
@@ -26,7 +26,7 @@
   "nsf": {
     "dataset": "STG",
     "environment": "nsf",
-    "script": "scripts/nsf_na_rerun_20261014/run.py",
+    "script": "scripts/nsf_na_rerun/run.py",
     "arguments": [
       "--phase",
       "train",
@@ -76,7 +76,7 @@
   "CellCharter": {
     "dataset": "CRC",
     "environment": "cellcharter",
-    "script": "scripts/benchmark_na_retrain_20261014/cellcharter/run.py",
+    "script": "scripts/benchmark_na_retrain/cellcharter/run.py",
     "arguments": [
       "--phase",
       "train",
@@ -98,7 +98,7 @@
   "DECIPHER": {
     "dataset": "CRC",
     "environment": "decipher",
-    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_decipher_joint.py",
+    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_decipher_joint.py",
     "arguments": [
       "--gpu",
       "{gpu}",
@@ -110,7 +110,7 @@
   "STARLING": {
     "dataset": "CRC",
     "environment": "starling",
-    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_starling.py",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_starling.py",
     "arguments": [
       "--gpu",
       "{gpu}",
@@ -122,7 +122,7 @@
   "spicemix/spicemix_crc": {
     "dataset": "CRC",
     "environment": "spicemix",
-    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_spicemix.py",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_spicemix.py",
     "arguments": [
       "--gpu",
       "{gpu}",

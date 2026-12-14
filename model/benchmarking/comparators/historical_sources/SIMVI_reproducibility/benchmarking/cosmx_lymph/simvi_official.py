@@ -1,18 +1,13 @@
-"""Re-run the SIMVI baseline on CosMx with the OFFICIAL SIMVI package.
-
-The earlier CosMx SIMVI baseline was emulated with our SIF codebase
-(SIMVI_xattn_protein: gat + permutation + no Dirichlet + no adversarial) and
-underperformed even scVI on cell-type preservation. WB/MTG instead used the
-official package at @WORKSPACE@/SIMVI. This script reruns
-CosMx SIMVI with that official package, matching the WB config exactly, so the
-SIMVI baseline is consistent across datasets. Saves simviofficial_{z,s}{i}.npy.
-Usage: python simvi_official.py --gpu 1
+"""SIMVI baseline on CosMx human lymph node using the upstream SIMVI package
+(@WORKSPACE@/SIMVI), matching the whole-brain configuration.
+Saves simviofficial_{z,s}{i}.npy.
+Usage: python simvi_official.py --gpu 0
 """
 import os, sys, gc, argparse
 ap = argparse.ArgumentParser(); ap.add_argument("--gpu", default="1"); ap.add_argument("--seeds", default="0-9")
 args = ap.parse_args()
 os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
-# official SIMVI first on the path (NOT SIMVI_xattn_protein)
+# Upstream SIMVI package path
 sys.path.insert(0, "@WORKSPACE@/SIMVI")
 sys.path.insert(0, "@WORKSPACE@/SIMVI_reproducibility/benchmarking/cosmx_lymph")
 import numpy as np, torch

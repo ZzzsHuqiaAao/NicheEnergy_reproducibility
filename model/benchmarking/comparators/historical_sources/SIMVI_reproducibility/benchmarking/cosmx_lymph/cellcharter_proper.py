@@ -73,7 +73,7 @@ def main():
 
     adata = load_cosmx_counts()
 
-    # Build spatial KNN graph (same parameters as SIF)
+    # Build spatial KNN graph (same parameters as NicheEnergy)
     SimVI.setup_anndata(adata, batch_key="batch")
     edge_index, _ = SimVI.extract_edge_index_and_distance(
         adata, n_neighbors=10, batch_key="batch", spatial_key="spatial", method="knn")

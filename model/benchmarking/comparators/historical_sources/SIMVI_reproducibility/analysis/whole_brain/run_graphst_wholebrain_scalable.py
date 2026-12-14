@@ -43,7 +43,7 @@ H5AD = (
     / "SIMVI_reproducibility/datasets/whole_brain_merfish/"
     "MERFISH_animal2_subset_fig25_35_37_sif_full.h5ad"
 )
-OUT = ROOT / "results/wholebrain_fine_ccf_20260824/graphst"
+OUT = ROOT / "results/wholebrain_fine_ccf/graphst"
 OUT.mkdir(parents=True, exist_ok=True)
 
 

@@ -82,7 +82,7 @@
       "source": "SIMVI_reproducibility/analysis/whole_brain/run_graphst_wholebrain_scalable.py",
       "source_sha256": "352abe573b54f6342ba282e1bc7d3a9cb3347a818c28ba1ffa0e1ced304ae0cd",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/analysis/whole_brain/run_graphst_wholebrain_scalable.py",
-      "packaged_sha256": "c3c00fec33583b3a27ebadc107cdee7bea9629c681526354748bfd41cdb17e26",
+      "packaged_sha256": "700e59669d7d8777857dac702873e0992a906d944ef2ce89517acf227afcb191",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
@@ -96,7 +96,7 @@
       "source": "SIMVI_reproducibility/benchmarking/cosmx_lymph/cellcharter_proper.py",
       "source_sha256": "f6a32b4ac04fbafce1fc9c06d7efb85fc77d5481a474f5b05bbc0906286979c9",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/cosmx_lymph/cellcharter_proper.py",
-      "packaged_sha256": "3f55387748521b72f2f9b9d1e4b78cd18b15d91280cd910dc9d0bd1380912c6b",
+      "packaged_sha256": "c2eeb29e5c98fb3a8279dc18f116fe96c02ab6cf297684f037aba51ece2f9ab7",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
@@ -131,7 +131,7 @@
       "source": "SIMVI_reproducibility/benchmarking/cosmx_lymph/simvi_official.py",
       "source_sha256": "45b4ef6b820c3deb23e74fea7367542ba5a3930c68a318e98e94c895bea3e6c0",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/cosmx_lymph/simvi_official.py",
-      "packaged_sha256": "c154906f451dfa583bbfa29b5e170eb76ddc8e233c3bd4510afc3a49b5727cde",
+      "packaged_sha256": "9e59dd1a6eb5fccaea64aea57ca6e65a49c3f2f82a8b59506ee46042eaea4b79",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
@@ -145,104 +145,104 @@
       "source": "SIMVI_reproducibility/benchmarking/cosmx_lymph/stagate.py",
       "source_sha256": "ce4b10541121a8e4b49b2c2eb94c8db5c697b72243a657e1d433ea5746853ebd",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/cosmx_lymph/stagate.py",
-      "packaged_sha256": "d6f2d1e2d11bd4dbc98492169c8b931566e3772dcb16cffc1786c4300f2738f1",
+      "packaged_sha256": "13a96aa049e4fe57b3fc2838f36951b867ffe754c8d4276b738348741ab3202e",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/decipher_core_graph.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/decipher_core_graph.py",
       "source_sha256": "98f87cc5c094fc5adef6634aa00d6db78a358491b71c554169c2b536454289d7",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/decipher_core_graph.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement/decipher_core_graph.py",
       "packaged_sha256": "98f87cc5c094fc5adef6634aa00d6db78a358491b71c554169c2b536454289d7",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/graphst_sparse_joint.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/graphst_sparse_joint.py",
       "source_sha256": "3f3c5f284806176ac16480749721a87c20f3a22dfc5275f57cb29cabd0700168",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/graphst_sparse_joint.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement/graphst_sparse_joint.py",
       "packaged_sha256": "3f3c5f284806176ac16480749721a87c20f3a22dfc5275f57cb29cabd0700168",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_decipher_joint.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_decipher_joint.py",
       "source_sha256": "1c16e64b0da6d9d04e3d14c6c7e625f024c598cd46481161cadfab71645db9a1",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_decipher_joint.py",
-      "packaged_sha256": "1c16e64b0da6d9d04e3d14c6c7e625f024c598cd46481161cadfab71645db9a1",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_decipher_joint.py",
+      "packaged_sha256": "22ca2ad0bbc6a4352eca91852b49fca1a0f029cd6e34396e5fc4a22265ae5f95",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_graphst_joint.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_graphst_joint.py",
       "source_sha256": "fa3cfd3e5761347d341055f7d91329eadc3e88745d79cdfd84c9f16f062c1522",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_graphst_joint.py",
-      "packaged_sha256": "884edf69a472c2d4c29b80f90edbdc175f6a450c0c7fca86d1308eb6556572a3",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_allcore_refinement/run_graphst_joint.py",
+      "packaged_sha256": "25f9dfa343f0d9d8e10c03d6a56fd1a4c771b1dad3fbb60d66869904ce812cd4",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/benchmark_definitions.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/benchmark_definitions.py",
       "source_sha256": "083b827a3febf3afcc2cb0ab1b588a6615c4d0b0fdcdbc84a811d9b70980b1f5",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/benchmark_definitions.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/benchmark_definitions.py",
       "packaged_sha256": "083b827a3febf3afcc2cb0ab1b588a6615c4d0b0fdcdbc84a811d9b70980b1f5",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/common.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/common.py",
       "source_sha256": "d896e4046ef07f8c6395ac7a11247790f9b1906c535ee3dda246f86f548d16d3",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/common.py",
-      "packaged_sha256": "16cd36a6f0c71ad2a64d2626803c219ce01349182be1f7422e314045766e5d84",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/common.py",
+      "packaged_sha256": "e8ba212abf0d337e4072dbcfc7a4425e760df2ae74d1af1443f1d527dd089f0b",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/prepare_eval_sets.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/prepare_eval_sets.py",
       "source_sha256": "8cb66e6fbd326683aa3dd8ea7d3245b9e4fa0070666f6a7132e4d4cac81b0da0",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/prepare_eval_sets.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/prepare_eval_sets.py",
       "packaged_sha256": "8cb66e6fbd326683aa3dd8ea7d3245b9e4fa0070666f6a7132e4d4cac81b0da0",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/prepare_input.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/prepare_input.py",
       "source_sha256": "d477a363e4083a5eecd75df4f3fd9df0fab62d102cd329c99cc608195fb72796",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/prepare_input.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/prepare_input.py",
       "packaged_sha256": "d477a363e4083a5eecd75df4f3fd9df0fab62d102cd329c99cc608195fb72796",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_decipher.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_decipher.py",
       "source_sha256": "a9619ce2358bf4de16935bb9fb427ba070713e5f65d6b0999643941f9d803677",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_decipher.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_decipher.py",
       "packaged_sha256": "a9619ce2358bf4de16935bb9fb427ba070713e5f65d6b0999643941f9d803677",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_scvi_harmony_cellcharter.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_scvi_harmony_cellcharter.py",
       "source_sha256": "ea642fab83d4beb722aeb78f9d6319b46fe8425e3dd5976a82d2356f5ea865ea",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_scvi_harmony_cellcharter.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_scvi_harmony_cellcharter.py",
       "packaged_sha256": "ea642fab83d4beb722aeb78f9d6319b46fe8425e3dd5976a82d2356f5ea865ea",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_simvi.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_simvi.py",
       "source_sha256": "80a0fa94c1ac4a74f3ed40b0f41ac4c999f163cbdcb3271e6191bae0c98c2dab",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_simvi.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_simvi.py",
       "packaged_sha256": "101cc8eab5885f344ff5748692165e832afd3619058e030cda00a66f75006f55",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_spicemix.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_spicemix.py",
       "source_sha256": "2f057d56b50cd6cb39743817f1f2f82079c7353554092e8bd1d8c57703c4e1a9",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_spicemix.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_spicemix.py",
       "packaged_sha256": "2f057d56b50cd6cb39743817f1f2f82079c7353554092e8bd1d8c57703c4e1a9",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_stagate_harmony.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_stagate_harmony.py",
       "source_sha256": "97d9ae9739f5b6e955a4a3fc58ede4bc1f0fa21cb92ef9c694951227d4b379de",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_stagate_harmony.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_stagate_harmony.py",
       "packaged_sha256": "97d9ae9739f5b6e955a4a3fc58ede4bc1f0fa21cb92ef9c694951227d4b379de",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_starling.py",
+      "source": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_starling.py",
       "source_sha256": "568449cfb37348fb9a3bcb737a338f8135be0566122d8c7d1a5982bb6b78b2a7",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_starling.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/crc_codex_all_cores/run_starling.py",
       "packaged_sha256": "568449cfb37348fb9a3bcb737a338f8135be0566122d8c7d1a5982bb6b78b2a7",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
@@ -264,175 +264,175 @@
       "source": "SIMVI_reproducibility/benchmarking/run_stg_simvi_official.py",
       "source_sha256": "3c5cb845c6f411c58bc5a0e31dbdc65ba2456a71e8feb63f2b6167839d29f4a2",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/run_stg_simvi_official.py",
-      "packaged_sha256": "72a261712edc8087597999fa49b7fa8b6b8ed34bceb1078152d474e33952edf8",
+      "packaged_sha256": "b06f4fc1a578317f0d7188a1e6797c55e6f8d55cdac9483520b95789dc7ea589",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/__init__.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/__init__.py",
       "source_sha256": "e6fad3c3e72caade0dfdf049e2e3ee8bc42a57b64eb1d617525a20137db4581d",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/__init__.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/__init__.py",
       "packaged_sha256": "e6fad3c3e72caade0dfdf049e2e3ee8bc42a57b64eb1d617525a20137db4581d",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/benchmark_definitions.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/benchmark_definitions.py",
       "source_sha256": "b32e8816bb6a423d1debb087c2f8427cb74f31618d9effaa367fe632d8858af0",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/benchmark_definitions.py",
-      "packaged_sha256": "b32e8816bb6a423d1debb087c2f8427cb74f31618d9effaa367fe632d8858af0",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/benchmark_definitions.py",
+      "packaged_sha256": "229d7e27996bdd892d738825fbe86792c5f6f7e2d6b61181fe2646cd913b74af",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/common.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/common.py",
       "source_sha256": "9d2d5fd9b2378e3962117f862cf24932672a2fde5a4bb75590f277cef0164f4c",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/common.py",
-      "packaged_sha256": "9d2d5fd9b2378e3962117f862cf24932672a2fde5a4bb75590f277cef0164f4c",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/common.py",
+      "packaged_sha256": "c3b46188515b745c4c4df65f0f986dae0e7f6805fadc76a9e44714fca7b560f5",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/data_loader.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/data_loader.py",
       "source_sha256": "fd507010c7143f53479fc1ee040d368796768d4d8fbb43ba61a156f69453661c",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/data_loader.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/data_loader.py",
       "packaged_sha256": "fd507010c7143f53479fc1ee040d368796768d4d8fbb43ba61a156f69453661c",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_decipher.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_decipher.py",
       "source_sha256": "1525d1a068d786955880af431816fa435134786c83f5a630b55ad71c162a0e6a",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_decipher.py",
-      "packaged_sha256": "1525d1a068d786955880af431816fa435134786c83f5a630b55ad71c162a0e6a",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_decipher.py",
+      "packaged_sha256": "2a3d19c1efa508cb8e36f037590349e0cdc3016d0865334456593ec42dbb536f",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_graphst.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_graphst.py",
       "source_sha256": "9fcd5d16f39ef7740e3e98b73c5a5d21c5be8de72f90bd2f1677233d867bb1fb",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_graphst.py",
-      "packaged_sha256": "9fcd5d16f39ef7740e3e98b73c5a5d21c5be8de72f90bd2f1677233d867bb1fb",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_graphst.py",
+      "packaged_sha256": "1e45c6abb93d602a3cafb3c556d591d5b8bee910577bd12770d29587ea9839bd",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_nsf.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_nsf.py",
       "source_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_nsf.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_nsf.py",
       "packaged_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_scvi_harmony_cellcharter.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_scvi_harmony_cellcharter.py",
       "source_sha256": "933cd78d017c4b21b4a53f1780272f70a583ab85316d40f8e660007ec4e3322b",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_scvi_harmony_cellcharter.py",
-      "packaged_sha256": "933cd78d017c4b21b4a53f1780272f70a583ab85316d40f8e660007ec4e3322b",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_scvi_harmony_cellcharter.py",
+      "packaged_sha256": "12792e5fedf43efea30b50153fb0340110876b4ce15f86bd7d81f63408527fa7",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_simvi.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_simvi.py",
       "source_sha256": "8aa84eaba0dd55f355b1a5f3be63a332cacc084afa93c0ac43a87a6a18fb13a2",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_simvi.py",
-      "packaged_sha256": "8aa84eaba0dd55f355b1a5f3be63a332cacc084afa93c0ac43a87a6a18fb13a2",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_simvi.py",
+      "packaged_sha256": "4869996f429faa473f3f5ebac5f90a0f8c94588b1239aac56e9e96005ce952c4",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_spicemix.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_spicemix.py",
       "source_sha256": "8dcc3ac7e9fecf94bdb3ecf70025e8a59433ea3395d55800a5fc3d421291cdda",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_spicemix.py",
-      "packaged_sha256": "8dcc3ac7e9fecf94bdb3ecf70025e8a59433ea3395d55800a5fc3d421291cdda",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_spicemix.py",
+      "packaged_sha256": "f6adb50bb47a943cec88b06505178718333b8230d04bb9184e7e80c87bf2f3bb",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_stagate_harmony.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_stagate_harmony.py",
       "source_sha256": "abdf561bc49eadb70b093b5779a1442017352860b0fde9fa9f495b2267aef5fd",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_stagate_harmony.py",
-      "packaged_sha256": "abdf561bc49eadb70b093b5779a1442017352860b0fde9fa9f495b2267aef5fd",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_stagate_harmony.py",
+      "packaged_sha256": "2cff4da7bf680451040d51ea7ffaef5f1f89f50c9250c786d55f37617d896178",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_starling.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_starling.py",
       "source_sha256": "8e061d15d7fb48203eb522593a83cdbab93af4f2d301914031258dfbd47db5d5",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five_20260915/run_starling.py",
-      "packaged_sha256": "8e061d15d7fb48203eb522593a83cdbab93af4f2d301914031258dfbd47db5d5",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_starling.py",
+      "packaged_sha256": "4d619019001c3b6b49d07d799dc9109c370fd856be88be494f6342a533799b33",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/__init__.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/__init__.py",
       "source_sha256": "e6fad3c3e72caade0dfdf049e2e3ee8bc42a57b64eb1d617525a20137db4581d",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/__init__.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/__init__.py",
       "packaged_sha256": "e6fad3c3e72caade0dfdf049e2e3ee8bc42a57b64eb1d617525a20137db4581d",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/benchmark_definitions.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/benchmark_definitions.py",
       "source_sha256": "2838fd4104e3eeacdc5e08258e73892dacf60c22bde2b15930e562f7f204f5cf",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/benchmark_definitions.py",
-      "packaged_sha256": "2838fd4104e3eeacdc5e08258e73892dacf60c22bde2b15930e562f7f204f5cf",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/benchmark_definitions.py",
+      "packaged_sha256": "63bfae980ade4c71c85f89419aa5b125deafb9eccd71ef24c2af35344b80cffc",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/common.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/common.py",
       "source_sha256": "9d2d5fd9b2378e3962117f862cf24932672a2fde5a4bb75590f277cef0164f4c",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/common.py",
-      "packaged_sha256": "9d2d5fd9b2378e3962117f862cf24932672a2fde5a4bb75590f277cef0164f4c",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/common.py",
+      "packaged_sha256": "c3b46188515b745c4c4df65f0f986dae0e7f6805fadc76a9e44714fca7b560f5",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/data_loader.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/data_loader.py",
       "source_sha256": "fd507010c7143f53479fc1ee040d368796768d4d8fbb43ba61a156f69453661c",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/data_loader.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/data_loader.py",
       "packaged_sha256": "fd507010c7143f53479fc1ee040d368796768d4d8fbb43ba61a156f69453661c",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_decipher.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_decipher.py",
       "source_sha256": "1525d1a068d786955880af431816fa435134786c83f5a630b55ad71c162a0e6a",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_decipher.py",
-      "packaged_sha256": "1525d1a068d786955880af431816fa435134786c83f5a630b55ad71c162a0e6a",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_decipher.py",
+      "packaged_sha256": "2a3d19c1efa508cb8e36f037590349e0cdc3016d0865334456593ec42dbb536f",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_graphst.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_graphst.py",
       "source_sha256": "9fcd5d16f39ef7740e3e98b73c5a5d21c5be8de72f90bd2f1677233d867bb1fb",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_graphst.py",
-      "packaged_sha256": "9fcd5d16f39ef7740e3e98b73c5a5d21c5be8de72f90bd2f1677233d867bb1fb",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_graphst.py",
+      "packaged_sha256": "1e45c6abb93d602a3cafb3c556d591d5b8bee910577bd12770d29587ea9839bd",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_nsf.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_nsf.py",
       "source_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_nsf.py",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_nsf.py",
       "packaged_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_scvi_harmony_cellcharter.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_scvi_harmony_cellcharter.py",
       "source_sha256": "933cd78d017c4b21b4a53f1780272f70a583ab85316d40f8e660007ec4e3322b",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_scvi_harmony_cellcharter.py",
-      "packaged_sha256": "933cd78d017c4b21b4a53f1780272f70a583ab85316d40f8e660007ec4e3322b",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_scvi_harmony_cellcharter.py",
+      "packaged_sha256": "12792e5fedf43efea30b50153fb0340110876b4ce15f86bd7d81f63408527fa7",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_simvi.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_simvi.py",
       "source_sha256": "8aa84eaba0dd55f355b1a5f3be63a332cacc084afa93c0ac43a87a6a18fb13a2",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_simvi.py",
-      "packaged_sha256": "8aa84eaba0dd55f355b1a5f3be63a332cacc084afa93c0ac43a87a6a18fb13a2",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_simvi.py",
+      "packaged_sha256": "4869996f429faa473f3f5ebac5f90a0f8c94588b1239aac56e9e96005ce952c4",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_spicemix.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_spicemix.py",
       "source_sha256": "8dcc3ac7e9fecf94bdb3ecf70025e8a59433ea3395d55800a5fc3d421291cdda",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_spicemix.py",
-      "packaged_sha256": "8dcc3ac7e9fecf94bdb3ecf70025e8a59433ea3395d55800a5fc3d421291cdda",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_spicemix.py",
+      "packaged_sha256": "f6adb50bb47a943cec88b06505178718333b8230d04bb9184e7e80c87bf2f3bb",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_stagate_harmony.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_stagate_harmony.py",
       "source_sha256": "abdf561bc49eadb70b093b5779a1442017352860b0fde9fa9f495b2267aef5fd",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_stagate_harmony.py",
-      "packaged_sha256": "abdf561bc49eadb70b093b5779a1442017352860b0fde9fa9f495b2267aef5fd",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_stagate_harmony.py",
+      "packaged_sha256": "2cff4da7bf680451040d51ea7ffaef5f1f89f50c9250c786d55f37617d896178",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_starling.py",
+      "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_starling.py",
       "source_sha256": "8e061d15d7fb48203eb522593a83cdbab93af4f2d301914031258dfbd47db5d5",
-      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_idle_rerun_20260916/run_starling.py",
-      "packaged_sha256": "8e061d15d7fb48203eb522593a83cdbab93af4f2d301914031258dfbd47db5d5",
+      "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_starling.py",
+      "packaged_sha256": "4d619019001c3b6b49d07d799dc9109c370fd856be88be494f6342a533799b33",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
@@ -583,66 +583,66 @@
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/benchmark_additions_20261023/graphst_harmony/run.py",
+      "source": "scripts/benchmark_additions/graphst_harmony/run.py",
       "source_sha256": "417707332fb2e8e856e29e6d1accc8d28ea033c7318e73e4719b1ac35bf460e1",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_additions_20261023/graphst_harmony/run.py",
-      "packaged_sha256": "0889db2f4e2dd85de102065299f1e05a66e66636f10ce1866b112eb35c2aac2e",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_additions/graphst_harmony/run.py",
+      "packaged_sha256": "dbd3094d12bfa77cf8d1e61d610e96e886f129abee545b2ffcb880463ec999c4",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/benchmark_na_retrain_20261014/cellcharter/run.py",
+      "source": "scripts/benchmark_na_retrain/cellcharter/run.py",
       "source_sha256": "eaaa8cf29ea10bf1cf9f949f3703978f313e0a3f5d29626fe84693ff36ca2ef9",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain_20261014/cellcharter/run.py",
-      "packaged_sha256": "b71d5b931a08b6b909dda07f0c57a42e145e58e796350d0584f9176027b9e766",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/cellcharter/run.py",
+      "packaged_sha256": "ba6764a7635b7e776c9cc4613999c7b1d3aa00db1e705ccbeec8f53e64dac944",
       "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved."
     },
     {
-      "source": "scripts/benchmark_na_retrain_20261014/graphst/run.py",
+      "source": "scripts/benchmark_na_retrain/graphst/run.py",
       "source_sha256": "39c2f0f6e4723721da55c634426149f2e37c693bf8c09f84825dc14471437ab5",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain_20261014/graphst/run.py",
-      "packaged_sha256": "20b80087502c7e106bd151444db009223f8cf224465a57169fe2b2e1b1c9dded",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/graphst/run.py",
+      "packaged_sha256": "6f3d6c92b6f12bcc802986aba10251cd1e7440df6f065409d36b8c3387a8470e",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/benchmark_na_retrain_20261014/nsf_cosmx/run.py",
+      "source": "scripts/benchmark_na_retrain/nsf_cosmx/run.py",
       "source_sha256": "f6fceb2bf073ba8f7a0fc24daeb3dcac8f0cd8a55248609ede8b3ff5bc9f60a8",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain_20261014/nsf_cosmx/run.py",
-      "packaged_sha256": "373a3ca1c3a8027816b677cafb5cf8e0792b2be58864d1ee32ad61f67f4f6f53",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/nsf_cosmx/run.py",
+      "packaged_sha256": "69a450ac8b90ce306f93b3482ecc1cb15279f30a4e9d8232f45b5f878e39dbff",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/benchmark_na_retrain_20261014/spicemix/run.py",
+      "source": "scripts/benchmark_na_retrain/spicemix/run.py",
       "source_sha256": "2e25748e5d0e54f5f7a5cc9af38899dd9d9fa42d34a1d283a54d332afd19f4ab",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain_20261014/spicemix/run.py",
-      "packaged_sha256": "e057f5634f67c88a773bceb9fd1fbfb4d37280bf1c46a4dd900f94ee23afb816",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/spicemix/run.py",
+      "packaged_sha256": "7bcaf8bd6c59690ac90d28dca87274f57ee4f8e73259f64ffaae4d6999b10338",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/nsf_na_rerun_20261014/fetch_runtime_wheels.py",
+      "source": "scripts/nsf_na_rerun/fetch_runtime_wheels.py",
       "source_sha256": "6475af906706837aeb1b252f3e6a5db907582ed439951e27026bb452a0474d3f",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun_20261014/fetch_runtime_wheels.py",
-      "packaged_sha256": "ac99a6e259330ad5d8e87c59cfa0dfe821fca6c14bd2e9539ff9174f4f844707",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun/fetch_runtime_wheels.py",
+      "packaged_sha256": "b25f1277a630b83ce9a4c51f066fcc67dc1358c00d002be92f99d19c139d1ad5",
       "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
     },
     {
-      "source": "scripts/nsf_na_rerun_20261014/run.py",
+      "source": "scripts/nsf_na_rerun/run.py",
       "source_sha256": "8007aa4ca9f77e0e8c71ad6f65a3f161dcb48c2cd26f3aaa4c752e320b48d3d7",
-      "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun_20261014/run.py",
-      "packaged_sha256": "da238cc65cb4ad37120de34435940ac28734fac7f600eb45a0e32289736181a2",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun/run.py",
+      "packaged_sha256": "5ce8fce5b072f25a2ebaa55687c4b9a452e5b957283a472be68afa965dd5238d",
       "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved."
     },
     {
-      "source": "results/benchmark_na_retrain_20261014/cellcharter/PROTOCOL.md",
+      "source": "results/benchmark_na_retrain/cellcharter/PROTOCOL.md",
       "source_sha256": "1713b657e59f7ab955ce4e970ff8810a2589ed1762d90dfa240cacbe35555897",
-      "packaged": "benchmarking/comparators/historical_sources/results/benchmark_na_retrain_20261014/cellcharter/PROTOCOL.md",
-      "packaged_sha256": "1713b657e59f7ab955ce4e970ff8810a2589ed1762d90dfa240cacbe35555897",
+      "packaged": "benchmarking/comparators/historical_sources/results/benchmark_na_retrain/cellcharter/PROTOCOL.md",
+      "packaged_sha256": "52e21fd764f32c4952e198902c051e9861b6c6bb674194fc05f87a271a9b086d",
       "transform": "Original experiment protocol and environment snapshot with machine-path placeholders; historical resource restrictions describe the original run only."
     },
     {
-      "source": "results/benchmark_na_retrain_20261014/cellcharter/env-spec.json",
+      "source": "results/benchmark_na_retrain/cellcharter/env-spec.json",
       "source_sha256": "dcae90471c7366f36af2597bc6c0421e2960fd8bceee4fa6fbd0b6ff7a87b4b0",
-      "packaged": "benchmarking/comparators/historical_sources/results/benchmark_na_retrain_20261014/cellcharter/env-spec.json",
-      "packaged_sha256": "cc9fbcae3f57a39f349b4e73aac50989355a30959daf4dbd8a763b0747934f5b",
+      "packaged": "benchmarking/comparators/historical_sources/results/benchmark_na_retrain/cellcharter/env-spec.json",
+      "packaged_sha256": "12e71f8d45d6df92f27e6b6e94ef3dd86f1de0abfbd684b4a4aa987af2c1b708",
       "transform": "Original experiment protocol and environment snapshot with machine-path placeholders; historical resource restrictions describe the original run only."
     }
   ]

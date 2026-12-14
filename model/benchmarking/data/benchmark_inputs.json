@@ -92,7 +92,7 @@
           "role": "source",
           "sha256": "1e895f7829ac40925e52051dec6debb7785608989a06eeb18ea731823762f064",
           "bytes": 124822358,
-          "workspace_target": "SIMVI_reproducibility/Benchmarking_results/CRC_CODEX_all_cores_20260914/input/CRC_codex_valid_niche_all_140_cores.h5ad"
+          "workspace_target": "SIMVI_reproducibility/Benchmarking_results/CRC_CODEX_all_cores/input/CRC_codex_valid_niche_all_140_cores.h5ad"
         }
       ],
       "processed_deposit_url": null

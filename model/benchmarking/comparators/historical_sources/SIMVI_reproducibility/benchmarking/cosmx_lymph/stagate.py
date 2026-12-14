@@ -20,7 +20,7 @@ def main():
     sc.pp.normalize_total(adata)
     sc.pp.log1p(adata)
 
-    # Build spatial network using KNN (k=10, consistent with SIF graph)
+    # Build spatial network using KNN (k=10, consistent with NicheEnergy graph)
     STAGATE_pyG.Cal_Spatial_Net(adata, k_cutoff=10, model='KNN')
     STAGATE_pyG.Stats_Spatial_Net(adata)
     print("Spatial net built.")
