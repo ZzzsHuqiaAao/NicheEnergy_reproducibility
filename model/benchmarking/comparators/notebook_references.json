@@ -1,0 +1,44 @@
+[
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/GraphST.ipynb",
+    "local_source_sha256": "ce90de4b2aa0f190d88101b0a17e9815603c2bf729ba20f53fbe7485b8749188",
+    "cleaned_local_copy_sha256": "e067c23678ccb3f9476c0c93928763dc019ae09873d4fa8adba16a6782a3039b",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/GraphST.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  },
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/Stagate_harmony.ipynb",
+    "local_source_sha256": "65083af1042f3744cc3839f3ddc9f8c40a1d58c3cfed48859b1f1e9e8c3d3bf3",
+    "cleaned_local_copy_sha256": "bb7a816044a31c5fbb7f1d4ef6bfd6f53f559b3aa3acd040b235afef407ee88c",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/Stagate_harmony.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  },
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/cosmx_baselines.ipynb",
+    "local_source_sha256": "b25bc32d6072f73920b5bc7fc9efb84f55a4e9959de0001c16b62bb50a447837",
+    "cleaned_local_copy_sha256": "22b21472846d9e7b495d662435bc914c6ad2b4f43ae0fcc6106c3f0a20ce9e64",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/cosmx_baselines.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  },
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/nsf.ipynb",
+    "local_source_sha256": "b13fcde406f122f2523b0b9d87113df30f53710c5035c156040d313e8ec7a21a",
+    "cleaned_local_copy_sha256": "6f8228a17bc953fb5bc343bf4d61b63b3a31414cd18f65de9506c98388e8c632",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/nsf.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  },
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/simvi_baseline_mtg.ipynb",
+    "local_source_sha256": "91915cd56df973c4000e1254ecd2dd4cead4455b14478d716b3605c35aec9df9",
+    "cleaned_local_copy_sha256": "d3a9bdddd38ac9e6a3a8fc4fd2d70922019fd5c24046186032a7f84fe411f09e",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/simvi_baseline_mtg.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  },
+  {
+    "local_review_copy": "data/local/comparator_notebooks/SIMVI_reproducibility/benchmarking/simvi_baseline_stg.ipynb",
+    "local_source_sha256": "a6d115c6cc7e263853f7d26da6c6a9230c6ec57fc3bc03ce4b533dfbadc13086",
+    "cleaned_local_copy_sha256": "5ec50458f2d79d0fb24776e574df2522441d92c6065d8becb9c837198dd52ef1",
+    "upstream_reference": "https://github.com/MingzeDong/SIMVI_reproducibility/blob/b733a15261c6f4d7525919ae7f7c32071d73e8b7/benchmarking/simvi_baseline_stg.ipynb",
+    "distribution_status": "LINK_ONLY; original repository has no separate notebook license in inspected tree; local modified snapshot excluded from Git and source archive"
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "dataset": "CRC",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "historical_valid_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage_training_seeds": [
+    "requested_seed",
+    0,
+    0
+  ],
+  "graph": {
+    "n_neighbors": 10,
+    "batch_key": "patient_spot",
+    "spatial_key": "spatial",
+    "method": "knn",
+    "knn_edge_orientation": "legacy_focal_to_neighbor"
+  },
+  "model": {
+    "adv_dropout": 0.1,
+    "adv_on": "sample",
+    "attention_heads": 1,
+    "dirichlet_mode": "intrinsic_aware",
+    "dirichlet_on": "mean",
+    "distance_aware": true,
+    "distance_emb_dim": 16,
+    "dropout_rate": 0.0,
+    "n_hidden": 128,
+    "n_intrinsic": 20,
+    "n_spatial": 20,
+    "reg_to_use": "mmd",
+    "smoothness_detach_z": true,
+    "spatial_encoder_type": "xattn",
+    "use_z_adversarial": true,
+    "var_mode": "mlp"
+  },
+  "stages": [
+    {
+      "name": "initialization",
+      "epochs": 100,
+      "training": {
+        "adv_weight": 1.0,
+        "anneal_epochs": 50,
+        "batch_size": 500,
+        "lr": 0.001,
+        "mae_epochs": 0,
+        "max_epochs": 100,
+        "train_size": 0.9,
+        "validation_size": 0.005,
+        "weight_decay": 0.0001
+      },
+      "model": {
+        "n_layers": 1,
+        "kl_weight": 0.5,
+        "kl_s_weight": 0.1,
+        "lam_mi": 3000,
+        "dirichlet_weight": 2
+      },
+      "protein_options": {
+        "mode": "legacy_mse"
+      },
+      "auxiliary_options": null,
+      "freeze_intrinsic": false,
+      "decoder_only": false
+    },
+    {
+      "name": "refinement",
+      "epochs": 100,
+      "training": {
+        "adv_weight": 0.0,
+        "anneal_epochs": 50,
+        "batch_size": 500,
+        "lr": 0.001,
+        "mae_epochs": 0,
+        "max_epochs": 100,
+        "train_size": 0.9,
+        "validation_size": 0.005,
+        "weight_decay": 0.0001
+      },
+      "model": {
+        "n_layers": 1,
+        "kl_weight": 0.5,
+        "kl_s_weight": 0.01,
+        "lam_mi": 3000,
+        "dirichlet_weight": 0.0
+      },
+      "protein_options": {
+        "mode": "student_fixed",
+        "student_t_df": 4.0
+      },
+      "auxiliary_options": {
+        "head_kind": "mlp",
+        "hidden_dim": 128,
+        "normalization": "trainer_global_rms",
+        "target_kind": "twohop_protein",
+        "weight": 0.1
+      },
+      "freeze_intrinsic": true,
+      "decoder_only": false
+    },
+    {
+      "name": "context_integration",
+      "epochs": 1,
+      "training": {
+        "adv_weight": 0.0,
+        "anneal_epochs": 1,
+        "batch_size": 500,
+        "lr": 0.0001,
+        "mae_epochs": 0,
+        "max_epochs": 1,
+        "train_size": 0.9,
+        "validation_size": 0.005,
+        "weight_decay": 0.0001
+      },
+      "model": {
+        "n_layers": 1,
+        "kl_weight": 0.5,
+        "kl_s_weight": 0.01,
+        "lam_mi": 3000,
+        "dirichlet_weight": 0.0
+      },
+      "protein_options": {
+        "mode": "student_fixed",
+        "student_t_df": 4.0
+      },
+      "auxiliary_options": {
+        "head_kind": "mlp",
+        "hidden_dim": 128,
+        "normalization": "trainer_global_rms",
+        "target_kind": "twohop_protein",
+        "weight": 0.1
+      },
+      "freeze_intrinsic": true,
+      "decoder_only": true
+    }
+  ],
+  "auxiliary_graph": {
+    "n_neighbors": 3,
+    "symmetric": true,
+    "self_loops": true,
+    "normalization": "D^-1/2 A D^-1/2"
+  },
+  "input_sha256": "1e895f7829ac40925e52051dec6debb7785608989a06eeb18ea731823762f064",
+  "input_obs_sha256": "dad79c48fc10c48cf76903d6ebc85414f3d2a27e290f2e14dba1fbe9c8fa3e00",
+  "n_obs": 253819,
+  "n_vars": 56,
+  "n_cores": 140,
+  "n_patients": 35,
+  "target_mode": "frozen_derived_targets_exact_replay",
+  "target_manifest": "data/benchmark_auxiliary_assets.json",
+  "target_regeneration_requires_exact_match": true
+}

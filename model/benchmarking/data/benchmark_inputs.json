@@ -1,0 +1,115 @@
+{
+  "schema": "nicheenergy_benchmark_inputs_v1",
+  "redistributed": false,
+  "raw_links": "benchmark_original_studies.csv",
+  "datasets": {
+    "MTG": {
+      "n_obs": 11059,
+      "n_niche_eligible": 9528,
+      "n_batches": 3,
+      "n_spatial_samples": 3,
+      "inputs": [
+        {
+          "relative_path": "mtg_merfish/H18.06.006.MTG.4000.expand.rep1.h5ad",
+          "role": "source",
+          "sha256": "139ba8f1b8023a39e89c2150810266fcf909e33089684ee386942ee808d77530",
+          "bytes": 49442612,
+          "research_source": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep1.h5ad"
+        },
+        {
+          "relative_path": "mtg_merfish/H18.06.006.MTG.4000.expand.rep2.h5ad",
+          "role": "source",
+          "sha256": "1b3313d6d5406be91c9f4389c75347ca0be3aa30ea4d6b30691ff8f9772e5a3f",
+          "bytes": 65639631,
+          "research_source": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep2.h5ad"
+        },
+        {
+          "relative_path": "mtg_merfish/H18.06.006.MTG.4000.expand.rep3.h5ad",
+          "role": "source",
+          "sha256": "a900d6c3876245f72b35a9b07bb94d4b82096d2c9e02c41408ed1ba0096c0b7d",
+          "bytes": 64428070,
+          "research_source": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep3.h5ad"
+        },
+        {
+          "relative_path": null,
+          "role": "historical_scoring_reference",
+          "sha256": "43c30200514b0a35303e76f3126bc4501e0fc5f0b4e4902025be44e7996239d4",
+          "bytes": 241118321,
+          "research_source": "SIMVI_reproducibility/Benchmarking_results/MTG/embeddings/mtg_baselines2.h5ad"
+        }
+      ],
+      "processed_deposit_url": null
+    },
+    "STG": {
+      "n_obs": 14924,
+      "n_niche_eligible": 13185,
+      "n_batches": 3,
+      "n_spatial_samples": 3,
+      "inputs": [
+        {
+          "relative_path": "stg_merfish/stg_concat.h5ad",
+          "role": "source",
+          "sha256": "b7955b6d7d2af384acf2f5379b050137e29510e4728e6bcb0dd34d40017b5838",
+          "bytes": 30021476,
+          "research_source": "SIMVI_reproducibility/datasets/stg_merfish/stg_concat.h5ad"
+        }
+      ],
+      "processed_deposit_url": null
+    },
+    "WB": {
+      "n_obs": 122564,
+      "n_niche_eligible": 118591,
+      "n_batches": 3,
+      "n_spatial_samples": 3,
+      "inputs": [
+        {
+          "relative_path": "whole_brain_merfish/MERFISH_animal2_subset_fig25_35_37.h5ad",
+          "role": "source",
+          "sha256": "aae7286eed7668810390466bf3282baf4c6df403c2efbe2c941cfaa07d46ebe0",
+          "bytes": 208922952,
+          "research_source": "SIMVI_reproducibility/datasets/whole_brain_merfish/MERFISH_animal2_subset_fig25_35_37.h5ad"
+        },
+        {
+          "relative_path": null,
+          "role": "historical_scoring_reference",
+          "sha256": "6b9bab237196a8a6b8ea208a3cdc87b3ec2cae35df3af7eb12d9cad336f86519",
+          "bytes": 405280096,
+          "research_source": "SIMVI_reproducibility/Benchmarking_results/whole_brain/fig25_35_37/whole_brain_baselines.h5ad"
+        }
+      ],
+      "processed_deposit_url": null
+    },
+    "CosMx": {
+      "n_obs": 19718,
+      "n_niche_eligible": 19718,
+      "n_batches": 1,
+      "n_spatial_samples": 1,
+      "inputs": [
+        {
+          "relative_path": "cosmx_lymph/lymph_node_niche_annotated.h5ad",
+          "role": "source",
+          "sha256": "01ac66256326f8915a1dd7648512c3793971e3ac76c4d5ad0a3ba1ca7bd3dc4e",
+          "bytes": 587743715,
+          "research_source": "SIMVI_reproducibility/datasets/cosmx_lymph/lymph_node_niche_annotated.h5ad"
+        }
+      ],
+      "processed_deposit_url": null
+    },
+    "CRC": {
+      "n_obs": 253819,
+      "n_niche_eligible": 253819,
+      "n_batches": 35,
+      "n_spatial_samples": 140,
+      "inputs": [
+        {
+          "relative_path": "crc_codex/CRC_codex_valid_niche_all_140_cores.h5ad",
+          "role": "source",
+          "sha256": "1e895f7829ac40925e52051dec6debb7785608989a06eeb18ea731823762f064",
+          "bytes": 124822358,
+          "research_source": "SIMVI_reproducibility/Benchmarking_results/CRC_CODEX_all_cores_20260914/input/CRC_codex_valid_niche_all_140_cores.h5ad"
+        }
+      ],
+      "processed_deposit_url": null
+    }
+  }
+}

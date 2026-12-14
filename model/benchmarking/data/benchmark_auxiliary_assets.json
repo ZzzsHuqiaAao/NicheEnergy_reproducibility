@@ -1,0 +1,34 @@
+{
+  "dataset": "CRC",
+  "n_obs": 253819,
+  "obs_names_sha256_length_prefixed_utf8": "dad79c48fc10c48cf76903d6ebc85414f3d2a27e290f2e14dba1fbe9c8fa3e00",
+  "input_source_sha256": [
+    "1e895f7829ac40925e52051dec6debb7785608989a06eeb18ea731823762f064"
+  ],
+  "labels_used_for_array_construction": false,
+  "public_deposit_url": null,
+  "assets": [
+    {
+      "filename": "auxiliary.npy",
+      "relative_path": "crc_targets/auxiliary.npy",
+      "shape": [
+        253819,
+        30
+      ],
+      "dtype": "float32",
+      "sha256": "4a30fc0eb4a41bb643f55d8e5c29c08fabb9af314e17057e9ca37440f3a68cf9",
+      "bytes": 30458408
+    },
+    {
+      "filename": "raw_twohop.npy",
+      "relative_path": "crc_targets/raw_twohop.npy",
+      "shape": [
+        253819,
+        20
+      ],
+      "dtype": "float32",
+      "sha256": "4a991ec7035ad73f2a809445182fd1798d9c787bc408a30a84662efee21deec9",
+      "bytes": 20305648
+    }
+  ]
+}

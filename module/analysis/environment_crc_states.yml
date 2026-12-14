@@ -1,0 +1,19 @@
+name: nicheenergy-crc-states
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - scipy==1.15.2
+      - pandas==2.3.3
+      - anndata==0.8.0
+      - scanpy==1.11.5
+      - scikit-learn==1.7.2
+      - umap-learn==0.5.11
+      - pynndescent==0.5.13
+      - igraph==0.11.5
+      - leidenalg==0.10.2
+      - numba==0.59.1
+      - h5py==3.13.0

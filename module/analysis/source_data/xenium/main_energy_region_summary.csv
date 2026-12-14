@@ -1,0 +1,3 @@
+region_group,replicate,n_paired_spatial_regions,median_energy_percentile,bootstrap_ci_low,bootstrap_ci_high,median_paired_interface_minus_core,positive_paired_region_fraction
+Interface (0-20 µm),Rep_2,15,0.7135858874294054,0.6257503648708675,0.7500285551113649,0.6170315375341074,1.0
+Tumour core (50-100 µm),Rep_2,15,0.0681642236182498,0.0542483660130719,0.0775176089853417,0.6170315375341074,1.0

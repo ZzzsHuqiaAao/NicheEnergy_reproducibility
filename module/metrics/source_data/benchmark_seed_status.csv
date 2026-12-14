@@ -1,0 +1,611 @@
+dataset,method,seed,planned_seed,status,adopted,reason,evidence
+CRC,CellCharter,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,CellCharter,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,DECIPHER,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,GraphST+Harmony,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,GraphST+Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,Harmony,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,NSF,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,5,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CRC,NSF,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NSF,9,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CRC,NicheEnergy,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,NicheEnergy,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SIMVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SIMVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SIMVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SIMVI,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SIMVI,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STAGATE+Harmony,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STAGATE+Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STARLING,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STARLING,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,STARLING,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,STARLING,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SpiceMix,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SpiceMix,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,SpiceMix,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,SpiceMix,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,scVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,scVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CRC,scVI,3,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,4,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CRC,scVI,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+CosMx,CellCharter,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,CellCharter,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,DECIPHER,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,GraphST+Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NSF,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,NicheEnergy,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SIMVI,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,STAGATE+Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,SpiceMix,0,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,1,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,2,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,3,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,4,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,5,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,6,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,7,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,8,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,SpiceMix,9,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+CosMx,scVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+CosMx,scVI,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,CellCharter,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,DECIPHER,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,GraphST+Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NSF,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,NicheEnergy,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SIMVI,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,STAGATE+Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,SpiceMix,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+MTG,scVI,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,CellCharter,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,CellCharter,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,CellCharter,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,CellCharter,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,CellCharter,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,DECIPHER,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,DECIPHER,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,GraphST+Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST+Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST+Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST+Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,GraphST+Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NSF,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,NicheEnergy,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SIMVI,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SIMVI,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SIMVI,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SIMVI,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SIMVI,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,STAGATE+Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE+Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE+Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE+Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,STAGATE+Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SpiceMix,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SpiceMix,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SpiceMix,2,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+STG,SpiceMix,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,SpiceMix,4,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+STG,SpiceMix,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SpiceMix,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SpiceMix,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SpiceMix,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,SpiceMix,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+STG,scVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+STG,scVI,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,CellCharter,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,CellCharter,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,CellCharter,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,CellCharter,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,CellCharter,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,DECIPHER,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,DECIPHER,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,GraphST+Harmony,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,NSF,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NSF,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,5,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,6,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,7,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,8,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,NicheEnergy,9,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,SIMVI,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,SIMVI,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,SIMVI,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,SIMVI,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,SIMVI,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE+Harmony,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE+Harmony,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE+Harmony,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE+Harmony,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE+Harmony,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,STAGATE+Harmony,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE+Harmony,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE+Harmony,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE+Harmony,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,STAGATE+Harmony,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,SpiceMix,0,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,1,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,2,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,3,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,4,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,5,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,6,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,7,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,8,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,SpiceMix,9,True,TRAINING_FAILED,False,Run failed during optimization,seed_coverage.csv
+WB,scVI,0,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,scVI,1,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,scVI,2,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,scVI,3,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,scVI,4,True,VALID_ADOPTED,True,Valid benchmark run,benchmark_seed_axes.csv
+WB,scVI,5,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,scVI,6,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,scVI,7,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,scVI,8,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv
+WB,scVI,9,True,NOT_IN_ADOPTED_RUN_SET,False,Not included in reported run set,valid_run_counts.csv

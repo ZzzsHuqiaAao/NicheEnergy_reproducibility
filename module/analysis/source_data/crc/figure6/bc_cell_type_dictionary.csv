@@ -1,0 +1,30 @@
+label,n_cells,included
+tumor cells,46876,True
+CD68+CD163+ macrophages,39409,True
+smooth muscle,27787,True
+granulocytes,22057,True
+stroma,20082,True
+CD8+ T cells,16636,True
+CD4+ T cells CD45RO+,16620,True
+B cells,13035,True
+vasculature,11704,True
+plasma cells,8480,True
+undefined,6490,False
+dirt,4141,False
+immune cells,3097,True
+Tregs,2780,True
+CD4+ T cells,2299,True
+immune cells / vasculature,2145,False
+CD68+ macrophages,2104,True
+adipocytes,1807,True
+tumor cells / immune cells,1787,False
+CD11b+CD68+ macrophages,1499,True
+CD11b+ monocytes,815,True
+nerves,645,True
+CD11c+ DCs,397,True
+lymphatics,328,True
+NK cells,322,True
+CD3+ T cells,189,True
+CD68+ macrophages GzmB+,183,True
+CD4+ T cells GATA3+,67,True
+CD163+ macrophages,38,True

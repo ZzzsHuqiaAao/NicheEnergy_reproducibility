@@ -1,0 +1,10 @@
+dataset,reference_label,colour_hex
+CRC,Bulk tumor,#1f77b4
+CRC,Follicle,#ff7f0e
+CRC,Granulocyte enriched,#2ca02c
+CRC,Immune-infiltrated stroma,#d62728
+CRC,Macrophage enriched,#9467bd
+CRC,Smooth muscle,#8c564b
+CRC,T cell enriched,#e377c2
+CRC,Tumor boundary,#7f7f7f
+CRC,Vascularized smooth muscle,#bcbd22

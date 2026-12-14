@@ -1,0 +1,30 @@
+cell_type,colour,display_group,original_colour
+B cells,#2463ae,B / plasma,#1f77b4
+CD11b+ monocytes,#b9c2ca,Other,#aec7e8
+CD11b+CD68+ macrophages,#a347a2,Macrophages,#ff7f0e
+CD11c+ DCs,#b9c2ca,Other,#ffbb78
+CD163+ macrophages,#a347a2,Macrophages,#2ca02c
+CD3+ T cells,#009e73,T / NK,#98df8a
+CD4+ T cells,#009e73,T / NK,#d62728
+CD4+ T cells CD45RO+,#009e73,T / NK,#ff9896
+CD4+ T cells GATA3+,#009e73,T / NK,#9467bd
+CD68+ macrophages,#a347a2,Macrophages,#c5b0d5
+CD68+ macrophages GzmB+,#a347a2,Macrophages,#8c564b
+CD68+CD163+ macrophages,#a347a2,Macrophages,#c49c94
+CD8+ T cells,#009e73,T / NK,#e377c2
+NK cells,#009e73,T / NK,#f7b6d2
+Tregs,#009e73,T / NK,#7f7f7f
+adipocytes,#b9c2ca,Other,#c7c7c7
+dirt,#b9c2ca,Other,#bcbd22
+granulocytes,#efaa19,Granulocytes,#dbdb8d
+immune cells,#b9c2ca,Other,#17becf
+immune cells / vasculature,#b9c2ca,Other,#9edae5
+lymphatics,#b9c2ca,Other,#393b79
+nerves,#b9c2ca,Other,#5254a3
+plasma cells,#2463ae,B / plasma,#6b6ecf
+smooth muscle,#6f543e,Smooth muscle / stroma,#9c9ede
+stroma,#6f543e,Smooth muscle / stroma,#637939
+tumor cells,#e44c32,Tumor,#8ca252
+tumor cells / immune cells,#b9c2ca,Other,#b5cf6b
+undefined,#b9c2ca,Other,#cedb9c
+vasculature,#b9c2ca,Other,#8c6d31

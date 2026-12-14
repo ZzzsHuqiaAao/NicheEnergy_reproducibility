@@ -1,0 +1,66 @@
+dataset,method,n_cells,status,peak_process_mib,initialization_seed,profile_kind,profile_completion_scope,nominal_sampling_interval_seconds,largest_sampling_gap_seconds,training_budget
+MTG,NicheEnergy,11059,profiled,1912.0,0,full_input_short_training_and_inference,complete_profile,0.5,2.4222570220008492,5 training epochs; full inference; serial postprocessing if applicable
+STG,NicheEnergy,14924,profiled,2662.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7049165680073202,5 training epochs; full inference; serial postprocessing if applicable
+WB,NicheEnergy,122564,profiled,6112.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.9178097369149327,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,NicheEnergy,19718,profiled,1840.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6429817541502416,5 training epochs; full inference; serial postprocessing if applicable
+CRC,NicheEnergy,253819,profiled,3900.0,0,short_training_and_full_inference,complete_profile,0.5,1.0043365396559238,1 base + 1 refinement + 1 final epoch; full inference per stage
+MTG,SIMVI,11059,profiled,3386.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7606509206816554,5 epochs: 1 warmup + 4 joint epochs; full inference
+STG,SIMVI,14924,profiled,4652.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5634588282555342,5 epochs: 1 warmup + 4 joint epochs; full inference
+WB,SIMVI,122564,profiled,13152.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7793030948378146,5 epochs: 1 warmup + 4 joint epochs; full inference
+CosMx,SIMVI,19718,profiled,1974.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.739282791968435,5 epochs: 1 warmup + 4 joint epochs; full inference
+CRC,SIMVI,253819,profiled,4562.0,0,short_training_and_full_inference,complete_profile,0.5,1.004241714719683,5 epochs: 1 warmup + 4 joint epochs; full inference
+MTG,DECIPHER,11059,profiled,766.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7100534671917558,"{""full_inference"": true, ""full_input_graph"": true, ""limit_train_batches"": 5, ""max_epochs_per_stage"": 1, ""max_steps"": 5, ""native_batch_size_unchanged"": true, ""pretraining_optimizer_batches"": 5, ""spatial_optimizer_batches"": 5}"
+STG,DECIPHER,14924,profiled,764.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6745846760459244,"{""full_inference"": true, ""full_input_graph"": true, ""limit_train_batches"": 5, ""max_epochs_per_stage"": 1, ""max_steps"": 5, ""native_batch_size_unchanged"": true, ""pretraining_optimizer_batches"": 5, ""spatial_optimizer_batches"": 5}"
+WB,DECIPHER,122564,profiled,4110.0,0,full_input_short_training_and_inference,complete_profile,0.5,1.1085928566753864,5 pretraining + 5 spatial training epochs; full inference
+CosMx,DECIPHER,19718,profiled,690.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6157088060863316,"{""full_inference"": true, ""full_input_graph"": true, ""limit_train_batches"": 5, ""max_epochs_per_stage"": 1, ""max_steps"": 5, ""native_batch_size_unchanged"": true, ""pretraining_optimizer_batches"": 5, ""spatial_optimizer_batches"": 5}"
+CRC,DECIPHER,253819,profiled,638.0,0,short_training_and_full_inference,complete_profile,0.5,0.6202100939117372,"{""full_inference"": true, ""full_input_graph"": true, ""limit_train_batches"": 5, ""max_epochs_per_stage"": 1, ""native_batch_size_unchanged"": true, ""pretraining_optimizer_batches"": 5, ""spatial_optimizer_batches"": 5}"
+MTG,scVI,11059,profiled,600.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7398467431776226,5 training epochs; full inference; serial postprocessing if applicable
+STG,scVI,14924,profiled,600.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7099881712347269,5 training epochs; full inference; serial postprocessing if applicable
+WB,scVI,122564,profiled,408.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6912926859222353,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,scVI,19718,profiled,410.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5828596176579595,5 training epochs; full inference; serial postprocessing if applicable
+CRC,scVI,253819,profiled,434.0,0,short_training_and_full_inference,complete_profile,0.5,0.8801741171628237,5 training epochs; full inference; serial postprocessing if applicable
+MTG,Harmony,11059,profiled,400.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5125908968038857,Harmony fit with outer-iteration cap 2; full output
+STG,Harmony,14924,profiled,402.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.555483388248831,Harmony fit with outer-iteration cap 2; full output
+WB,Harmony,122564,profiled,856.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5555009301751852,Harmony fit with outer-iteration cap 2; full output
+CosMx,Harmony,19718,cpu,0,0,full_input_short_training_and_inference,complete_profile,0.5,2.422246189787984,Harmony fit with outer-iteration cap 10; full output
+CRC,Harmony,253819,profiled,1390.0,0,short_training_and_full_inference,complete_profile,0.5,0.6200547032058239,Harmony fit with outer-iteration cap 2; full output
+MTG,GraphST,11059,profiled,1526.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.873718551825732,5 training epochs; full inference; serial postprocessing if applicable
+STG,GraphST,14924,profiled,1366.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5383276520296931,5 training epochs; full inference; serial postprocessing if applicable
+WB,GraphST,122564,profiled,5778.0,0,full_input_short_training_and_inference,complete_profile,0.5,2.422304699663073,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,GraphST,19718,profiled,3026.0,0,full_input_short_training_and_inference,complete_profile,0.5,1.0779611407779157,5 training epochs; full inference; serial postprocessing if applicable
+CRC,GraphST,253819,profiled,9298.0,0,short_training_and_full_inference,complete_profile,0.5,0.553459769114852,5 training epochs; full inference; serial postprocessing if applicable
+MTG,GraphST+Harmony,11059,profiled,1526.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.8047385569661856,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+STG,GraphST+Harmony,14924,profiled,1366.0,0,full_input_short_training_and_inference,complete_profile,0.5,1.108574805315584,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+WB,GraphST+Harmony,122564,profiled,5778.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5752284410409629,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+CosMx,GraphST+Harmony,19718,profiled,3026.0,0,full_input_short_training_and_inference,complete_profile,0.5,1.0779709056951106,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 10
+CRC,GraphST+Harmony,253819,profiled_gpu_stages,9298.0,0,short_training_gpu_stages_complete_cpu_postprocessing_bounded,gpu_stages_only,0.5,1.108700660057366,5 full-batch GraphST optimizer updates and full GPU inference; at least 4 CPU Harmony iterations completed; CPU stage stopped before full output.
+MTG,STAGATE,11059,profiled,2752.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7193307359702885,5 training epochs; full inference; serial postprocessing if applicable
+STG,STAGATE,14924,profiled,3590.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5621549929492176,5 training epochs; full inference; serial postprocessing if applicable
+WB,STAGATE,122564,profiled,20042.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5465610479004681,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,STAGATE,19718,profiled,3490.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6232265373691916,5 training epochs; full inference; serial postprocessing if applicable
+CRC,STAGATE,253819,profiled,17612.0,0,short_training_and_full_inference,complete_profile,0.5,0.6494093672372401,5 training epochs; full inference; serial postprocessing if applicable
+MTG,STAGATE+Harmony,11059,profiled,2784.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5944700939580798,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+STG,STAGATE+Harmony,14924,profiled,3622.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.809862753842026,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+WB,STAGATE+Harmony,122564,profiled,20076.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5900494242087007,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+CosMx,STAGATE+Harmony,19718,profiled,3490.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.7216942929662764,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 10
+CRC,STAGATE+Harmony,253819,profiled,17612.0,0,short_training_and_full_inference,complete_profile,0.5,0.6494093672372401,5 training epochs; full inference; serial postprocessing if applicable; Harmony outer-iteration cap 2
+MTG,CellCharter,11059,profiled,600.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6721125808544457,5 training epochs; full inference; serial postprocessing if applicable
+STG,CellCharter,14924,profiled,600.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.67459746170789,5 training epochs; full inference; serial postprocessing if applicable
+WB,CellCharter,122564,profiled,408.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6912596533074975,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,CellCharter,19718,profiled,410.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6156684621237218,5 training epochs; full inference; serial postprocessing if applicable
+CRC,CellCharter,253819,profiled,452.0,0,short_training_and_full_inference,complete_profile,0.5,0.7816467001102865,5 training epochs; full inference; serial postprocessing if applicable
+MTG,SpiceMix,11059,profiled,722.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6473908592015505,1 nonspatial + 1 spatial outer iteration; native inner solvers retained
+STG,SpiceMix,14924,profiled,774.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6096921782009304,1 nonspatial + 1 spatial outer iteration; native inner solvers retained
+WB,SpiceMix,122564,profiled,1636.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.8801612011156976,1 nonspatial + 1 spatial outer iteration; native inner solvers retained
+CosMx,SpiceMix,19718,failed,,0,full_input_short_training_and_inference,no_complete_profile,0.5,0.5378368701785803,"{""full_input"": true, ""full_output"": true, ""loading_iterations_max"": 100, ""native_spatial_batch_size_max"": 1024, ""native_spatial_inner_steps_max"": 30, ""nonspatial_weight_iterations_max"": 100, ""outer_nonspatial_updates"": 1, ""outer_spatial_updates"": 1, ""spatial_covariance_iterations_max"": 100, ""spatial_weight_sweeps_max"": 1}"
+CRC,SpiceMix,253819,profiled,2088.0,0,short_training_and_full_inference,complete_profile,0.5,3.048521841876209,"{""full_input"": true, ""full_output"": true, ""loading_iterations_max"": 100, ""native_spatial_batch_size_max"": 1024, ""native_spatial_inner_steps_max"": 30, ""nonspatial_weight_iterations_max"": 100, ""outer_nonspatial_updates"": 1, ""outer_spatial_updates"": 1, ""spatial_covariance_iterations_max"": 100, ""spatial_weight_sweeps_max"": 1}"
+MTG,NSF,11059,profiled,2362.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.5951288142241538,5 training epochs; full inference; serial postprocessing if applicable
+STG,NSF,14924,profiled,2362.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.586447823792696,5 training epochs; full inference; serial postprocessing if applicable
+WB,NSF,122564,profiled,2360.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6832752409391105,5 training epochs; full inference; serial postprocessing if applicable
+CosMx,NSF,19718,profiled,4410.0,0,full_input_short_training_and_inference,complete_profile,0.5,0.6266318070702255,5 training epochs; full inference; serial postprocessing if applicable
+CRC,NSF,253819,profiled,7072.0,0,short_training_and_full_inference,complete_profile,0.5,0.7048778831958771,5 training epochs; full inference; serial postprocessing if applicable
+MTG,STARLING,11059,not_applicable,,,,no_complete_profile,,,
+STG,STARLING,14924,not_applicable,,,,no_complete_profile,,,
+WB,STARLING,122564,not_applicable,,,,no_complete_profile,,,
+CosMx,STARLING,19718,not_applicable,,,,no_complete_profile,,,
+CRC,STARLING,253819,profiled,716.0,0,short_training_and_full_inference,complete_profile,0.5,0.8801841619424522,5 training epochs; full inference; serial postprocessing if applicable

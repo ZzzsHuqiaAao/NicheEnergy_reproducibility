@@ -1,0 +1,134 @@
+{
+  "GraphST": {
+    "dataset": "CRC",
+    "environment": "graphst",
+    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_graphst_joint.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seed",
+      "{seed}"
+    ],
+    "notes": "Uses the joint all-core graph driver and its fixed input/graph manifests."
+  },
+  "Stagate_harmony": {
+    "dataset": "CRC",
+    "environment": "stagate",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_stagate_harmony.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seeds",
+      "{seed}"
+    ],
+    "notes": "Trains STAGATE and applies the preserved Harmony stage."
+  },
+  "nsf": {
+    "dataset": "STG",
+    "environment": "nsf",
+    "script": "scripts/nsf_na_rerun_20261014/run.py",
+    "arguments": [
+      "--phase",
+      "train",
+      "--dataset",
+      "STG",
+      "--gpu",
+      "{gpu}",
+      "--seed",
+      "{seed}"
+    ],
+    "prepare_arguments": [
+      "--phase",
+      "prepare",
+      "--dataset",
+      "STG",
+      "--gpu",
+      "{gpu}"
+    ],
+    "notes": "Requires the preserved NSF TensorFlow/CUDA11 environment and its runtime libraries. The same driver supports WB and CRC. CRC retains raw overlapping per-core coordinates."
+  },
+  "simvi_baseline_stg": {
+    "dataset": "STG",
+    "environment": "simvi",
+    "script": "SIMVI_reproducibility/benchmarking/run_stg_simvi_official.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seeds",
+      "{seed}-{seed}"
+    ],
+    "notes": "Uses the original SIMVI baseline package, separately from NicheEnergy."
+  },
+  "scvi_harmony": {
+    "dataset": "STG",
+    "environment": "simvi",
+    "script": "SIMVI_reproducibility/benchmarking/run_stg_baselines_scvi.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seeds",
+      "{seed}-{seed}",
+      "--methods",
+      "harmony,scvi"
+    ],
+    "notes": "Runs the historical STG Harmony and scVI baseline workflow."
+  },
+  "CellCharter": {
+    "dataset": "CRC",
+    "environment": "cellcharter",
+    "script": "scripts/benchmark_na_retrain_20261014/cellcharter/run.py",
+    "arguments": [
+      "--phase",
+      "train",
+      "--gpu",
+      "{gpu}",
+      "--seed",
+      "{seed}"
+    ],
+    "prepare_arguments": [
+      "--phase",
+      "prepare",
+      "--gpu",
+      "{gpu}",
+      "--seed",
+      "0"
+    ],
+    "notes": "Runs CellCharter (protein TRVAE and three-hop Delaunay neighborhood aggregation) on the full CRC CODEX cohort."
+  },
+  "DECIPHER": {
+    "dataset": "CRC",
+    "environment": "decipher",
+    "script": "SIMVI_reproducibility/benchmarking/crc_allcore_refinement_20260924/run_decipher_joint.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seed",
+      "{seed}"
+    ],
+    "notes": "Uses the joint CRC DECIPHER driver and its fixed all-core input."
+  },
+  "STARLING": {
+    "dataset": "CRC",
+    "environment": "starling",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_starling.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seeds",
+      "{seed}"
+    ],
+    "notes": "Uses the full CRC cohort and the preserved STARLING preprocessing."
+  },
+  "spicemix/spicemix_crc": {
+    "dataset": "CRC",
+    "environment": "spicemix",
+    "script": "SIMVI_reproducibility/benchmarking/crc_codex_all_cores_20260914/run_spicemix.py",
+    "arguments": [
+      "--gpu",
+      "{gpu}",
+      "--seeds",
+      "{seed}"
+    ],
+    "notes": "Uses the full CRC cohort. Method preprocessing and Popari optimization are kept in the preserved driver."
+  }
+}

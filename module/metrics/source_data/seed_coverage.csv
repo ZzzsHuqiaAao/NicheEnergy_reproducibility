@@ -1,0 +1,62 @@
+dataset,method,n_valid_runs,valid_seeds,failed_seeds,unreported_seeds
+MTG,Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,scVI,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,NSF,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,GraphST,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,GraphST+Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,STAGATE,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,STAGATE+Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,CellCharter,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,SpiceMix,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,DECIPHER,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,SIMVI,10,0 1 2 3 4 5 6 7 8 9,,
+MTG,NicheEnergy,10,0 1 2 3 4 5 6 7 8 9,,
+STG,Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+STG,scVI,10,0 1 2 3 4 5 6 7 8 9,,
+STG,NSF,10,0 1 2 3 4 5 6 7 8 9,,
+STG,GraphST,5,0 1 2 3 4,,5 6 7 8 9
+STG,GraphST+Harmony,5,0 1 2 3 4,,5 6 7 8 9
+STG,STAGATE,5,0 1 2 3 4,,5 6 7 8 9
+STG,STAGATE+Harmony,5,0 1 2 3 4,,5 6 7 8 9
+STG,CellCharter,5,0 1 2 3 4,,5 6 7 8 9
+STG,SpiceMix,3,0 1 3,2 4,5 6 7 8 9
+STG,DECIPHER,10,0 1 2 3 4 5 6 7 8 9,,
+STG,SIMVI,5,0 1 2 3 4,,5 6 7 8 9
+STG,NicheEnergy,10,0 1 2 3 4 5 6 7 8 9,,
+WB,Harmony,5,0 1 2 3 4,,5 6 7 8 9
+WB,scVI,5,0 1 2 3 4,,5 6 7 8 9
+WB,NSF,10,0 1 2 3 4 5 6 7 8 9,,
+WB,GraphST,10,0 1 2 3 4 5 6 7 8 9,,
+WB,GraphST+Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+WB,STAGATE,5,0 1 2 3 4,,5 6 7 8 9
+WB,STAGATE+Harmony,5,0 1 2 3 4,,5 6 7 8 9
+WB,CellCharter,5,0 1 2 3 4,,5 6 7 8 9
+WB,SpiceMix,0,,0 1 2 3 4 5 6 7 8 9,
+WB,DECIPHER,10,0 1 2 3 4 5 6 7 8 9,,
+WB,SIMVI,5,0 1 2 3 4,,5 6 7 8 9
+WB,NicheEnergy,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,scVI,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,NSF,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,GraphST,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,GraphST+Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,STAGATE,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,STAGATE+Harmony,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,CellCharter,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,SpiceMix,0,,0 1 2 3 4 5 6 7 8 9,
+CosMx,DECIPHER,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,SIMVI,10,0 1 2 3 4 5 6 7 8 9,,
+CosMx,NicheEnergy,10,0 1 2 3 4 5 6 7 8 9,,
+CRC,Harmony,3,0 1 2,,3 4 5 6 7 8 9
+CRC,scVI,3,0 1 2,,3 4 5 6 7 8 9
+CRC,NSF,8,0 1 2 3 4 6 7 8,5 9,
+CRC,GraphST,3,0 1 2,,3 4 5 6 7 8 9
+CRC,GraphST+Harmony,3,0 1 2,,3 4 5 6 7 8 9
+CRC,STAGATE,3,0 1 2,,3 4 5 6 7 8 9
+CRC,STAGATE+Harmony,3,0 1 2,,3 4 5 6 7 8 9
+CRC,CellCharter,10,0 1 2 3 4 5 6 7 8 9,,
+CRC,SpiceMix,3,0 1 2,,3 4 5 6 7 8 9
+CRC,DECIPHER,10,0 1 2 3 4 5 6 7 8 9,,
+CRC,SIMVI,3,0 1 2,,3 4 5 6 7 8 9
+CRC,STARLING,3,0 1 2,,3 4 5 6 7 8 9
+CRC,NicheEnergy,10,0 1 2 3 4 5 6 7 8 9,,

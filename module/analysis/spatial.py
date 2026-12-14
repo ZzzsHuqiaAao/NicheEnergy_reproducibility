@@ -1,0 +1,177 @@
+"""Figure 3 and Supplementary Figures 6–21 from spatial assignments and coordinates."""
+from pathlib import Path
+from string import ascii_lowercase
+
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba_array
+from matplotlib.patches import Patch
+import numpy as np
+import pandas as pd
+from scipy.optimize import linear_sum_assignment
+from scipy.stats import rankdata
+from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
+
+
+DATA = Path(__file__).resolve().parent / 'source_data/spatial'
+METHODS = ['NicheEnergy', 'SIMVI', 'DECIPHER', 'SpiceMix', 'CellCharter',
+           'STAGATE+Harmony', 'STAGATE', 'GraphST+Harmony', 'GraphST', 'NSF', 'scVI', 'Harmony']
+MAIN = ['NicheEnergy', 'SIMVI', 'DECIPHER', 'GraphST', 'STAGATE', 'CellCharter',
+        'Harmony', 'scVI', 'NSF', 'SpiceMix', 'STAGATE+Harmony', 'GraphST+Harmony']
+CORES = ['4_8_B', '9_17_B', '18_36_A']
+EXAMPLES = {'MTG': 'H18.06.006.MTG.4000.rep3', 'CRC': CORES[0], 'CosMx': 'single ROI'}
+
+
+def load(dataset):
+    with np.load(DATA / f'{dataset}.npz', allow_pickle=False) as f:
+        return {k: f[k] for k in f.files}
+
+
+def energy(data, section):
+    mask = data['energy_section'] == section
+    raw = data['energy_raw'][:, mask]
+    np.testing.assert_array_equal(data['energy_run'], np.arange(3 if section in CORES else 10))
+    percentiles = (rankdata(raw, axis=1) / (raw.shape[1] + 1)).astype('float32')
+    return data['energy_xy'][mask], percentiles.mean(axis=0)
+
+
+def scores(data, raw):
+    use = data['evaluated']
+    y, z = data['reference'][use], raw[use]
+    return (adjusted_rand_score(y, z),
+            normalized_mutual_info_score(y, z, average_method='arithmetic'))
+
+
+def _scatter(ax, xy, colors, size, invert=True, **kwargs):
+    order = np.random.default_rng(330).permutation(len(xy))
+    points = ax.scatter(*xy[order].T, c=colors[order], s=size, rasterized=True,
+                        linewidths=0, **kwargs)
+    ax.set_aspect('equal', adjustable='datalim')
+    if invert:
+        ax.invert_yaxis()
+    ax.axis('off')
+    return points
+
+
+def main_energy():
+    xy, values = energy(load('MTG'), EXAMPLES['MTG'])
+    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    points = _scatter(ax, xy, values, 9, cmap='magma', vmin=0, vmax=1)
+    ax.set_title('Cell-wise energy · MTG replicate 3')
+    fig.colorbar(points, ax=ax, fraction=.035, pad=.04, label='Energy', ticks=[0, .5, 1])
+    fig.tight_layout()
+    return fig
+
+
+def _key(data, dataset, main):
+    labels = data['reference_names']
+    if main:
+        mapping = pd.read_csv(DATA / 'Figure3_cluster_display_numbers.csv')
+        by_name = mapping[mapping.dataset == dataset].drop_duplicates('matched_reference')
+        lookup = by_name.set_index('matched_reference')['display_number']
+        labels = [f'{lookup[label]}   {label}' for label in labels]
+    return [Patch(color=color, label=label) for color, label in zip(data['colors'], labels)]
+
+
+def matched_colors(data, dataset):
+    if dataset == 'CRC':
+        cohort = pd.read_csv(DATA / 'CRC_full_cohort_counts.csv')
+    mapped = []
+    for method, raw in zip(data['methods'], data['raw']):
+        if dataset == 'CRC':
+            rows = cohort[cohort.method == method].sort_values('raw_cluster')
+            counts = rows[list(data['reference_names'])].to_numpy().T
+            np.testing.assert_equal(counts.sum(), 253819)
+        else:
+            use = data.get('evaluated', np.ones(len(raw), dtype=bool))
+            counts = np.zeros((len(data['colors']), raw.max() + 1), dtype=int)
+            np.add.at(counts, (data['reference'][use], raw[use]), 1)
+        rows, columns = linear_sum_assignment(-counts)
+        lookup = counts.argmax(axis=0)
+        lookup[columns] = rows
+        mapped.append(lookup[raw])
+    np.testing.assert_array_equal(mapped, data['mapped'])
+    return mapped
+
+
+def partition(dataset, section, main=False):
+    d = load(dataset)
+    methods = (MAIN if main else METHODS) + (['STARLING'] if dataset == 'CRC' else [])
+    available = list(d['methods'])
+    matched = matched_colors(d, dataset)
+    selected = d['section'] == section
+    xy = d['xy'][selected]
+    colors = to_rgba_array(d['colors'])
+    size = {'CRC': 3.2, 'CosMx': .6, 'STG': 2.5, 'MTG': 3}.get(dataset, .55)
+    label = {'MTG': 'MTG replicate ' + section[-1], 'STG': 'STG replicate ' + section[-1],
+             'CRC': 'CRC CODEX · ' + section, 'CosMx': 'CosMx lymph node'}.get(dataset, section)
+    fig, axes = plt.subplots(4, 4, figsize=(13, 8.2 if dataset == 'CosMx' else 11))
+    fig.subplots_adjust(left=.025, right=.975, bottom=.11, top=.9, hspace=.49, wspace=.1)
+    for ax in axes.flat:
+        ax.axis('off')
+    if main:
+        metrics = pd.read_csv(DATA / 'Figure3_all_method_metrics.csv')
+        metrics = metrics[metrics.dataset == dataset].set_index('method')
+        np.testing.assert_array_equal(sorted(available), sorted(metrics.index))
+    for j, method in enumerate(['Reference', *methods]):
+        ax = axes.flat[j]
+        prefix = '' if main else ascii_lowercase[j] + '   '
+        ax.set_title(prefix + method, fontsize=11, loc='left' if prefix else 'center')
+        if j and method not in available:
+            ax.text(.5, .5, 'N/A', color='.45', ha='center', transform=ax.transAxes)
+            continue
+        if j == 0:
+            indices = d['reference']
+        else:
+            i = available.index(method)
+            indices = matched[i]
+            if main:
+                row = metrics.loc[method]
+                ari, nmi = scores(d, d['raw'][i])
+                np.testing.assert_equal((selected.sum(), d['evaluated'].sum()),
+                                        (row.n_displayed, row.n_evaluated))
+                np.testing.assert_allclose([ari, nmi], [row.ARI, row.NMI], rtol=0, atol=1e-12)
+                ax.text(.5, -.045, f'{ari:.2f} / {nmi:.2f}', ha='center', transform=ax.transAxes)
+        _scatter(ax, xy, colors[indices[selected]], size, invert=not (main and dataset == 'CRC'))
+    if main:
+        label += f"   ·   ARI / NMI across {d['evaluated'].sum():,} cells"
+    else:
+        ax = axes.flat[len(methods) + 1]
+        coords, values = energy(d, section)
+        ax.set_title(ascii_lowercase[len(methods) + 1] + '   Energy', fontsize=11, loc='left')
+        points = _scatter(ax, coords, values, size, cmap='magma', vmin=0, vmax=1)
+        cax = axes.flat[-1].inset_axes([.06, .48, .85, .08])
+        fig.colorbar(points, cax=cax, orientation='horizontal', label='Energy', ticks=[0, .5, 1])
+    if not dataset.startswith('WB'):
+        fig.legend(handles=_key(d, dataset, main), frameon=False, loc='lower center',
+                   ncol=3 if dataset == 'CRC' else len(colors), fontsize=10)
+    fig.suptitle(label, y=.98, fontsize=15)
+    return fig
+
+
+def main_partition(dataset):
+    return partition(dataset, EXAMPLES[dataset], main=True)
+
+
+def umap_page(page):
+    d = load('MTG_umaps')
+    fig, axes = plt.subplots(4, 3, figsize=(10, 12))
+    fig.subplots_adjust(left=.17, right=.98, top=.95, bottom=.15, hspace=.14, wspace=.12)
+    for j, field in enumerate(['cell_type', 'batch', 'niche']):
+        axes[0, j].set_title(['Cell type', 'Batch', 'Cortical layer'][j])
+        palette = d[field + '_colors']
+        point_colors = to_rgba_array(palette)[d[field]]
+        for i in range(4):
+            idx = page * 4 + i
+            name = METHODS[idx]
+            key = name.replace('+', '_')
+            role = 'context' if j == 2 and key + '__context' in d else 'intrinsic'
+            xy = d[key + '__' + role]
+            ax = axes[i, j]
+            _scatter(ax, xy, point_colors, 1.6, invert=False)
+            if j == 0:
+                ax.text(-.05, .5, ascii_lowercase[idx] + '   ' + name.replace('+', '+\n'),
+                        ha='right', va='center', transform=ax.transAxes)
+        entries = [Patch(color=c, label=k) for c, k in zip(palette, d[field + '_names'])]
+        axes[-1, j].legend(handles=entries, loc='upper center', bbox_to_anchor=(.5, -.08),
+                           ncol=1 if field == 'batch' else 2, frameon=False, fontsize=9)
+    return fig
