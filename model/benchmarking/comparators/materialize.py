@@ -53,7 +53,7 @@ def main():
                         digest.update(chunk)
                 if digest.hexdigest() != item['sha256']:
                     raise ValueError('Changed input: ' + str(src))
-                copies.append((src, workspace / item['research_source']))
+                copies.append((src, workspace / item['workspace_target']))
     for dest, content in pending:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content)

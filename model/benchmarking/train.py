@@ -86,7 +86,7 @@ def main():
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--smoke-epochs', type=int, help='Short execution test; output is explicitly not a manuscript run')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--rebuild-crc-targets', action='store_true', help='Regenerate CRC targets and require exact agreement with frozen derived data before training')
+    parser.add_argument('--rebuild-crc-targets', action='store_true', help='Recompute label-free CRC multi-hop expression targets directly from input.h5ad before training')
     parser.add_argument('--fail-fast', action='store_true', help='Stop after a failed seed; default attempts every requested seed')
     args = parser.parse_args()
     if args.threads < 1 or (args.smoke_epochs is not None and args.smoke_epochs < 1):

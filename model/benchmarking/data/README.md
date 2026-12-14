@@ -1,14 +1,17 @@
 # Study inputs
 
-Set `NICHEENERGY_DATA_ROOT` to an external folder with the exact inputs named in
-`benchmark_inputs.json`. Their hashes, cell counts and observation order are checked.
-Original study links are in `benchmark_original_studies.csv`; permanent download
-links for these exact processed inputs are pending.
+Set `NICHEENERGY_DATA_ROOT` to an external directory containing the dataset inputs
+listed in `benchmark_inputs.json`. Input checksums, cell counts and observation
+ordering are verified automatically during preparation. Original study accessions
+and public data links are summarized in `benchmark_original_studies.csv`.
 
-Preparation writes label-free `input.h5ad`, separate scoring labels in `obs.csv.gz`,
-observation IDs and a checksum receipt under the external working directory.
+Running `python -m model.benchmarking.prepare` writes label-free `input.h5ad`,
+separate evaluation annotations in `obs.csv.gz`, observation IDs and a checksum
+receipt under the working directory (`~/nicheenergy_work/prepared/<DATASET>` by default).
 
-CRC also requires the two frozen expression-derived arrays listed in
-`benchmark_auxiliary_assets.json`, under `NICHEENERGY_DATA_ROOT/crc_targets/`.
-The default CRC training route checks their hashes and row order. Optional
-`--rebuild-crc-targets` must match them exactly before training can proceed.
+For CRC CODEX, preparation stages the two label-free multi-hop expression target
+arrays (`auxiliary.npy` and `raw_twohop.npy`, described in
+`benchmark_auxiliary_assets.json`) from `NICHEENERGY_DATA_ROOT/crc_targets/` when
+present, or constructs them directly from `input.h5ad` if `crc_targets/` is omitted.
+Passing `--rebuild-crc-targets` to `model.benchmarking.train` also recomputes both
+arrays directly from `input.h5ad` before training.

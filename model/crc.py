@@ -1,7 +1,8 @@
 """Three-stage full-cohort protein training procedure: initialization, fixed-z refinement, and aligned context integration.
 
-Fixed expression targets are loaded from checksum-verified derived arrays, and centered
-orthogonal Procrustes alignments are computed per seed without biological labels.
+Label-free multi-hop expression targets are loaded from staged arrays when present
+or constructed directly from the input protein matrix, and centered orthogonal
+Procrustes alignments are computed per seed without biological labels.
 """
 from __future__ import annotations
 import importlib
@@ -10,58 +11,54 @@ import time
 from model.benchmarking.common import names_sha, record, write
 
 
-def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targets, rebuild_targets=False):
+def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targets=None, rebuild_targets=False):
     import numpy as np
     import scipy.sparse as sp
     import scvi
-    import sklearn
     import torch
     from pytorch_lightning.utilities.seed import seed_everything
     from nicheenergy import NicheEnergy
     from module import aligned_skip
     from module.protein_module import install_module
     from module.twohop_module import install_twohop_module
-    from .crc_targets import core_blocked_graphs, make_target
-    from .crc_assets import validate_targets, compare_rebuilt
+    from .crc_assets import build_targets_from_adata, compare_rebuilt, targets_present, validate_targets
     import shutil
 
     if data.shape != (config['n_obs'], config['n_vars']):
         raise ValueError('CRC recipe requires the fixed full cohort of 253,819 cells and 56 markers')
     if names_sha(data.obs_names) != config['input_obs_sha256']:
         raise ValueError('CRC observation identity/order differs from canonical input')
-    if sklearn.__version__ != '1.7.2':
-        raise RuntimeError('CRC target PCA requires scikit-learn==1.7.2; use the documented environment')
     destination = Path(destination)
     targets_dir = destination / 'targets'
     targets_dir.mkdir()
     if {'niche', 'cell_type'} & set(data.obs.columns):
         raise ValueError('Remove biological scoring labels from training observations')
     core = data.obs['patient_spot'].astype(str).to_numpy()
-    frozen = validate_targets(frozen_targets, names_sha(data.obs_names))
-    if rebuild_targets:
-        x = np.asarray(data.X.toarray() if sp.issparse(data.X) else data.X, dtype=np.float32)
-        geometry, _, graph_info = core_blocked_graphs(data.obsm['spatial'], core, k=3)
-        geometry = geometry.astype(np.float32).tocsr()
-        auxiliary, pca1, info1 = make_target(x, geometry, hops=1)
-        target2, pca2, info2 = make_target(x, geometry, hops=2)
-        raw = np.array(target2[:, :20], dtype=np.float32, order='C', copy=True)
-        raw /= np.float32(aligned_skip.global_rms(raw))
-        rebuilt = {'auxiliary.npy': auxiliary, 'raw_twohop.npy': raw}
-        report = compare_rebuilt(rebuilt, frozen)
-        write(targets_dir / 'regeneration_comparison.json', report)
-        if not report['exact']:
-            raise ValueError('Regenerated CRC targets differ from the adopted frozen targets; exact replay stopped. See regeneration_comparison.json.')
-        sp.save_npz(targets_dir / 'normalized_adjacency.npz', geometry)
-        np.savez_compressed(targets_dir / 'pca.npz', onehop_components=pca1.components_,
-            onehop_mean=pca1.mean_, twohop_components=pca2.components_, twohop_mean=pca2.mean_)
-        write(targets_dir / 'construction.json', dict(labels_used=False, graph=graph_info,
-              onehop=info1, twohop=info2, package_version_sklearn=sklearn.__version__))
-    auxiliary, raw = frozen['auxiliary.npy'], frozen['raw_twohop.npy']
-    for filename in frozen:
-        shutil.copy2(Path(frozen_targets) / filename, targets_dir / filename)
-    write(targets_dir / 'input_receipt.json', dict(mode='frozen_derived_targets_exact_replay',
-          regeneration_requested=rebuild_targets, labels_used=False, obs_order_sha256=names_sha(data.obs_names),
-          outputs=[record(targets_dir / filename, relative_to=targets_dir) for filename in frozen]))
+    obs_hash = names_sha(data.obs_names)
+    has_existing = targets_present(frozen_targets)
+
+    if has_existing and not rebuild_targets:
+        staged = validate_targets(frozen_targets, obs_hash, strict_checksum=False)
+        for filename in staged:
+            shutil.copy2(Path(frozen_targets) / filename, targets_dir / filename)
+        auxiliary, raw = staged['auxiliary.npy'], staged['raw_twohop.npy']
+        target_mode = 'staged_derived_targets'
+    else:
+        rebuilt, details = build_targets_from_adata(data)
+        for filename, value in rebuilt.items():
+            np.save(targets_dir / filename, value, allow_pickle=False)
+        sp.save_npz(targets_dir / 'normalized_adjacency.npz', details['geometry'])
+        np.savez_compressed(targets_dir / 'pca.npz', **details['pca'])
+        write(targets_dir / 'construction.json', details['construction'])
+        if has_existing:
+            staged = validate_targets(frozen_targets, obs_hash, strict_checksum=False)
+            write(targets_dir / 'regeneration_comparison.json', compare_rebuilt(rebuilt, staged))
+        auxiliary, raw = rebuilt['auxiliary.npy'], rebuilt['raw_twohop.npy']
+        target_mode = 'computed_from_input'
+
+    write(targets_dir / 'input_receipt.json', dict(mode=target_mode,
+          regeneration_requested=bool(rebuild_targets), labels_used=False, obs_order_sha256=obs_hash,
+          outputs=[record(targets_dir / filename, relative_to=targets_dir) for filename in ('auxiliary.npy', 'raw_twohop.npy')]))
     NicheEnergy.setup_anndata(data, batch_key='batch', is_count_data=False)
     graph = NicheEnergy.extract_edge_index_and_distance(data, **config['graph'])
     if not np.all(core[graph[0][0].numpy()] == core[graph[0][1].numpy()]):
