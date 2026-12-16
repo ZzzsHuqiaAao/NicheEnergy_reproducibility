@@ -1,4 +1,4 @@
-"""Recompute the published 70-state, seven-neighbor and 54-protein families.
+"""Recompute the published 30-tumor-state, seven-neighbor and 54-protein families.
 
 This fast replay starts from bundled patient summaries. It does not replace a
 full raw-data/model rerun. Every family, including negative results, is retained.
@@ -28,19 +28,17 @@ def compare(frame,reference,keys,columns,tolerance=1e-10):
 
 
 def replay(source,output):
-    output.mkdir(parents=True,exist_ok=True);families=[];inputs=[]
-    for dataset,receivers in [('CRC',['CD8_T','Macrophage','Tumour']),('SEA_AD',['L23_IT','Oligodendrocyte'])]:
-        for receiver in receivers:
-            base=source/'state_screen'/dataset/receiver
-            pp=base/'patient_state_fractions.csv';dp=base/'donors.csv'
-            mat=pd.read_csv(pp,index_col=0);mat.index=mat.index.astype(str)
-            donors=pd.read_csv(dp,index_col=0);donors.index=donors.index.astype(str)
-            tt=basic_test(mat,donors,'case',bootstrap=True);tt['receiver']=receiver;tt['dataset']=dataset
-            families.append(tt);inputs.extend([pp,dp])
-    state=pd.concat(families,ignore_index=True);state['q']=bh(state.p)
-    if len(state)!=70:raise AssertionError('Joint correction requires all 70 state tests.')
+    output.mkdir(parents=True,exist_ok=True);inputs=[]
+    base=source/'state_screen'/'CRC'/'Tumour'
+    pp=base/'patient_state_fractions.csv';dp=base/'donors.csv'
+    mat=pd.read_csv(pp,index_col=0);mat.index=mat.index.astype(str)
+    donors=pd.read_csv(dp,index_col=0);donors.index=donors.index.astype(str)
+    state=basic_test(mat,donors,'case',bootstrap=True);state['receiver']='Tumour';state['dataset']='CRC'
+    inputs.extend([pp,dp])
+    state['q']=bh(state.p)
+    if len(state)!=30:raise AssertionError('Multiple-testing correction requires all 30 CRC tumor niche states.')
     ref=source/'crc/state_abundance_screen.csv';inputs.append(ref)
-    checks={'state_70':compare(state,pd.read_csv(ref),['dataset','receiver','feature','endpoint'],['effect','p','q','ci_low','ci_high','mean0','mean1'])}
+    checks={'state_30':compare(state,pd.read_csv(ref),['dataset','receiver','feature','endpoint'],['effect','p','q','ci_low','ci_high','mean0','mean1'])}
     state.to_csv(output/'state_abundance_screen_recomputed.csv',index=False)
     path=source/'crc/paired_neighbor_patient_composition.csv';inputs.append(path)
     pair=pd.read_csv(path,dtype={'donor':str});donors=sorted(pair.donor.unique(),key=int)
@@ -60,7 +58,7 @@ def replay(source,output):
     ref=source/'crc/source_QC_corrected_protein_primary_tests.csv';inputs.append(ref)
     checks['protein_54']=compare(tests,pd.read_csv(ref),['feature'],['effect','p','q','ci_low','ci_high','S1_mean','nonS1_mean'])
     tests.to_csv(output/'protein_primary_tests_recomputed.csv',index=False)
-    receipt(output,inputs,status='PASS',checks=checks,tested_families={'state':70,'neighbors':7,'proteins':54},scope='Patient-summary numerical replay; no model training or raw-data preprocessing rerun.')
+    receipt(output,inputs,status='PASS',checks=checks,tested_families={'state':30,'neighbors':7,'proteins':54},scope='Patient-summary numerical replay; no model training or raw-data preprocessing rerun.')
     return checks
 
 

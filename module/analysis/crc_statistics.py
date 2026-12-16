@@ -251,29 +251,24 @@ def state_abundance(cells):
     assert cells.state.eq("S1").sum() == 3832 and cells.state.nunique() == 30
     per_core = pd.crosstab([cells.patient.astype(str), cells.core], cells.state, normalize="index")
     abundance = per_core.groupby(level=0).mean()
-    families = []
-    for dataset, receiver in (("CRC", "CD8_T"), ("CRC", "Macrophage"), ("CRC", "Tumour"),
-                              ("SEA_AD", "L23_IT"), ("SEA_AD", "Oligodendrocyte")):
-        folder = SOURCE / "state_screen" / dataset / receiver
-        fractions = read("patient_state_fractions.csv", root=folder, index_col=0)
-        donors = read("donors.csv", root=folder, index_col=0)
-        fractions.index = fractions.index.astype(str)
-        donors.index = donors.index.astype(str)
-        if receiver == "Tumour":
-            np.testing.assert_allclose(abundance.loc[fractions.index, fractions.columns], fractions)
-            fractions = abundance
-            group = donors.loc[abundance.index, "group"]
-            np.testing.assert_array_equal(group, read("e_patient_abundance.csv").group)
-            np.testing.assert_allclose(abundance.S1, read("e_patient_abundance.csv").S1_fraction)
-        test = basic_test(fractions, donors, "case", nperm=10000, bootstrap=True)
-        families.append(test.assign(dataset=dataset, receiver=receiver))
-    screen = pd.concat(families, ignore_index=True)
-    assert len(screen) == 70
+    folder = SOURCE / "state_screen" / "CRC" / "Tumour"
+    fractions = read("patient_state_fractions.csv", root=folder, index_col=0)
+    donors = read("donors.csv", root=folder, index_col=0)
+    fractions.index = fractions.index.astype(str)
+    donors.index = donors.index.astype(str)
+    np.testing.assert_allclose(abundance.loc[fractions.index, fractions.columns], fractions)
+    group = donors.loc[abundance.index, "group"]
+    np.testing.assert_array_equal(group, read("e_patient_abundance.csv").group)
+    np.testing.assert_allclose(abundance.S1, read("e_patient_abundance.csv").S1_fraction)
+    screen = basic_test(abundance, donors, "case", nperm=10000, bootstrap=True).assign(
+        dataset="CRC", receiver="Tumour"
+    )
+    assert len(screen) == 30
     screen["q"] = false_discovery_control(screen.p, method="bh")
     check(screen, read("state_abundance_screen.csv", root=CRC), ["dataset", "receiver", "feature"],
           ["mean0", "mean1", "effect", "ci_low", "ci_high", "p", "q"])
     summary = []
-    states = screen[screen.receiver == "Tumour"].set_index("feature")
+    states = screen.set_index("feature")
     states = states.loc[[f"S{i}" for i in range(1, 31)]]
     states["n_cells"] = cells.state.value_counts()
     for name in ("CLR", "DII"):

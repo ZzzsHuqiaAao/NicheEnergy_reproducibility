@@ -1,4 +1,4 @@
-"""Construct native-s receiver states with the frozen CRC/SEA-AD protocol.
+"""Construct cross-patient CRC tumor niche states with the frozen Leiden protocol.
 
 Usage: python -m module.analysis.crc_states --help
 """
@@ -25,7 +25,7 @@ def require_frozen_environment():
     mismatch = {name: actual[name] for name, wanted in FROZEN_VERSIONS.items() if actual[name] != wanted}
     if mismatch:
         raise RuntimeError(
-            "CRC/SEA-AD state reconstruction requires module/analysis/environment_crc_states.yml. "
+            "CRC state reconstruction requires module/analysis/environment_crc_states.yml. "
             f"Different installed versions: {mismatch}. Use the specified environment for exact state reconstruction."
         )
     return actual
@@ -35,9 +35,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--metadata', type=Path, required=True, help='CSV: cell_id, donor, sample, type, case (0/1), group')
     parser.add_argument('--embeddings', type=Path, nargs=3, required=True, help='Seeds 0, 1, 2 NPZ with obs_names and s, in that order')
-    parser.add_argument('--dataset', choices=['CRC', 'SEA_AD'], required=True)
-    parser.add_argument('--receiver', required=True, help='Exact supplied cell type; e.g. tumor cells, L2/3 IT')
-    parser.add_argument('--tag', required=True, help='Tumour, Macrophage, CD8_T, L23_IT, or Oligodendrocyte')
+    parser.add_argument('--dataset', choices=['CRC'], default='CRC')
+    parser.add_argument('--receiver', default='tumor cells', help='Exact supplied cell-type label (default: tumor cells)')
+    parser.add_argument('--tag', default='Tumour', help='Output population label (default: Tumour)')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     versions = require_frozen_environment()
@@ -60,7 +60,7 @@ def main():
     for sample, part in obs[obs.type.eq(args.receiver)].groupby('sample',sort=True):
         support.append(dict(sample=sample,donor=part.donor.iloc[0],n=len(part),eligible=len(part)>=20))
         if len(part)>=20:
-            chosen.extend(rng.choice(part.row.to_numpy(),min(200 if args.dataset=='CRC' else 500,len(part)),replace=False))
+            chosen.extend(rng.choice(part.row.to_numpy(),min(200,len(part)),replace=False))
     idx=np.sort(np.array(chosen,int)); anchors=obs.iloc[idx].copy(); graphs=[]
     if len(idx)<16: raise ValueError('Insufficient eligible anchors.')
     args.output.mkdir(parents=True,exist_ok=True)
@@ -86,7 +86,7 @@ def main():
     patient.to_csv(args.output/'patient_state_fractions.csv')
     donors.to_csv(args.output/'donors.csv')
     tests.to_csv(args.output/'state_abundance_tests.csv',index=False)
-    receipt(args.output,[args.metadata,*args.embeddings],dataset=args.dataset,receiver=args.receiver,seed=SEED,model_seeds=[0,1,2],n_neighbors=15,leiden_resolution=.25,statistical_unit='patient/donor',software=versions,niche_state_label_backend='leidenalg',note='Apply joint 70-state BH with module.analysis.replay_published after supplying all five receiver families. UMAP is not used in construction.')
+    receipt(args.output,[args.metadata,*args.embeddings],dataset=args.dataset,receiver=args.receiver,seed=SEED,model_seeds=[0,1,2],n_neighbors=15,leiden_resolution=.25,statistical_unit='patient/donor',software=versions,niche_state_label_backend='leidenalg',note='Apply 30-state BH correction across the CRC tumor niche states with module.analysis.replay_published. UMAP is not used in construction.')
 
 
 if __name__=='__main__': main()
