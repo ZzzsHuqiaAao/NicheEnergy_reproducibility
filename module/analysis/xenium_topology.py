@@ -1,4 +1,4 @@
-"""Optional regeneration of alpha complexes for Fig. 4i,j and Fig. S24."""
+"""Optional regeneration of alpha complexes for Fig. 4i,j and Fig. S23."""
 import argparse
 import hashlib
 from pathlib import Path

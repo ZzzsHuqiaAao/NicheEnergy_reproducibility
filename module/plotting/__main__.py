@@ -17,10 +17,10 @@ COMMANDS = {
 }
 GROUPS = {
     "benchmark": ["Figure2.pdf", *(f"FigureS{i}.pdf" for i in range(1, 6))],
-    "spatial": ["Figure3.pdf", *(f"FigureS{i}.pdf" for i in range(6, 22))],
-    "xenium": ["Figure4.pdf", "FigureS22.pdf", "FigureS23.pdf", "FigureS24.pdf"],
-    "molecular": ["Figure5.pdf", "FigureS25.pdf"],
-    "crc": ["Figure6.pdf", "FigureS26.pdf", "TableS1.csv"],
+    "spatial": ["Figure3.pdf", *(f"FigureS{i}.pdf" for i in range(6, 21))],
+    "xenium": ["Figure4.pdf", "FigureS21.pdf", "FigureS22.pdf", "FigureS23.pdf"],
+    "molecular": ["Figure5.pdf", "FigureS24.pdf"],
+    "crc": ["Figure6.pdf", "FigureS25.pdf", "TableS1.csv"],
 }
 
 

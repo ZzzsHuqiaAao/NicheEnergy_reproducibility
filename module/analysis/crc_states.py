@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from ._io import embeddings, receipt
-from ._kernels.state_statistics import basic_test
+from ._kernels.state_statistics import tumor_state_tests
 
 SEED = 20261009
 FROZEN_VERSIONS = {
@@ -46,22 +46,23 @@ def main():
     from scipy import sparse
     obs = pd.read_csv(args.metadata, dtype={'cell_id': str, 'donor': str, 'sample': str})
     required = {'cell_id','donor','sample','type','case','group'}
-    if not required.issubset(obs) or not obs.cell_id.is_unique:
+    if not required.issubset(obs) or not obs.cell_id.is_unique or obs[list(required)].isna().any().any():
         raise ValueError(f'Metadata requires unique cell_id and columns {sorted(required)}')
     if obs.groupby('donor')['case'].nunique().max()!=1 or obs.groupby('sample').donor.nunique().max()!=1:
         raise ValueError('Each patient has one case label and each sample has one patient.')
-    if not set(obs.case).issubset({0,1}):
+    if not obs.case.map({0: 'CLR', 1: 'DII'}).eq(obs.group).all():
         raise ValueError('case must be 0/1; CRC: CLR=0, DII=1.')
     obs['row'] = np.arange(len(obs))
     ss = [embeddings(p, obs.cell_id) for p in args.embeddings]
     if any(x.shape != (len(obs),20) for x in ss):
         raise ValueError('Frozen state protocol requires 20-dimensional native s.')
-    rng=np.random.default_rng(SEED); chosen=[]; support=[]
-    for sample, part in obs[obs.type.eq(args.receiver)].groupby('sample',sort=True):
-        support.append(dict(sample=sample,donor=part.donor.iloc[0],n=len(part),eligible=len(part)>=20))
-        if len(part)>=20:
-            chosen.extend(rng.choice(part.row.to_numpy(),min(200,len(part)),replace=False))
-    idx=np.sort(np.array(chosen,int)); anchors=obs.iloc[idx].copy(); graphs=[]
+    # Include every tumor cell in an eligible core, in original input order.
+    tumor = obs.loc[obs.type.eq(args.receiver)]
+    support = tumor.groupby("sample").agg(donor=("donor", "first"), n=("row", "size"))
+    support["eligible"] = support.n.ge(20)
+    anchors = tumor.loc[tumor["sample"].isin(support.index[support.eligible])].copy()
+    idx = anchors.row.to_numpy()
+    graphs = []
     if len(idx)<16: raise ValueError('Insufficient eligible anchors.')
     args.output.mkdir(parents=True,exist_ok=True)
     for seed,s in enumerate(ss):
@@ -72,21 +73,28 @@ def main():
     a=ad.AnnData(np.asarray(ss[0][idx],np.float32)); a.obsp['connectivities']=(sum(graphs)/3).tocsr()
     a.uns['neighbors']={'connectivities_key':'connectivities','distances_key':'distances','params':{'n_neighbors':15,'method':'umap','metric':'euclidean','use_rep':'X'}}
     sc.tl.leiden(a,resolution=.25,random_state=SEED,flavor="leidenalg")
-    # Map Leiden integers directly to S numbers, without sorting states.
+    # Leiden returns communities in decreasing size order in this environment.
     anchors['state']='S'+a.obs.leiden.astype(int).add(1).astype(str).to_numpy()
+    if not anchors.state.value_counts().loc["S1"] == anchors.state.value_counts().max():
+        raise RuntimeError("Expected S1 to be the largest consensus state.")
     fractions=pd.crosstab(anchors['sample'],anchors.state,normalize='index')
     fractions['donor']=anchors.groupby('sample').donor.first()
     patient=fractions.groupby('donor').mean()
     donors=anchors.groupby('donor')[['case','group']].first()
-    tests=basic_test(patient,donors,'case',bootstrap=True)
+    tests = tumor_state_tests(patient, donors)
     tests['dataset']=args.dataset; tests['receiver']=args.tag
     anchors.to_csv(args.output/'anchors.csv.gz',index=False)
-    pd.DataFrame(support).to_csv(args.output/'sample_support.csv',index=False)
+    support.to_csv(args.output/'sample_support.csv')
     fractions.to_csv(args.output/'sample_state_fractions.csv')
     patient.to_csv(args.output/'patient_state_fractions.csv')
     donors.to_csv(args.output/'donors.csv')
     tests.to_csv(args.output/'state_abundance_tests.csv',index=False)
-    receipt(args.output,[args.metadata,*args.embeddings],dataset=args.dataset,receiver=args.receiver,seed=SEED,model_seeds=[0,1,2],n_neighbors=15,leiden_resolution=.25,statistical_unit='patient/donor',software=versions,niche_state_label_backend='leidenalg',note='Apply 30-state BH correction across the CRC tumor niche states with module.analysis.replay_published. UMAP is not used in construction.')
+    receipt(args.output, [args.metadata, *args.embeddings], dataset=args.dataset,
+            receiver=args.receiver, seed=SEED, model_seeds=[0, 1, 2],
+            n_neighbors=15, leiden_resolution=.25, statistical_unit='patient/donor',
+            software=versions, niche_state_label_backend='leidenalg',
+            min_cells_per_core=20, n_cores=int(support.eligible.sum()),
+            n_cells=len(anchors), n_patients=len(patient), state_BH_family=len(tests))
 
 
 if __name__=='__main__': main()

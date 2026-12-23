@@ -1,4 +1,4 @@
-"""Patient-level reconstruction of Figure 6, Supplementary Figure S26 and Table S1."""
+"""Patient-level reconstruction of Figure 6, Supplementary Figure S25 and Table S1."""
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 
 from ._kernels.paired_neighborhood import CATS, paired_tests
 from ._kernels.protein_statistics import paired_stats
-from ._kernels.state_statistics import basic_test
+from ._kernels.state_statistics import tumor_state_tests
 
 SOURCE = Path(__file__).resolve().parent / "source_data"
 CRC = SOURCE / "crc"
@@ -42,7 +42,10 @@ def representative_cores():
         by_patient = table.groupby([core.group, core.patient]).mean()
         centers = by_patient.groupby(level=0).mean().loc[core.group].to_numpy()
         distance += .25 * ((np.sqrt(table) - np.sqrt(centers)) ** 2).sum(axis=1)
-    eligible = core.n_cells.ge(500) & core.n_frozen_anchors.ge(20)
+    inclusion = read("d_inclusion.csv").set_index("core").loc[core.index]
+    np.testing.assert_array_equal(core.n_frozen_anchors, inclusion.n_ge20)
+    eligible = core.n_cells.ge(500) & inclusion.n_ge20.ge(20)
+    np.testing.assert_array_equal(eligible, core.eligible)
     chosen = distance[eligible].sort_index().groupby(core.group).idxmin()
     np.testing.assert_allclose(distance, core.selection_distance, atol=1e-12)
     assert set(chosen) == set(core.index[core.selected])
@@ -247,77 +250,115 @@ def classification():
 
 
 def state_abundance(cells):
-    assert len(cells) == 18283 and cells.cell_id.is_unique and cells.core.nunique() == 129
-    assert cells.state.eq("S1").sum() == 3832 and cells.state.nunique() == 30
-    per_core = pd.crosstab([cells.patient.astype(str), cells.core], cells.state, normalize="index")
-    abundance = per_core.groupby(level=0).mean()
-    folder = SOURCE / "state_screen" / "CRC" / "Tumour"
-    fractions = read("patient_state_fractions.csv", root=folder, index_col=0)
-    donors = read("donors.csv", root=folder, index_col=0)
-    fractions.index = fractions.index.astype(str)
-    donors.index = donors.index.astype(str)
-    np.testing.assert_allclose(abundance.loc[fractions.index, fractions.columns], fractions)
-    group = donors.loc[abundance.index, "group"]
-    np.testing.assert_array_equal(group, read("e_patient_abundance.csv").group)
-    np.testing.assert_allclose(abundance.S1, read("e_patient_abundance.csv").S1_fraction)
-    screen = basic_test(abundance, donors, "case", nperm=10000, bootstrap=True).assign(
-        dataset="CRC", receiver="Tumour"
-    )
-    assert len(screen) == 30
-    screen["q"] = false_discovery_control(screen.p, method="bh")
-    check(screen, read("state_abundance_screen.csv", root=CRC), ["dataset", "receiver", "feature"],
-          ["mean0", "mean1", "effect", "ci_low", "ci_high", "p", "q"])
-    summary = []
+    """Reconstruct Figure 6d and the complete 34-state abundance screen."""
+    inclusion = read("d_inclusion.csv").set_index("core")
+    assert len(inclusion) == 140 and inclusion.n_cells.sum() == 46876
+    expected = inclusion.n_cells.where(inclusion.n_cells >= 20, 0)
+    np.testing.assert_array_equal(inclusion.n_ge20, expected)
+    assert len(cells) == expected.sum() == 46777 and cells.core.nunique() == 129
+    assert cells.cell_id.is_unique and cells.analysis_row.is_monotonic_increasing and cells.analysis_row.is_unique
+    np.testing.assert_array_equal(cells.groupby("core").size().reindex(expected.index, fill_value=0), expected)
+    np.testing.assert_array_equal(cells.patient, inclusion.loc[cells.core, "patient"])
+    np.testing.assert_array_equal(cells.group, inclusion.loc[cells.core, "group"])
+    np.testing.assert_array_equal(cells.is_S1, cells.state.eq("S1"))
+    assert cells.is_S1.sum() == 7864 and cells.state.nunique() == 34
+
+    # Average within each core, then give every eligible core equal patient weight.
+    counts = pd.crosstab([cells.patient, cells.core], cells.state)
+    fractions = counts.div(counts.sum(axis=1), axis=0)
+    for values, filename in [(counts, "core_state_counts.csv"), (fractions, "core_state_fractions.csv")]:
+        check(values.reset_index(), read(filename), ["patient", "core"], list(counts.columns))
+    abundance = fractions.groupby(level="patient").mean()
+    check(abundance.reset_index(), read("patient_state_fractions.csv"), ["patient"], list(counts.columns))
+    abundance.index = abundance.index.astype(str)
+    abundance = abundance.sort_index()
+    group = read("a_cohort.csv", dtype={"patient": str}).set_index("patient").group.loc[abundance.index]
+    assert group.value_counts().to_dict() == {"CLR": 17, "DII": 18}
+    np.testing.assert_array_equal(cells.group, group.loc[cells.patient.astype(str)])
+    reference = read("d_patient_abundance.csv", dtype={"patient": str}).set_index("patient")
+    np.testing.assert_array_equal(group, reference.loc[abundance.index, "group"])
+    np.testing.assert_allclose(abundance.S1, reference.loc[abundance.index, "S1_fraction"])
+    donors = pd.DataFrame({"case": group.eq("DII").astype(int)})
+    screen = tumor_state_tests(abundance, donors).assign(dataset="CRC", receiver="Tumour")
     states = screen.set_index("feature")
-    states = states.loc[[f"S{i}" for i in range(1, 31)]]
-    states["n_cells"] = cells.state.value_counts()
+    states["n_cells"] = counts.sum()
+    states["n_cores_positive"] = counts.gt(0).sum()
+    states["n_patients_positive"] = abundance.gt(0).sum()
+    assert len(states) == 34 and states.n_cells.is_monotonic_decreasing
+    summary = []
     for name in ("CLR", "DII"):
         subset = abundance.loc[group == name]
-        states[f"n_{name}"] = subset.gt(0).sum()
-        patients = subset.S1.to_numpy() * 100
-        bootstrap = np.random.default_rng(20261009).choice(patients, (5000, len(patients)))
-        low, high = np.quantile(bootstrap.mean(axis=1), [.025, .975])
-        summary.append(dict(group=name, n=len(patients), mean=patients.mean(), ci_low=low, ci_high=high))
+        states[f"n_{name}"] = states[f"n_positive_{name}"] = subset.gt(0).sum()
+        for feature in states.index:
+            patients = subset[feature].to_numpy() * 100
+            bootstrap = np.random.default_rng(20261009).choice(patients, (5000, len(patients)))
+            low, high = np.quantile(bootstrap.mean(axis=1), [.025, .975])
+            summary.append(dict(feature=feature, group=name, n=len(patients),
+                                mean=patients.mean(), ci_low=low, ci_high=high))
     summary = pd.DataFrame(summary)
-    check(summary, read("e_abundance_summary.csv"), ["group"], ["n", "mean", "ci_low", "ci_high"])
+    check(states.reset_index(), read("state_abundance_screen.csv", root=CRC),
+          ["dataset", "receiver", "feature"], ["mean0", "mean1", "effect", "ci_low", "ci_high", "p", "q",
+          "family_size", "n_cells", "n_cores_positive", "n_patients_positive", "n_positive_CLR", "n_positive_DII"])
+    cols = ["n", "mean", "ci_low", "ci_high"]
+    check(summary, read("all_state_group_summary.csv"), ["feature", "group"], cols)
+    s1 = summary[summary.feature == "S1"].drop(columns="feature").reset_index(drop=True)
+    check(s1, read("d_abundance_summary.csv"), ["group"], cols)
     return dict(abundance=abundance.assign(group=group), states=states, screen=screen,
-                abundance_summary=summary)
+                abundance_summary=s1)
 
 
 def matched_contrasts(cells):
-    support = cells.assign(S1=cells.state.eq("S1")).groupby(["patient", "core", "S1"]).size()
-    support = support.unstack(fill_value=0)
-    matched = support.loc[support.min(axis=1) >= 10]
-    assert len(matched) == 35 and tuple(matched.sum()) == (4284, 1885)
-    cores = read("paired_neighbor_core_composition.csv", root=CRC)
+    """Recompute the two paired families from means in the same 71 cores."""
+    support = cells.groupby(["patient", "core", "is_S1"]).size().unstack(fill_value=0)
+    reference = read("paired_core_support.csv").set_index(["patient", "core"]).sort_index()
+    assert support.index.equals(reference.index)
+    np.testing.assert_array_equal(support, reference[["n_nonS1", "n_S1"]])
+    eligible = support.min(axis=1) >= 10
+    np.testing.assert_array_equal(eligible, reference.eligible)
+    matched = support.loc[eligible]
+    assert len(matched) == 71 and tuple(matched.sum()) == (29370, 5012)
+    assert reference[eligible].reset_index().groupby("group").patient.nunique().to_dict() == {"CLR": 16, "DII": 16}
+
+    cores = read("e_core_means.csv")
     observed = cores.pivot(index=["donor", "sample"], columns="S1", values="n_anchors")
     pd.testing.assert_frame_equal(matched, observed, check_names=False)
+    np.testing.assert_allclose(cores[CATS].sum(axis=1), 1)
     neighbor = cores.groupby(["donor", "S1"])[CATS].mean().reset_index()
-    check(neighbor, read("paired_neighbor_patient_composition.csv", root=CRC), ["donor", "S1"], CATS)
+    check(neighbor, read("e_patient_means.csv"), ["donor", "S1"], CATS)
+    # Keep the original patient ordering for seeded tests: numeric for neighbors,
+    # lexicographic for proteins.
     first = neighbor[neighbor.S1].set_index("donor")[CATS]
     other = neighbor[~neighbor.S1].set_index("donor")[CATS]
-    assert len(first) == len(other) == 25 and first.index.equals(other.index)
+    assert len(first) == len(other) == 32 and first.index.equals(other.index)
     nstats = paired_tests(first, other, CATS)
-    check(nstats, read("f_neighbor_tests.csv"), ["feature"], list(nstats.columns[1:]))
+    check(nstats, read("e_neighbor_tests.csv"), ["feature"], list(nstats.columns[1:]))
     n_delta = first - other
-    proteins = read("protein_primary_patient_means.csv", root=CRC, dtype={"donor": str})
-    names = [col for col in proteins if col not in ["donor", "S1", "CD30", "MMP12"]]
-    first = proteins[proteins.S1].set_index("donor")[names].sort_index()
-    other = proteins[~proteins.S1].set_index("donor")[names].sort_index()
+
+    proteins = read("f_core_means.csv", dtype={"donor": str})
+    keys = ["donor", "sample", "S1"]
+    pd.testing.assert_index_equal(proteins.astype({"donor": int}).set_index(keys).index.sort_values(),
+                                  cores.set_index(keys).index.sort_values())
+    names = [col for col in proteins if col not in keys]
+    assert len(names) == 54 and not {"CD30", "MMP12"}.intersection(names)
+    patient = proteins.groupby(["donor", "S1"])[names].mean()
+    check(patient.reset_index(), read("f_patient_means.csv", dtype={"donor": str}), ["donor", "S1"], names)
+    first, other = (patient.xs(flag, level="S1") for flag in (True, False))
     assert first.index.equals(other.index) and set(first.index.astype(int)) == set(n_delta.index)
-    assert first.index.is_unique and len(names) == 54
     delta = first - other
     pstats = pd.DataFrame([dict(feature=col, S1_mean=first[col].mean(), nonS1_mean=other[col].mean(),
                                 **paired_stats(delta[col])) for col in names])
     pstats["q"] = false_discovery_control(pstats.p, method="bh")
-    check(pstats, read("g_protein_tests.csv"), ["feature"], list(pstats.columns[1:]))
-    for values, filename in [(n_delta, "f_neighbor_fractions.csv"), (delta[PROTEINS], "g_protein_intensities.csv")]:
+    pstats["family_size"] = len(pstats)
+    check(pstats, read("f_protein_tests.csv"), ["feature"], list(pstats.columns[1:]))
+    for values, filename in [(n_delta, "e_neighbor_fractions.csv"), (delta[PROTEINS], "f_protein_intensities.csv"),
+                             (delta, "f_protein_intensities_all54.csv")]:
         ref = read(filename).pivot(index="patient", columns="feature", values="patient_difference_S1_minus_nonS1")
+        assert ref.shape == values.shape
         np.testing.assert_allclose(values, ref.loc[values.index.astype(int), values.columns], atol=1e-12)
     return dict(neighbors=n_delta, neighbor_tests=nstats, proteins=delta, protein_tests=pstats)
 
 
 def analyze():
-    cells = read("d_sampled_tumor_cells.csv.gz")
-    return dict(cores=representative_cores(), umap=cells, **classification(), **state_abundance(cells),
+    cells = read("d_tumor_cells.csv.gz")
+    return dict(cores=representative_cores(), tumor_cells=cells, **classification(), **state_abundance(cells),
                 **matched_contrasts(cells))

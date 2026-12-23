@@ -65,3 +65,20 @@ def get_neighbors(obs,coords,indices):
         # Explicit self exclusion also handles exact-coordinate ties.
         for j,(cell,cand) in enumerate(zip(target,nn)):ans[out[j]]=cand[cand!=cell][:10]
     return ans
+
+
+def tumor_state_tests(fractions, donors):
+    """Test all CRC states as one family, using fixed patient and feature order."""
+    # Both orders affect the assignment of seeded permutations and bootstrap draws.
+    fractions = fractions.sort_index(key=lambda index: index.astype(str)).sort_index(axis=1)
+    if not fractions.index.is_unique or not donors.index.is_unique:
+        raise ValueError("Expected a single row per patient.")
+    if not fractions.index.isin(donors.index).all() or not np.isfinite(fractions).all().all():
+        raise ValueError("Each patient must have an observed state fraction and phenotype.")
+    tested = basic_test(fractions, donors, "case", nperm=10000, bootstrap=True)
+    if not tested.status.eq("tested").all():
+        raise ValueError("A complete family of testable CRC tumor states is required.")
+    tested = tested.sort_values("feature", key=lambda names: names.str[1:].astype(int)).reset_index(drop=True)
+    tested["q"] = stats.false_discovery_control(tested.p, method="bh")
+    tested["family_size"] = len(tested)
+    return tested

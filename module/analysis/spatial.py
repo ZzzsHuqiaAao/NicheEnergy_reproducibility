@@ -1,4 +1,4 @@
-"""Figure 3 and Supplementary Figures 6–21 from spatial assignments and coordinates."""
+"""Figure 3 and Supplementary Figures 6–20 from spatial assignments and coordinates."""
 from pathlib import Path
 from string import ascii_lowercase
 
@@ -41,6 +41,44 @@ def scores(data, raw):
             normalized_mutual_info_score(y, z, average_method='arithmetic'))
 
 
+def cortical_section(data, section):
+    """Recover the map and verify each section-specific score before color matching."""
+    mask = (data['section'] == section) & data['evaluated']
+    part = data.copy()
+    for key in ('xy', 'section', 'obs_name', 'reference', 'evaluated'):
+        part[key] = data[key][mask]
+    for key in ('raw', 'mapped', 'raw_by_run'):
+        part[key] = data[key][..., mask]
+    k = len(np.unique(part['reference']))
+    roster = pd.read_csv(DATA / 'cortical_runs.csv')
+    rows = roster[roster.section == section].set_index(['method', 'seed'])
+    expected = pd.MultiIndex.from_product([data['methods'], range(10)], names=rows.index.names)
+    pd.testing.assert_index_equal(rows.index.sort_values(), expected.sort_values())
+    np.testing.assert_array_equal(rows['K'].unique(), [k])
+    np.testing.assert_array_equal(rows.n_evaluated.unique(), [mask.sum()])
+    shown = rows[rows.shown]
+    seed, = shown.index.get_level_values('seed').unique()
+    np.testing.assert_equal(len(shown), len(data['methods']))
+    np.testing.assert_array_equal(part['raw'], part['raw_by_run'][seed])
+    means = {}
+    for i, method in enumerate(data['methods']):
+        valid = []
+        for index, raw in enumerate(part['raw_by_run'][:, i]):
+            row = rows.loc[(method, index)]
+            if row.status in ('TRAINING_FAILED', 'NOT_IN_ADOPTED_RUN_SET'):
+                np.testing.assert_equal(raw, -1)
+                np.testing.assert_equal(pd.isna([row.ARI, row.NMI]).all(), True)
+                continue
+            np.testing.assert_array_equal(np.unique(raw), np.arange(k))
+            values = scores(part, raw)
+            np.testing.assert_allclose(values, [row.ARI, row.NMI], rtol=0, atol=1e-12)
+            valid.append(values)
+        if section == EXAMPLES['MTG']:
+            np.testing.assert_equal(len(valid), 10)
+        means[method] = np.mean(valid, axis=0)
+    return part, means
+
+
 def _scatter(ax, xy, colors, size, invert=True, **kwargs):
     order = np.random.default_rng(330).permutation(len(xy))
     points = ax.scatter(*xy[order].T, c=colors[order], s=size, rasterized=True,
@@ -77,6 +115,14 @@ def matched_colors(data, dataset):
         cohort = pd.read_csv(DATA / 'CRC_full_cohort_counts.csv')
     mapped = []
     for method, raw in zip(data['methods'], data['raw']):
+        if dataset in ('MTG', 'STG'):
+            # Match only layers present in this section, retaining the common L1–L6 palette.
+            layers, compact = np.unique(data['reference'], return_inverse=True)
+            counts = np.zeros((len(layers), len(layers)), dtype=int)
+            np.add.at(counts, (raw, compact), 1)
+            _, columns = linear_sum_assignment(-counts)
+            mapped.append(layers[columns][raw])
+            continue
         if dataset == 'CRC':
             rows = cohort[cohort.method == method].sort_values('raw_cluster')
             counts = rows[list(data['reference_names'])].to_numpy().T
@@ -95,6 +141,9 @@ def matched_colors(data, dataset):
 
 def partition(dataset, section, main=False):
     d = load(dataset)
+    cortical = dataset in ('MTG', 'STG')
+    if cortical:
+        d, means = cortical_section(d, section)
     methods = (MAIN if main else METHODS) + (['STARLING'] if dataset == 'CRC' else [])
     available = list(d['methods'])
     matched = matched_colors(d, dataset)
@@ -126,14 +175,24 @@ def partition(dataset, section, main=False):
             indices = matched[i]
             if main:
                 row = metrics.loc[method]
-                ari, nmi = scores(d, d['raw'][i])
+                if cortical:
+                    ari, nmi = means[method]
+                    np.testing.assert_equal((row.K, row.n_fit), (len(np.unique(d['reference'])), selected.sum()))
+                else:
+                    ari, nmi = scores(d, d['raw'][i])
                 np.testing.assert_equal((selected.sum(), d['evaluated'].sum()),
                                         (row.n_displayed, row.n_evaluated))
                 np.testing.assert_allclose([ari, nmi], [row.ARI, row.NMI], rtol=0, atol=1e-12)
                 ax.text(.5, -.045, f'{ari:.2f} / {nmi:.2f}', ha='center', transform=ax.transAxes)
         _scatter(ax, xy, colors[indices[selected]], size, invert=not (main and dataset == 'CRC'))
+    if cortical:
+        label += f"   ·   K = {len(np.unique(d['reference']))}"
     if main:
-        label += f"   ·   ARI / NMI across {d['evaluated'].sum():,} cells"
+        if cortical:
+            label += "   ·   Mean ARI / NMI over 10 runs"
+            label += f" ({selected.sum():,} cells)"
+        else:
+            label += f"   ·   ARI / NMI across {d['evaluated'].sum():,} cells"
     else:
         ax = axes.flat[len(methods) + 1]
         coords, values = energy(d, section)

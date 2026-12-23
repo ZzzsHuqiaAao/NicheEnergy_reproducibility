@@ -1,4 +1,4 @@
-"""Figure 5 and Supplementary Figure 25."""
+"""Figure 5 and Supplementary Figure 24."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd

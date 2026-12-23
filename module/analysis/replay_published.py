@@ -1,72 +1,118 @@
-"""Recompute the published 30-tumor-state, seven-neighbor and 54-protein families.
+"""Recompute the three CRC test families from bundled patient summaries.
 
-This fast replay starts from bundled patient summaries. It does not replace a
-full raw-data/model rerun. Every family, including negative results, is retained.
+This replay checks the statistics for Figure 6d–f and Supplementary Figure 25.
+For analysis starting from individual cells, see crc_states and crc_paired.
 """
-import argparse,json
+import argparse
+import json
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from ._kernels.state_statistics import basic_test,bh
-from ._kernels.paired_neighborhood import paired_tests,CATS
-from ._kernels.protein_statistics import paired_stats
+from scipy.stats import false_discovery_control
+
 from ._io import receipt
+from ._kernels.paired_neighborhood import CATS, paired_tests
+from ._kernels.protein_statistics import paired_stats
+from ._kernels.state_statistics import tumor_state_tests
 
-ROOT=Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
 
 
-def compare(frame,reference,keys,columns,tolerance=1e-10):
-    left=frame.set_index(keys).sort_index();right=reference.set_index(keys).sort_index()
-    if not left.index.equals(right.index):raise AssertionError('Missing or duplicated endpoint rows.')
-    errors={}
+def compare(frame, reference, keys, columns, tolerance=1e-10):
+    left = frame.set_index(keys, verify_integrity=True).sort_index()
+    right = reference.set_index(keys, verify_integrity=True).sort_index()
+    if not left.index.equals(right.index):
+        raise AssertionError("Missing or unexpected endpoint rows.")
+    errors = {}
     for column in columns:
-        x=left[column].to_numpy(float);y=right[column].to_numpy(float)
-        if not np.array_equal(np.isnan(x),np.isnan(y)):raise AssertionError(f'NA mismatch: {column}')
-        error=float(np.nanmax(np.abs(x-y),initial=0));errors[column]=error
-        if error>tolerance:raise AssertionError(f'{column} mismatch: {error}')
+        x = left[column].to_numpy(float)
+        y = right[column].to_numpy(float)
+        np.testing.assert_allclose(x, y, rtol=0, atol=tolerance, equal_nan=False,
+                                   err_msg=f"Mismatch in {column}")
+        errors[column] = float(np.max(np.abs(x - y)))
     return errors
 
 
-def replay(source,output):
-    output.mkdir(parents=True,exist_ok=True);inputs=[]
-    base=source/'state_screen'/'CRC'/'Tumour'
-    pp=base/'patient_state_fractions.csv';dp=base/'donors.csv'
-    mat=pd.read_csv(pp,index_col=0);mat.index=mat.index.astype(str)
-    donors=pd.read_csv(dp,index_col=0);donors.index=donors.index.astype(str)
-    state=basic_test(mat,donors,'case',bootstrap=True);state['receiver']='Tumour';state['dataset']='CRC'
-    inputs.extend([pp,dp])
-    state['q']=bh(state.p)
-    if len(state)!=30:raise AssertionError('Multiple-testing correction requires all 30 CRC tumor niche states.')
-    ref=source/'crc/state_abundance_screen.csv';inputs.append(ref)
-    checks={'state_30':compare(state,pd.read_csv(ref),['dataset','receiver','feature','endpoint'],['effect','p','q','ci_low','ci_high','mean0','mean1'])}
-    state.to_csv(output/'state_abundance_screen_recomputed.csv',index=False)
-    path=source/'crc/paired_neighbor_patient_composition.csv';inputs.append(path)
-    pair=pd.read_csv(path,dtype={'donor':str});donors=sorted(pair.donor.unique(),key=int)
-    first=pair[pair.S1].set_index('donor').loc[donors,CATS];other=pair[~pair.S1].set_index('donor').loc[donors,CATS]
-    neighbors=paired_tests(first,other,CATS)
-    ref=source/'crc/paired_neighbor_tests.csv';inputs.append(ref)
-    checks['neighbor_7']=compare(neighbors,pd.read_csv(ref),['feature'],['effect','p','q_family','ci_low','ci_high','S1_mean','other_mean'])
-    neighbors.to_csv(output/'paired_neighbor_tests_recomputed.csv',index=False)
-    path=source/'crc/protein_primary_patient_means.csv';inputs.append(path)
-    protein=pd.read_csv(path,dtype={'donor':str})
-    names=[c for c in protein if c not in ['donor','S1','CD30','MMP12']]
-    if len(names)!=54:raise AssertionError('All 54 eligible proteins must enter BH.')
-    # Sort donor strings lexicographically before paired protein tests.
-    first=protein[protein.S1].set_index('donor').sort_index();other=protein[~protein.S1].set_index('donor').sort_index()
-    delta=first[names]-other[names]
-    tests=pd.DataFrame([dict(feature=c,S1_mean=first[c].mean(),nonS1_mean=other[c].mean(),**paired_stats(delta[c])) for c in names]);tests['q']=bh(tests.p)
-    ref=source/'crc/source_QC_corrected_protein_primary_tests.csv';inputs.append(ref)
-    checks['protein_54']=compare(tests,pd.read_csv(ref),['feature'],['effect','p','q','ci_low','ci_high','S1_mean','nonS1_mean'])
-    tests.to_csv(output/'protein_primary_tests_recomputed.csv',index=False)
-    receipt(output,inputs,status='PASS',checks=checks,tested_families={'state':30,'neighbors':7,'proteins':54},scope='Patient-summary numerical replay; no model training or raw-data preprocessing rerun.')
+def paired_rows(table, patients):
+    """Align both groups to the patient order used for the seeded tests."""
+    if len(table) != 2 * len(patients) or table.duplicated(["donor", "S1"]).any():
+        raise ValueError("Expected one S1 and one non-S1 row per paired patient.")
+    return tuple(table.loc[table.S1.eq(s)].set_index("donor").loc[patients]
+                 for s in (True, False))
+
+
+def replay(source, output):
+    output.mkdir(parents=True, exist_ok=True)
+    inputs = []
+    crc = source / "crc"
+
+    def read(name, **kwargs):
+        path = crc / name
+        inputs.append(path)
+        return pd.read_csv(path, float_precision="round_trip", **kwargs)
+
+    # Patient fractions average the eligible cores of each patient equally.
+    fractions = read("figure6/patient_state_fractions.csv", dtype={"patient": str})
+    fractions = fractions.set_index("patient", verify_integrity=True)
+    group = fractions.pop("group")
+    if group.value_counts().to_dict() != {"CLR": 17, "DII": 18}:
+        raise ValueError("Expected 17 CLR and 18 DII patients.")
+    if set(fractions) != {f"S{i}" for i in range(1, 35)}:
+        raise ValueError("All 34 tumor states must enter the abundance screen.")
+    np.testing.assert_allclose(fractions.sum(axis=1), 1, rtol=0, atol=1e-12)
+    donors = group.map({"CLR": 0, "DII": 1}).to_frame("case")
+    state = tumor_state_tests(fractions, donors)
+    state["receiver"] = "Tumour"
+    state["dataset"] = "CRC"
+    checks = {
+        "state_34": compare(state, read("state_abundance_screen.csv"),
+                            ["dataset", "receiver", "feature", "endpoint"],
+                            ["n", "n0", "n1", "mean0", "mean1", "effect", "p", "q",
+                             "ci_low", "ci_high", "family_size"])
+    }
+    state.to_csv(output / "state_abundance_screen_recomputed.csv", index=False)
+
+    # The neighborhood and protein tests use the same 32 patients, but the
+    # original random signs were assigned in numeric and string order, respectively.
+    pair = read("figure6/e_patient_means.csv", dtype={"donor": str})
+    patients = sorted(pair.donor.unique(), key=int)
+    if len(patients) != 32 or group.loc[patients].value_counts().to_dict() != {"CLR": 16, "DII": 16}:
+        raise ValueError("Expected 16 paired patients per group.")
+    first, other = paired_rows(pair, patients)
+    neighbors = paired_tests(first[CATS], other[CATS], CATS)
+    checks["neighbor_7"] = compare(
+        neighbors, read("figure6/e_neighbor_tests.csv"), ["feature"],
+        ["n", "effect", "p", "q_family", "ci_low", "ci_high", "S1_mean", "other_mean"])
+    neighbors.to_csv(output / "paired_neighbor_tests_recomputed.csv", index=False)
+
+    proteins = read("figure6/f_patient_means.csv", dtype={"donor": str})
+    names = [c for c in proteins if c not in {"donor", "S1"}]
+    if len(names) != 54:
+        raise ValueError("All 54 eligible proteins must enter BH correction.")
+    first, other = paired_rows(proteins, sorted(patients))
+    tests = pd.DataFrame([
+        dict(feature=c, S1_mean=first[c].mean(), nonS1_mean=other[c].mean(),
+             **paired_stats(first[c] - other[c])) for c in names
+    ])
+    tests["q"] = false_discovery_control(tests.p, method="bh")
+    checks["protein_54"] = compare(
+        tests, read("figure6/f_protein_tests.csv"), ["feature"],
+        ["n", "effect", "p", "q", "ci_low", "ci_high", "S1_mean", "nonS1_mean"])
+    tests.to_csv(output / "protein_primary_tests_recomputed.csv", index=False)
+    receipt(output, inputs, status="PASS", checks=checks,
+            tested_families={"state": len(state), "neighbors": len(neighbors), "proteins": len(tests)},
+            scope="CRC statistical tests from patient summaries.")
     return checks
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--source',type=Path,default=ROOT/'source_data')
-    p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();print(json.dumps(replay(a.source,a.output),indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=ROOT / "source_data")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(replay(args.source, args.output), indent=2))
 
 
-if __name__=='__main__':main()
+if __name__ == "__main__":
+    main()
