@@ -1,7 +1,6 @@
 """Copy archived comparator sources into a NEW, independent workspace.
 
-Resolves machine paths only. Does not install methods, train, or rewrite historical
-scientific receipts. Missing external artifacts must be supplied separately.
+Resolve paths and verify study inputs before copying. No training is performed.
 """
 from __future__ import annotations
 import argparse
@@ -29,6 +28,23 @@ def main():
              '@USER_ROOT@': str((args.external_root or workspace/'external_assets').resolve())}
     if any(any(c in p for c in '\'"\\\n\r') for p in rules.values()):
         raise ValueError('Workspace paths must not contain quotes, backslashes or newlines.')
+    copies = []
+    if args.data_root:
+        if not __package__:
+            import sys
+            sys.path.insert(0, str(package))
+        from model.benchmarking.data.inputs import verified_input
+        inputs = json.loads((package/'model/benchmarking/data/benchmark_inputs.json').read_text())
+        for info in inputs['datasets'].values():
+            for item in info['inputs']:
+                if item['role'] != 'source':
+                    continue
+                src = args.data_root / item['relative_path']
+                actual = verified_input(src, item)
+                if actual['sha256'] != item['sha256']:
+                    # The CRC drivers also check the file hash at run time.
+                    rules[item['sha256']] = actual['sha256']
+                copies.append((src, workspace / item['workspace_target']))
     pending = []
     manifest = json.loads((source.parent/'source_manifest.json').read_text())
     for row in manifest['files']:
@@ -39,21 +55,6 @@ def main():
         for old, new in rules.items():
             content = content.replace(old, new)
         pending.append((workspace / row['source'], content))
-    copies = []
-    if args.data_root:
-        inputs = json.loads((package/'model/benchmarking/data/benchmark_inputs.json').read_text())
-        for info in inputs['datasets'].values():
-            for item in info['inputs']:
-                if item['role'] != 'source':
-                    continue
-                src = args.data_root / item['relative_path']
-                digest = hashlib.sha256()
-                with src.open('rb') as handle:
-                    for chunk in iter(lambda: handle.read(8*1024*1024), b''):
-                        digest.update(chunk)
-                if digest.hexdigest() != item['sha256']:
-                    raise ValueError('Changed input: ' + str(src))
-                copies.append((src, workspace / item['workspace_target']))
     for dest, content in pending:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content)

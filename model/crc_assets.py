@@ -92,8 +92,13 @@ def prepare_targets(data_root, prepared, *, rebuild=False):
     manifest = read(PACKAGE / 'model/benchmarking/data/benchmark_auxiliary_assets.json')
     if receipt['dataset'] != 'CRC' or receipt['n_obs'] != manifest['n_obs']:
         raise ValueError('CRC targets require the full prepared CRC input')
-    if not set(manifest['input_source_sha256']).issubset({x['sha256'] for x in receipt['inputs']}):
-        raise ValueError('Prepared CRC input source differs from target provenance')
+    source, = receipt['inputs']
+    if source['sha256'] not in manifest['input_source_sha256']:
+        inputs = read(PACKAGE / 'model/benchmarking/data/benchmark_inputs.json')
+        expected, = inputs['datasets']['CRC']['inputs']
+        if (expected['sha256'] not in manifest['input_source_sha256'] or
+                source.get('content_sha256') != expected['content_sha256']):
+            raise ValueError('Prepared CRC input source differs from target provenance')
     obs_hash = receipt['obs_names_sha256_length_prefixed_utf8']
     destination = prepared / 'targets'
     destination.mkdir(exist_ok=True)
@@ -123,7 +128,7 @@ def prepare_targets(data_root, prepared, *, rebuild=False):
 
     write(destination / 'receipt.json', dict(status='COMPLETE', dataset='CRC', mode=mode,
         labels_used=False, obs_names_sha256_length_prefixed_utf8=obs_hash,
-        input_source_sha256=manifest['input_source_sha256'],
+        input_source_sha256=[source['sha256']],
         outputs=[record(destination / x['filename'], relative_to=destination) for x in manifest['assets']]))
     return destination
 

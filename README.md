@@ -2,6 +2,8 @@
 
 This repository contains the benchmarking workflows, biological analysis notebooks, and numerical source data accompanying the **NicheEnergy** study (companion software package: [NicheEnergy](https://github.com/ZzzsHuqiaAao/NicheEnergy)).
 
+[Prepare the five benchmark datasets and Xenium from public files](model/benchmarking/data/README.md).
+
 ## Repository structure
 
 - `analysis/`: interactive notebooks and panel scripts for spatial domain, tumor interface, persistent homology, niche-associated molecular expression, and colorectal cancer cohort analyses (Figures 3–6 and Supplementary Figs. 6–23).

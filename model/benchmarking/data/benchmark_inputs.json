@@ -14,24 +14,27 @@
           "role": "source",
           "sha256": "139ba8f1b8023a39e89c2150810266fcf909e33089684ee386942ee808d77530",
           "bytes": 49442612,
-          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep1.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep1.h5ad",
+          "url": "https://drive.google.com/file/d/1aM31_Zp1CQnipOpCGXtYsfIAChWMIY2P/view"
         },
         {
           "relative_path": "mtg_merfish/H18.06.006.MTG.4000.expand.rep2.h5ad",
           "role": "source",
           "sha256": "1b3313d6d5406be91c9f4389c75347ca0be3aa30ea4d6b30691ff8f9772e5a3f",
           "bytes": 65639631,
-          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep2.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep2.h5ad",
+          "url": "https://drive.google.com/file/d/1XIBSxfluaVUxHD2NRrFB-NjsNz8M3Qs9/view"
         },
         {
           "relative_path": "mtg_merfish/H18.06.006.MTG.4000.expand.rep3.h5ad",
           "role": "source",
           "sha256": "a900d6c3876245f72b35a9b07bb94d4b82096d2c9e02c41408ed1ba0096c0b7d",
           "bytes": 64428070,
-          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep3.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/mtg_merfish/H18.06.006.MTG.4000.expand.rep3.h5ad",
+          "url": "https://drive.google.com/file/d/1Nhlm57XGKy-YHqFnS5AFphv3x7CbFygt/view"
         }
       ],
-      "processed_deposit_url": null
+      "processed_deposit_url": "https://drive.google.com/drive/folders/1jeAZge-0wJ1gkHEKC4P6PIalumn2A68p"
     },
     "STG": {
       "n_obs": 14924,
@@ -44,10 +47,13 @@
           "role": "source",
           "sha256": "b7955b6d7d2af384acf2f5379b050137e29510e4728e6bcb0dd34d40017b5838",
           "bytes": 30021476,
-          "workspace_target": "SIMVI_reproducibility/datasets/stg_merfish/stg_concat.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/stg_merfish/stg_concat.h5ad",
+          "content_sha256": "e3566cb15d1478211be3a04a152f00d33d43efebdc6cfcf720a5fdd909c68245"
         }
       ],
-      "processed_deposit_url": null
+      "processed_deposit_url": null,
+      "upstream_url": "https://doi.org/10.5061/dryad.x3ffbg7mw",
+      "mirror_url": "https://zenodo.org/records/6819663"
     },
     "WB": {
       "n_obs": 122564,
@@ -60,10 +66,12 @@
           "role": "source",
           "sha256": "aae7286eed7668810390466bf3282baf4c6df403c2efbe2c941cfaa07d46ebe0",
           "bytes": 208922952,
-          "workspace_target": "SIMVI_reproducibility/datasets/whole_brain_merfish/MERFISH_animal2_subset_fig25_35_37.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/whole_brain_merfish/MERFISH_animal2_subset_fig25_35_37.h5ad",
+          "content_sha256": "f5a311729c6b29a674e61685a096c2fffd397b2cb897dd670459af209309440b"
         }
       ],
-      "processed_deposit_url": null
+      "processed_deposit_url": null,
+      "upstream_url": "https://datasets.cellxgene.cziscience.com/93c3bb97-ea05-4ee0-a760-a1508cd04612.h5ad"
     },
     "CosMx": {
       "n_obs": 19718,
@@ -76,10 +84,11 @@
           "role": "source",
           "sha256": "01ac66256326f8915a1dd7648512c3793971e3ac76c4d5ad0a3ba1ca7bd3dc4e",
           "bytes": 587743715,
-          "workspace_target": "SIMVI_reproducibility/datasets/cosmx_lymph/lymph_node_niche_annotated.h5ad"
+          "workspace_target": "SIMVI_reproducibility/datasets/cosmx_lymph/lymph_node_niche_annotated.h5ad",
+          "url": "https://drive.google.com/file/d/13z9_l3Z9dhFcJ6GMtwfYYBH_rOGQtd-H/view"
         }
       ],
-      "processed_deposit_url": null
+      "processed_deposit_url": "https://drive.google.com/file/d/13z9_l3Z9dhFcJ6GMtwfYYBH_rOGQtd-H/view"
     },
     "CRC": {
       "n_obs": 253819,
@@ -92,10 +101,12 @@
           "role": "source",
           "sha256": "1e895f7829ac40925e52051dec6debb7785608989a06eeb18ea731823762f064",
           "bytes": 124822358,
-          "workspace_target": "SIMVI_reproducibility/Benchmarking_results/CRC_CODEX_all_cores/input/CRC_codex_valid_niche_all_140_cores.h5ad"
+          "workspace_target": "SIMVI_reproducibility/Benchmarking_results/CRC_CODEX_all_cores/input/CRC_codex_valid_niche_all_140_cores.h5ad",
+          "content_sha256": "c3fcda3c998d0abec6130e60ea40021e08c314295071d250f747e1eacb1a4afd"
         }
       ],
-      "processed_deposit_url": null
+      "processed_deposit_url": null,
+      "upstream_url": "https://doi.org/10.17632/mpjzbtfgfr.1"
     }
   }
 }

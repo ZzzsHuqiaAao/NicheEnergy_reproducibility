@@ -6,7 +6,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from .common import DATASETS, PACKAGE, names_sha, read, record, sha, verify_receipt, write
+from .common import DATASETS, PACKAGE, names_sha, read, record, verify_receipt, write
+from .data.inputs import verified_input
 
 
 def load_dataset(dataset, root):
@@ -14,15 +15,14 @@ def load_dataset(dataset, root):
     import numpy as np
     import scipy.sparse as sp
     manifest = read(PACKAGE / 'model/benchmarking/data/benchmark_inputs.json')['datasets'][dataset]
-    paths = []
+    paths, inputs = [], []
     for item in manifest['inputs']:
         if item['role'] != 'source':
             continue
         path = root / item['relative_path']
         if not path.exists():
             raise FileNotFoundError(f'Missing fixed study input: {path}; see model/benchmarking/data/benchmark_inputs.json')
-        if sha(path) != item['sha256']:
-            raise ValueError(f'Input checksum differs from manuscript: {path}')
+        inputs.append(verified_input(path, item))
         paths.append(path)
     if dataset == 'MTG':
         sections = [ad.read_h5ad(path) for path in paths]
@@ -58,7 +58,7 @@ def load_dataset(dataset, root):
         data.obs['patient_spot'] = data.obs['patients'].astype(str) + '_' + data.obs['spots'].astype(str)
     if data.n_obs != manifest['n_obs'] or not data.obs_names.is_unique:
         raise ValueError('Cell count or identity differs from fixed benchmark')
-    return data, paths
+    return data, inputs
 
 
 def main():
@@ -105,7 +105,7 @@ def main():
         receipt = dict(status='COMPLETE', dataset=args.dataset,
             n_obs=data.n_obs, n_vars=data.n_vars, n_niche_eligible=int(obs.niche_eligible.sum()),
             obs_names_sha256_length_prefixed_utf8=names_sha(data.obs_names),
-            biological_labels_in_training=False, inputs=[record(p) for p in inputs],
+            biological_labels_in_training=False, inputs=inputs,
             outputs=[record(staging / x, relative_to=staging) for x in ['input.h5ad', 'obs.csv.gz', 'obs_names.npy']],
             preparation_source=record(__file__))
         write(staging / 'receipt.json', receipt)
