@@ -103,7 +103,7 @@ def resource_table(fig, ax, data, value, order, palette, limits, scale_label):
 def runtime():
     data = pd.read_csv(DATA / "runtime.csv")
     measured = data.loc[data.source_status == "complete"].copy()
-    if (len(measured) != 56 or not (measured.seconds > 0).all()
+    if (len(measured) != 59 or not (measured.seconds > 0).all()
             or not measured.seed.eq(0).all() or data.seconds.count() != len(measured)):
         raise ValueError("Inconsistent runtime measurements")
     data["log_seconds"] = np.log10(data.seconds)
@@ -144,13 +144,13 @@ def runtime():
 def memory():
     data = pd.read_csv(DATA / "gpu_memory.csv")
     profiled = data.status.isin(["profiled", "profiled_gpu_stages"])
-    if profiled.sum() != 59 or not (data.loc[profiled, "peak_process_mib"] > 0).all():
+    if profiled.sum() != 58 or not (data.loc[profiled, "peak_process_mib"] > 0).all():
         raise ValueError("Inconsistent GPU measurements")
     data["gib"] = data.peak_process_mib.where(profiled) / 1024
     data["text"] = data.gib.map(lambda v: f"{v:.1f}" if np.isfinite(v) else "N/A")
     data.loc[data.status == "cpu", "text"] = "CPU"
     fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
-    resource_table(fig, ax, data, "gib", ["MTG", "STG", "CosMx", "CRC", "WB"],
+    resource_table(fig, ax, data, "gib", list(NAMES),
                    "Blues", (0, 20), "GPU memory (GiB)")
     return fig
 

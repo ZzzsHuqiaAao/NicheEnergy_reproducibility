@@ -6,7 +6,7 @@
 |---|---:|---|
 | `VALID_ADOPTED` | 458 | Valid runs included in Figure 2 means and SEMs |
 | `TRAINING_FAILED` | 24 | Failed optimization runs (not imputed) |
-| `NOT_IN_ADOPTED_RUN_SET` | 128 | Unconfigured slots in comparator multi-seed series |
+| `NOT_IN_ADOPTED_RUN_SET` | 128 | Seed slots outside the reported set, excluded from means and SEMs |
 
 ## Verify recorded scores
 

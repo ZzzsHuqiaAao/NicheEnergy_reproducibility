@@ -63,9 +63,7 @@ def recorded_scores(dataset, method):
         components = components[[name for names in groups.values() for name in names]]
         recomputed = pd.DataFrame({axis: components[names].mean(axis=1) for axis, names in groups.items()})
     else:
-        scores = pd.concat([pd.read_csv(SOURCE_DATA / name, usecols=['dataset', 'method', 'seed', 'axis', 'metric', 'value'])
-                            for name in ['benchmark_historical_components.csv', 'benchmark_recovery_components.csv']],
-                           ignore_index=True)
+        scores = pd.read_csv(SOURCE_DATA / 'benchmark_components.csv')
         selected = scores.loc[(scores.dataset == dataset) & (scores.method == method) & scores.seed.isin(reference.index)]
         counts = selected.groupby(['seed', 'axis']).size().unstack('axis')
         axes = ['CT', 'Niche'] if dataset == 'CosMx' else ['Batch', 'CT', 'Niche']

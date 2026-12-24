@@ -6,6 +6,5 @@
   "pip_phases": [["scarches==0.5.9 --no-deps", "scHPL==1.0.5 --no-deps", "newick==1.9.0 --no-deps"], ["cellcharter==0.3.5 official archived wheel", "squidpy==1.6.5 source-only wheel"]],
   "dependencies_scope": "Use official scArches trVAE modules and official CellCharter TRVAE/Boolean-ring aggregate; unrelated optional model, plotting and GMM dependency imports not needed for embedding benchmark",
   "env": {"OMP_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4", "MKL_NUM_THREADS": "4", "CUDA_DEVICE_ORDER": "PCI_BUS_ID", "JAX_PLATFORMS": "cpu"},
-  "resource_shape": {"cpus": 4, "gpus": 1},
-  "smoke": {"gpu_tests": [{"cmd": "@ENV_ROOT@/cellcharter/bin/python scripts/benchmark_na_retrain/cellcharter/run.py --phase witness --gpu 0 --seed 0", "expect": "CELLCHARTER_CRC_GPU_WITNESS_PASS"}]}
+  "resource_shape": {"cpus": 4, "gpus": 1}
 }

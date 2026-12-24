@@ -1,4 +1,4 @@
-"""Figure 5 and Supplementary Figure 24."""
+"""Figure 5 and Supplementary Figure 22."""
 import argparse
 from pathlib import Path
 
@@ -33,8 +33,8 @@ def main(output):
     pd.DataFrame([thbs4(whole)]).to_csv(output / "Figure5_Thbs4.csv", index=False)
     save(output, "Figure5", panels(cosmx, whole))
     fig, rows = additional(whole)
-    rows.to_csv(output / "FigureS24_detection.csv", index=False)
-    save(output, "FigureS24", [("", fig)])
+    rows.to_csv(output / "FigureS22_detection.csv", index=False)
+    save(output, "FigureS22", [("", fig)])
 
 
 if __name__ == "__main__":

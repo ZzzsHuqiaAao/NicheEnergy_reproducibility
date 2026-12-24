@@ -1,9 +1,4 @@
-"""Frozen expression-anchor -> z -> s Xenium tumor interface workflow.
-
-Pass a clean two-section count h5ad and a directory containing
-obs_names.npy plus nicheenergy_interface_{z,s}_seed{0,1,2}.npy. These must be
-neighbor-to-focal model runs, not population-clustering/energy representations.
-"""
+"""Xenium interface analysis using obs_names.npy and nicheenergy_interface_{z,s}_seed{0,1,2}.npy."""
 import argparse
 from pathlib import Path
 import numpy as np
@@ -27,7 +22,6 @@ def main():
     edges,dist,slices,gdiag=graph.build_graph(sections,xy,30.,6)
     ranks,_,spaths=markers.load_s_edge_ranks(graph,a.latent_dir,ids,sections,edges,slices,250000)
     result=graph.structured_decode(p0,ranks,edges,dist,graph.adjacency_from_edges(edges,len(ids)),20.)
-    # Evaluate tumour-side interface endpoints.
     interface=tumour_side_boundary(result.domain,edges)
     a.output.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(dict(obs_name=ids,section=sections,x=xy[:,0],y=xy[:,1],p=p0,q=result.q,tumor=result.domain,interface=interface)).to_csv(a.output/'predictions.csv.gz',index=False)

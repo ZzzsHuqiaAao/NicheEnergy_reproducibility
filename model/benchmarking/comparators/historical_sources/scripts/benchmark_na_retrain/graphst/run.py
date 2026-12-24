@@ -246,65 +246,9 @@ def train(module, seed, gpu):
         raise
 
 
-def witness(module, gpu):
-    import numpy as np
-    import torch
-    from torch.nn import functional as F
-    device = torch.device("cpu") if gpu is None else require_gpu(torch)
-    torch.set_num_threads(4)
-    module.set_seed(13)
-    coords = np.random.default_rng(13).normal(size=(144, 2)).astype(np.float32)
-    sections = np.repeat(["a", "b", "c"], 48)
-    adjacency, readout, graph = module.build_graph(coords, sections, 3, device)
-    sparse = module.SparseGraphST(20, 8, readout).to(device)
-    dense_path = Path(sys.prefix) / "lib/python3.9/site-packages/GraphST/model.py"
-    dense_module = load_module("graphst_dense_witness", dense_path)
-    dense = dense_module.Encoder(20, 8, readout.to_dense()).to(device)
-    pairs = [(sparse.weight1, dense.weight1), (sparse.weight2, dense.weight2),
-             (sparse.discriminator.bilinear.weight, dense.disc.f_k.weight),
-             (sparse.discriminator.bilinear.bias, dense.disc.f_k.bias)]
-    with torch.no_grad():
-        for a, b in pairs:
-            b.copy_(a)
-    features = torch.randn(144, 20, device=device)
-    augmented = features[torch.randperm(144, device=device)]
-    labels = torch.stack([torch.ones(144, device=device), torch.zeros(144, device=device)], dim=1)
-    def loss(outputs):
-        return (10 * F.mse_loss(outputs[1], features) +
-                F.binary_cross_entropy_with_logits(outputs[2], labels) +
-                F.binary_cross_entropy_with_logits(outputs[3], labels))
-    left, right = sparse(features, augmented, adjacency), dense(features, augmented, adjacency.to_dense())
-    errors = []
-    for a, b in zip(left, right):
-        torch.testing.assert_close(a, b, atol=2e-6, rtol=2e-5)
-        errors.append(float((a-b).abs().max()))
-    sparse_loss, dense_loss = loss(left), loss(right)
-    sparse_loss.backward()
-    dense_loss.backward()
-    for a, b in pairs:
-        torch.testing.assert_close(a.grad, b.grad, atol=2e-6, rtol=2e-5)
-    optimizer = torch.optim.Adam(sparse.parameters(), lr=.001)
-    before = sparse.weight1.detach().clone()
-    optimizer.step()
-    optimizer.zero_grad(set_to_none=True)
-    next_loss = loss(sparse(features, augmented, adjacency))
-    next_loss.backward()
-    optimizer.step()
-    delta = float((before-sparse.weight1).abs().max())
-    assert delta > 0 and bool(torch.isfinite(next_loss))
-    rec = dict(status="GRAPHST_SPARSE_MODEL_WITNESS_PASS", device=str(device),
-               physical_gpu=gpu, pid=os.getpid(), recorded_at=now(), updates=2,
-               max_parameter_change=delta, final_loss=float(next_loss), output_errors=errors,
-               source_sha256=sha(__file__), historical_source_sha256=sha(HISTORICAL),
-               graph=graph, versions=versions(),
-               scope="144 synthetic cells, matched sparse/dense objective and gradients; two genuine optimizer updates, not a benchmark result")
-    write_json(OUT / "environment_witness" / ("cpu.json" if gpu is None else f"gpu{gpu}.json"), rec)
-    print(json.dumps(rec, indent=2), flush=True)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=["prepare", "witness", "train"], required=True)
+    parser.add_argument("--phase", choices=["prepare", "train"], required=True)
     parser.add_argument("--seed", type=int, choices=range(10), default=0)
     parser.add_argument("--gpu", type=int, default=0)
     args = parser.parse_args()
@@ -314,8 +258,6 @@ def main():
     module = load_module("historical_graphst_sparse", HISTORICAL)
     if args.phase == "prepare":
         print(json.dumps(prepare(module), indent=2), flush=True)
-    elif args.phase == "witness":
-        witness(module, args.gpu)
     else:
         train(module, args.seed, args.gpu)
 

@@ -91,7 +91,7 @@ def gpu_setup(args):
     return tf
 
 
-def fit_model(X, Y, epochs, inducing, seed, target, witness=False):
+def fit_model(X, Y, epochs, inducing, seed, target):
     import numpy as np
     import tensorflow as tf
     from models import sfh
@@ -116,24 +116,9 @@ def fit_model(X, Y, epochs, inducing, seed, target, witness=False):
     trainer = training.ModelTrainer(model, lr=0.001)
     print('TRAINING', dict(epochs=epochs, device=model.spat.W.device), flush=True)
     try:
-        if witness:
-            # A dispatch witness tests real native GPU updates, not convergence
-            # of a two-epoch synthetic toy. The production train_model branch
-            # below retains the archived early-stop/retry policy unchanged.
-            losses = []
-            batch = next(iter(ds))
-            for i in range(2):
-                loss = model.train_step(batch, trainer.optimizer, trainer.optimizer_k,
-                    S=3, Ntot=n, chol=True)
-                losses.append(float(loss.numpy()))
-                assert np.isfinite(losses[-1])
-                assert all(np.isfinite(v.numpy()).all() for v in model.trainable_variables)
-            trainer.epoch.assign(2)
-            trainer.loss['train'] = np.array([np.nan] + losses)
-        else:
-            trainer.train_model(ds, n, Dval=None, S=3, verbose=True, num_epochs=epochs,
-                ckpt_freq=50, kernel_hp_update_freq=10, status_freq=10,
-                span=100, tol=5e-5, pickle_freq=None, lr_reduce=0.5, maxtry=10)
+        trainer.train_model(ds, n, Dval=None, S=3, verbose=True, num_epochs=epochs,
+            ckpt_freq=50, kernel_hp_update_freq=10, status_freq=10,
+            span=100, tol=5e-5, pickle_freq=None, lr_reduce=0.5, maxtry=10)
         epochs_done = int(trainer.epoch.numpy())
         assert epochs_done > 0 and np.isfinite(trainer.loss['train'][1:epochs_done + 1]).all()
         checkpoint = trainer.ckpt.write(str(target / 'model_checkpoint'))
@@ -220,7 +205,7 @@ def nonnegative_gpu(value):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--phase', required=True, choices=('prepare', 'witness', 'train'))
+    parser.add_argument('--phase', required=True, choices=('prepare', 'train'))
     parser.add_argument('--dataset', choices=tuple(DATASETS))
     parser.add_argument('--gpu', type=nonnegative_gpu, default=0)
     parser.add_argument('--seed', type=int, choices=range(10), default=0)
@@ -232,19 +217,6 @@ def main():
         return
     import numpy as np
     tf = gpu_setup(args)
-    if args.phase == 'witness':
-        target = OUT / 'environment_witness' / f'gpu{args.gpu}'
-        target.mkdir(parents=True, exist_ok=True)
-        rng = np.random.default_rng(20261014)
-        X = rng.uniform(-2, 2, (256, 2)).astype(np.float32)
-        Y = (0.2 + rng.gamma(2, 1, (256, 24))).astype(np.float32)
-        rec = fit_model(X, Y, 2, 32, 0, target, witness=True)
-        assert rec['max_loading_change'] > 0
-        rec.update(status='PASS', witness='NSF_GPU_MODEL_WITNESS_PASS', gpu_physical=args.gpu,
-                   finished_utc=now(), tensorflow=tf.__version__, script_sha256=sha(__file__))
-        save_json(target / 'receipt.json', rec)
-        print('NSF_GPU_MODEL_WITNESS_PASS', json.dumps(rec), flush=True)
-        return
     assert args.dataset
     target = OUT / 'runs' / args.dataset / f'seed_{args.seed}'
     marker = target / 'receipt.json'

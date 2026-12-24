@@ -1,17 +1,17 @@
-"""Figure 6, Supplementary Figure S25 and Supplementary Table S1."""
+"""Figure 6, Supplementary Fig. 23 and Supplementary Table 1."""
 import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from module.analysis.main_crc import analyze, figure6, figure_s25
+from module.analysis.main_crc import analyze, figure6, figure_s23
 
 
 def run(output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     data = analyze()
-    for name, draw in [("Figure6", figure6), ("FigureS25", figure_s25)]:
+    for name, draw in [("Figure6", figure6), ("FigureS23", figure_s23)]:
         fig = draw(data)
         with plt.rc_context({"pdf.fonttype": 42}):
             fig.savefig(output / f"{name}.pdf", dpi=600)
@@ -23,7 +23,7 @@ def run(output):
                  "components", "screen", "abundance_summary",
                  "neighbor_tests", "protein_tests"):
         data[name].to_csv(detail / f"{name}.csv", index=False)
-    data["states"].to_csv(detail / "FigureS25.csv")
+    data["states"].to_csv(detail / "FigureS23.csv")
     print(data["summary"].to_string(index=False))
 
 

@@ -1,4 +1,4 @@
-"""Patient-level reconstruction of Figure 6, Supplementary Figure S25 and Table S1."""
+"""Patient-level reconstruction of Figure 6, Supplementary Fig. 23 and Supplementary Table 1."""
 from pathlib import Path
 
 import numpy as np

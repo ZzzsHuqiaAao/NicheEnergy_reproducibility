@@ -1,4 +1,4 @@
-"""Figure 3 and Supplementary Figures 6–20."""
+"""Figure 3 and Supplementary Figures 6–18."""
 import argparse
 from pathlib import Path
 
@@ -24,8 +24,7 @@ def render(output):
     panels = [(ds, sec) for ds in ('MTG', 'STG') for sec in np.unique(load(ds)['section'])
               if sec != EXAMPLES['MTG']]
     panels.extend(('WB_' + n, 'C57BL6J-' + n) for n in ('2.026', '2.037', '2.040'))
-    panels.extend(('CRC', core) for core in CORES)
-    panels.append(('CosMx', EXAMPLES['CosMx']))
+    panels.extend(('CRC', core) for core in CORES if core != EXAMPLES['CRC'])
     for number, (dataset, section) in enumerate(panels, start=9):
         fig = partition(dataset, section)
         fig.savefig(output / f'FigureS{number}.pdf', dpi=180)

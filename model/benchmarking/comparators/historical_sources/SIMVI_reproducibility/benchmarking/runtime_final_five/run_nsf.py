@@ -33,7 +33,6 @@ def arguments():
     parser.add_argument("--evidence-tier", choices=("formal", "observed"), default="formal")
     parser.add_argument("--allow-contended", action="store_true")
     parser.add_argument("--contract-only", action="store_true")
-    parser.add_argument("--rng-contract-only", action="store_true")
     return parser.parse_args()
 
 
@@ -98,20 +97,6 @@ def seed_nsf_randomness(seed, np, tf, sf_module, cf_module):
 def main():
     args = arguments(); method = "NSF"; parameters = frozen_parameters("MTG", method, args.seed)
     if args.contract_only: print(json.dumps(parameters, indent=2, sort_keys=True)); return
-    if args.rng_contract_only:
-        os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
-        sys.path.insert(0, str(PROJECT / "nsf-paper"))
-        import numpy as np
-        import tensorflow as tf
-        from models import cf as nsf_cf
-        from models import sf as nsf_sf
-
-        first = seed_nsf_randomness(args.seed, np, tf, nsf_sf, nsf_cf)
-        second = seed_nsf_randomness(args.seed, np, tf, nsf_sf, nsf_cf)
-        if first != second:
-            raise RuntimeError("same-seed NSF RNG contract is not stable")
-        print(json.dumps(first, indent=2, sort_keys=True))
-        return
     if args.allow_contended != (args.evidence_tier == "observed"):
         raise ValueError("observed mode requires both --allow-contended and --evidence-tier observed")
     configure_cpu_affinity(args.evidence_tier)

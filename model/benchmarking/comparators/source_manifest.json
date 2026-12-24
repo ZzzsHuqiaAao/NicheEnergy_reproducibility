@@ -313,8 +313,8 @@
       "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_nsf.py",
       "source_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_final_five/run_nsf.py",
-      "packaged_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "7ab1d7fde518758df31eae7f16246e20ccdc8de786a5d1fb0168222f6b854558",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed standalone repeat test. Training still validates all random seeds."
     },
     {
       "source": "SIMVI_reproducibility/benchmarking/runtime_final_five/run_scvi_harmony_cellcharter.py",
@@ -397,8 +397,8 @@
       "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_nsf.py",
       "source_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
       "packaged": "benchmarking/comparators/historical_sources/SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_nsf.py",
-      "packaged_sha256": "3ffae14cc292e6479d7babfaf52e1e490b136da37334aaf5a8c21b454ce25c75",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "7ab1d7fde518758df31eae7f16246e20ccdc8de786a5d1fb0168222f6b854558",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed standalone repeat test. Training still validates all random seeds."
     },
     {
       "source": "SIMVI_reproducibility/benchmarking/runtime_stg_spicemix_rerun/run_scvi_harmony_cellcharter.py",
@@ -586,36 +586,43 @@
       "source": "scripts/benchmark_additions/graphst_harmony/run.py",
       "source_sha256": "417707332fb2e8e856e29e6d1accc8d28ea033c7318e73e4719b1ac35bf460e1",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_additions/graphst_harmony/run.py",
-      "packaged_sha256": "dbd3094d12bfa77cf8d1e61d610e96e886f129abee545b2ffcb880463ec999c4",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "725f63f0bdb5c229a7caf6133d5c6d3b8aadef05b78fc648680ae40f2fcd6d72",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed synthetic repeat check. Input inventory covers paired benchmark seeds."
     },
     {
       "source": "scripts/benchmark_na_retrain/cellcharter/run.py",
       "source_sha256": "eaaa8cf29ea10bf1cf9f949f3703978f313e0a3f5d29626fe84693ff36ca2ef9",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/cellcharter/run.py",
-      "packaged_sha256": "ba6764a7635b7e776c9cc4613999c7b1d3aa00db1e705ccbeec8f53e64dac944",
-      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved."
+      "packaged_sha256": "5b8c70a83c144e9083157f5c1399afb2489fe17b10638c35bca2df88151f152c",
+      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved. Removed standalone four-core subset test."
+    },
+    {
+      "source": "scripts/benchmark_na_retrain/graphst/postprocess.py",
+      "source_sha256": "fc01bea2e4c9f0fdd11a6a852ffb787e48c55546888244e2f9eb2d8d0ad7fd22",
+      "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/graphst/postprocess.py",
+      "packaged_sha256": "7d173e71f030665d2c9cb8ad8fc3ca4566e8a7d22b2bd234e08fc3133605109d",
+      "transform": "Required GraphST PCA postprocessor. Only the archived workspace path was replaced."
     },
     {
       "source": "scripts/benchmark_na_retrain/graphst/run.py",
       "source_sha256": "39c2f0f6e4723721da55c634426149f2e37c693bf8c09f84825dc14471437ab5",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/graphst/run.py",
-      "packaged_sha256": "6f3d6c92b6f12bcc802986aba10251cd1e7440df6f065409d36b8c3387a8470e",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "70f20f10d63776ff0c8362d02b1e6eea6ab97dcc4afe5ab2a1c6507adc27a9a9",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed standalone synthetic sparse and dense model comparison."
     },
     {
       "source": "scripts/benchmark_na_retrain/nsf_cosmx/run.py",
       "source_sha256": "f6fceb2bf073ba8f7a0fc24daeb3dcac8f0cd8a55248609ede8b3ff5bc9f60a8",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/nsf_cosmx/run.py",
-      "packaged_sha256": "69a450ac8b90ce306f93b3482ecc1cb15279f30a4e9d8232f45b5f878e39dbff",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "e7d4426adbe1d13e7f00ccdc9a28b6061621c960e533f9b2e633346c37e6b751",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed synthetic zero-row check. Real zero rows retained."
     },
     {
       "source": "scripts/benchmark_na_retrain/spicemix/run.py",
       "source_sha256": "2e25748e5d0e54f5f7a5cc9af38899dd9d9fa42d34a1d283a54d332afd19f4ab",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/spicemix/run.py",
-      "packaged_sha256": "7bcaf8bd6c59690ac90d28dca87274f57ee4f8e73259f64ffaae4d6999b10338",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved."
+      "packaged_sha256": "f1bb5f7ba6882eb7f8fb0e55ee3c9fec7fbddfa71a171f325f3f6adebf0a21eb",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed synthetic test data, test mode and its environment command."
     },
     {
       "source": "scripts/nsf_na_rerun/fetch_runtime_wheels.py",
@@ -628,8 +635,8 @@
       "source": "scripts/nsf_na_rerun/run.py",
       "source_sha256": "8007aa4ca9f77e0e8c71ad6f65a3f161dcb48c2cd26f3aaa4c752e320b48d3d7",
       "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun/run.py",
-      "packaged_sha256": "5ce8fce5b072f25a2ebaa55687c4b9a452e5b957283a472be68afa965dd5238d",
-      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved."
+      "packaged_sha256": "cd8d5250a29fbcb74eec45e24f321c08f7cf7013586164e171e6ef3ced50621f",
+      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved. Removed standalone synthetic two-step training check."
     },
     {
       "source": "results/benchmark_na_retrain/cellcharter/PROTOCOL.md",
@@ -642,8 +649,8 @@
       "source": "results/benchmark_na_retrain/cellcharter/env-spec.json",
       "source_sha256": "dcae90471c7366f36af2597bc6c0421e2960fd8bceee4fa6fbd0b6ff7a87b4b0",
       "packaged": "benchmarking/comparators/historical_sources/results/benchmark_na_retrain/cellcharter/env-spec.json",
-      "packaged_sha256": "12e71f8d45d6df92f27e6b6e94ef3dd86f1de0abfbd684b4a4aa987af2c1b708",
-      "transform": "Original experiment protocol and environment snapshot with machine-path placeholders; historical resource restrictions describe the original run only."
+      "packaged_sha256": "3f40c0f5c7f6afde22a2df5c18e943caa5789416d9b249a1a3336a11197bec2a",
+      "transform": "Original experiment protocol and environment snapshot with machine-path placeholders; historical resource restrictions describe the original run only. Removed command for the subset test. Driver still checks GPU and packages."
     }
   ]
 }

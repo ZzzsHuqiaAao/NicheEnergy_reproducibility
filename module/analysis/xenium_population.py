@@ -1,10 +1,4 @@
-"""Per-section malignant-population K=3 scoring for supplied representations.
-
-Metadata contains cell_id, section and reference (DCIS_1, DCIS_2 or Invasive).
-Each method/seed NPZ contains obs_names and embedding in exactly that row order.
-The default uses the five joint NicheEnergy runs in Figure 4 and Figure S21.
-Supply separate embeddings to repeat the analysis.
-"""
+"""Score malignant cell clusters per section using aligned metadata and embeddings."""
 import argparse
 from pathlib import Path
 import numpy as np

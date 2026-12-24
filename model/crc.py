@@ -11,7 +11,7 @@ import time
 from model.benchmarking.common import names_sha, record, write
 
 
-def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targets=None, rebuild_targets=False):
+def train_crc(data, config, seed, destination, *, frozen_targets=None, rebuild_targets=False):
     import numpy as np
     import scipy.sparse as sp
     import scvi
@@ -119,8 +119,6 @@ def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targ
             if not model.module.dirichlet_detach_z:
                 raise ValueError('Dirichlet edge weights must detach intrinsic states')
             training = dict(stage['training'])
-            if smoke_epochs:
-                training['max_epochs'] = min(training['max_epochs'], smoke_epochs)
             start = time.monotonic()
             losses, validation = model.train(graph, use_gpu=True, **training)
             torch.cuda.synchronize()
@@ -140,7 +138,7 @@ def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targ
             torch.save(dict(state_dict=state, model_kwargs=kwargs, protein_options=stage['protein_options']), current / 'checkpoint.pt')
             np.savez_compressed(current / 'losses.npz', train=np.asarray(losses, dtype=float), validation=np.asarray([float(v) for v in validation]))
             write(current / 'stage.json', dict(stage=stage, actual_training=training, stage_seed=stage_seed,
-                  frozen_split_seed=0, elapsed_seconds=time.monotonic() - start, smoke_only=bool(smoke_epochs)))
+                  frozen_split_seed=0, elapsed_seconds=time.monotonic() - start))
             parent, parent_state, parent_z, parent_s = current, state, z, s
             del model
             torch.cuda.empty_cache()
@@ -151,4 +149,4 @@ def train_crc(data, config, seed, destination, smoke_epochs=None, *, frozen_targ
     write(destination / 'model_assets.json', dict(checkpoint=str((parent / 'checkpoint.pt').relative_to(destination)),
           alignment=str((parent / 'alignment/receipt.json').relative_to(destination)),
           note='The alignment buffer is intentionally nonpersistent; retain alignment with checkpoint to restore native s.',
-          stages=[s['name'] for s in config['stages']], stage_epochs=[min(s['epochs'], smoke_epochs) if smoke_epochs else s['epochs'] for s in config['stages']]))
+          stages=[s['name'] for s in config['stages']], stage_epochs=[s['epochs'] for s in config['stages']]))

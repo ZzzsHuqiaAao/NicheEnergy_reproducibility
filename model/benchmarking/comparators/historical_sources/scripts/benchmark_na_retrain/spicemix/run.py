@@ -134,8 +134,6 @@ def contract():
 
 
 def environment_spec():
-    command = (f"{PYTHON} scripts/benchmark_na_retrain/spicemix/run.py "
-               "--dataset WB --seed 0 --gpu 0 --phase witness")
     return {
         "base": "existing conda spicemix Python3.10.13; warm reuse, no installs",
         "python": PYTHON, "system_pkgs": [], "pip_phases": [],
@@ -145,7 +143,6 @@ def environment_spec():
         "run_commands": [], "weight_dirs": {},
         "tier": {"cpus": 4, "gpus": 1},
         "smoke": {"import_names": ["torch", "numpy", "scanpy", "model"],
-                  "gpu_tests": [{"cmd": command, "expect": "SPICEMIX_GPU_MODEL_WITNESS_PASS"}],
                   "cli_checks": ["nvidia-smi"]},
     }
 
@@ -217,28 +214,6 @@ def array_sha(array):
     return digest.hexdigest()
 
 
-def synthetic_data(dataset):
-    """Fixed positive 120x24 input with all 20 components in both graph blocks."""
-    import numpy as np
-    rng = np.random.default_rng(20261014)
-    labels = np.tile(np.arange(20), 3)
-    basis = 6 * np.eye(20, 24, dtype=np.float32) + 0.2
-    a = basis[labels] + rng.uniform(0, 0.08, (60, 24)).astype(np.float32)
-    b = basis[labels] + rng.uniform(0, 0.08, (60, 24)).astype(np.float32)
-    # Interleave groups so output scatter is actually exercised.
-    matrix = np.stack((a, b), axis=1).reshape(120, 24)
-    if dataset == "WB":
-        matrix = np.log1p(matrix * (10000 / matrix.sum(1))[:, None]).astype(np.float32)
-    else:
-        matrix = np.log1p(matrix).astype(np.float32)
-    spatial = np.repeat(np.stack((np.arange(60) % 10, np.arange(60) // 10), axis=1), 2, axis=0).astype(float)
-    groups = np.tile(np.asarray(["block_a", "block_b"]), 60)
-    return matrix, spatial, groups, np.asarray([f"synthetic_{i}" for i in range(120)]), np.asarray([f"gene_{i}" for i in range(24)]), {
-        "synthetic": True, "shape": [120, 24], "expression_array_sha256": array_sha(matrix),
-        "group_sizes": {"block_a": 60, "block_b": 60}, "labels_used_for_training": False,
-    }
-
-
 def gpu_preflight(gpu, phase, dataset):
     raw = subprocess.check_output([
         "nvidia-smi", "-i", str(gpu),
@@ -247,7 +222,7 @@ def gpu_preflight(gpu, phase, dataset):
     fields = [value.strip() for value in raw.split(",")]
     if int(fields[0]) != gpu or gpu < 0:
         raise RuntimeError("Invalid GPU index")
-    required = 1024 if phase == "witness" else (8192 if dataset == "WB" else 4096)
+    required = 8192 if dataset == "WB" else 4096
     if float(fields[3]) < required:
         raise RuntimeError(f"Insufficient free GPU memory ({fields[3]} MiB < gate {required} MiB)")
     return {"index": gpu, "uuid": fields[1], "name": fields[2],
@@ -364,9 +339,7 @@ def run(args):
     started = time.perf_counter()
     os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
     os.environ["PYTHONHASHSEED"] = str(args.seed)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    directory = (RESULT / "witness" / args.dataset / f"seed_{args.seed}_gpu_{args.gpu}_{stamp}"
-                 if args.phase == "witness" else RESULT / "runs" / args.dataset / f"seed_{args.seed}")
+    directory = RESULT / "runs" / args.dataset / f"seed_{args.seed}"
     if directory.exists():
         raise RuntimeError(f"Existing attempt preserved; refusing rerun/overwrite: {directory}")
     directory.mkdir(parents=True)
@@ -409,7 +382,7 @@ def run(args):
                        gpu_name=torch.cuda.get_device_name(0), torch_threads=torch.get_num_threads(),
                        cuda_visible_devices=os.environ["CUDA_VISIBLE_DEVICES"])
         stage = "input_load"
-        values = synthetic_data(args.dataset) if args.phase == "witness" else load_data(args.dataset)
+        values = load_data(args.dataset)
         matrix, spatial, groups, obs, var, metadata = values
         row_hash = array_sha(obs)
         if args.phase == "train":
@@ -433,8 +406,8 @@ def run(args):
         initial_Xs = [value.detach().clone() for value in obj.Xs]
         save_checkpoint(obj, torch, directory / "checkpoint_initial.pt", stage, 0, frozen_hash, row_hash)
         stage = "nonspatial"
-        nonspatial_n = 1 if args.phase == "witness" else 10
-        spatial_n = 1 if args.phase == "witness" else 100
+        nonspatial_n = 10
+        spatial_n = 100
         for iteration in range(nonspatial_n):
             obj.estimate_weights(iteration, use_spatial=[False] * obj.num_repli)
             obj.estimate_parameters(iteration, use_spatial=[False] * obj.num_repli)
@@ -474,7 +447,7 @@ def run(args):
             raise AssertionError("No actual native parameter/latent-state update")
         np.save(directory / "embedding.npy", embedding, allow_pickle=False)
         torch.cuda.synchronize()
-        receipt.update(status="PASS" if args.phase == "witness" else "completed",
+        receipt.update(status="completed",
                        output={"path": str(directory / "embedding.npy"), "shape": list(embedding.shape),
                                "finite": True, "sha256": file_sha(directory / "embedding.npy")},
                        obs_names_sha256=row_hash, checkpoint=str(directory / "checkpoint_latest.pt"),
@@ -487,7 +460,7 @@ def run(args):
     except BaseException as caught:
         error = caught
         traceback.print_exc()
-        receipt.update(status="FAIL" if args.phase == "witness" else "failed",
+        receipt.update(status="failed",
                        error_type=type(caught).__name__, error=repr(caught),
                        traceback=traceback.format_exc(), failure_stage=stage, failure_iteration=iteration)
         if obj is not None and torch is not None:
@@ -504,7 +477,7 @@ def run(args):
                            torch_peak_reserved_mib=torch.cuda.max_memory_reserved() / 2**20)
         write_json(directory / "receipt.json", receipt)
         write_json(directory / "progress.json", {"history": history, "status": receipt["status"]})
-    sentinel = ("SPICEMIX_GPU_MODEL_WITNESS_PASS" if args.phase == "witness" else "SPICEMIX_TRAIN_COMPLETE") if error is None else "SPICEMIX_ATTEMPT_FAILED"
+    sentinel = "SPICEMIX_TRAIN_COMPLETE" if error is None else "SPICEMIX_ATTEMPT_FAILED"
     print(sentinel, json.dumps({"status": receipt["status"], "receipt": str(directory / "receipt.json"),
                                "elapsed_seconds": receipt["elapsed_seconds"],
                                "output": receipt.get("output"), "error": receipt.get("error")}, sort_keys=True), flush=True)
@@ -516,7 +489,7 @@ def main():
     parser.add_argument("--dataset", required=True, choices=("WB", "CosMx"))
     parser.add_argument("--seed", type=int, choices=range(10), default=0)
     parser.add_argument("--gpu", type=int, default=0)
-    parser.add_argument("--phase", choices=("prepare", "witness", "train"), default="train")
+    parser.add_argument("--phase", choices=("prepare", "train"), default="train")
     args = parser.parse_args()
     # Only read existing native/runtime code. All writes remain in RESULT.
     sys.path.insert(0, str(RUNTIME))

@@ -4,6 +4,7 @@ The shipped 458 per-seed records reconstruct all 232 displayed rows. The 610-slo
 ledger distinguishes adopted, failed, and unreported slots in a ten-seed plan.
 """
 from __future__ import annotations
+import hashlib
 import argparse
 import csv
 import math
@@ -81,6 +82,11 @@ def validate(source=SOURCE_DATA):
         sources = list(csv.DictReader(stream))
     if len(sources) != len(valid_keys) or {seed_key(r) for r in sources} != valid_keys:
         raise AssertionError('Provenance differs from adopted runs')
+    tables = {r['source'] for r in seed_rows}
+    digests = {name: hashlib.sha256((Path(source)/name).read_bytes()).hexdigest() for name in tables}
+    expected = {seed_key(r): (r['source'], digests[r['source']]) for r in seed_rows}
+    if any((r['source_table'], r['source_sha256']) != expected[seed_key(r)] for r in sources):
+        raise AssertionError('Input component tables differ from the per-seed records')
     with (Path(source)/'seed_coverage.csv').open() as stream:
         index = list(csv.DictReader(stream))
     if len(index) != len(pairs) or {(r['dataset'], r['method']) for r in index} != pairs:

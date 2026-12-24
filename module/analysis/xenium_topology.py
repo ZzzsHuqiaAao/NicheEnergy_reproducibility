@@ -1,4 +1,4 @@
-"""Optional regeneration of alpha complexes for Fig. 4i,j and Fig. S23."""
+"""Optional regeneration of alpha complexes for Fig. 4i,j and Supplementary Fig. 21."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -18,9 +18,9 @@ def reconstruct(output):
     points = pd.read_csv(SOURCE / "lesion_points.csv.gz", float_precision="round_trip")
     metrics = pd.read_csv(SOURCE / "alpha_observed_metrics.csv")
     intervals = pd.concat([pd.read_csv(SOURCE / f) for f in
-                           ["main_topology_intervals.csv.gz", "S24_intervals.csv"]])
+                           ["main_topology_intervals.csv.gz", "section2_topology_intervals.csv"]])
     cells = pd.concat([pd.read_csv(SOURCE / "main_topology_cells.csv.gz").query("selected_top20"),
-                       pd.read_csv(SOURCE / "S24_cells.csv")])
+                       pd.read_csv(SOURCE / "section2_topology_cells.csv")])
     arrays = {}
     for lesion, group in points.groupby("lesion_id"):
         row = metrics.query("lesion_id == @lesion and technical_run == 'ensemble' and top_fraction == @TOP_FRACTION").iloc[0]
@@ -53,7 +53,7 @@ def reconstruct(output):
 
 
 def plot_filtration(source=SOURCE):
-    rows = pd.read_csv(source / "S24_source.csv")
+    rows = pd.read_csv(source / "section2_topology_source.csv")
     np.testing.assert_allclose(rows.top_fraction, TOP_FRACTION)
     with np.load(source / "alpha_complexes.npz") as data:
         arrays = dict(data)

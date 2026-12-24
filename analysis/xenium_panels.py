@@ -1,4 +1,4 @@
-"""Figure 4 and Supplementary Figures 21–23."""
+"""Figure 4 and Supplementary Figures 19–21."""
 import argparse
 from pathlib import Path
 
@@ -38,9 +38,9 @@ def main(output):
     summary = x.regional_summary()
     summary.to_csv(output / "Figure4_regional_energy.csv", index=False)
     save(output, "Figure4", panels(section2, summary))
-    save(output, "FigureS21", complementary(section1))
-    save(output, "FigureS22", [("", x.umaps())])
-    save(output, "FigureS23", [("", plot_filtration())])
+    save(output, "FigureS19", complementary(section1))
+    save(output, "FigureS20", [("", x.umaps())])
+    save(output, "FigureS21", [("", plot_filtration())])
 
 
 if __name__ == "__main__":

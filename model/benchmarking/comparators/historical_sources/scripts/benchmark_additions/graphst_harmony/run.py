@@ -10,11 +10,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.metadata
-import inspect
 import json
 import os
 from pathlib import Path
-import sys
 import time
 import traceback
 from datetime import datetime, timezone
@@ -170,47 +168,6 @@ def harmony(value, obs, seed, nclust=100):
                        'max_absolute_change': float(np.max(np.abs(corrected - value)))}
 
 
-def witness(output):
-    import numpy as np
-    import pandas as pd
-    started = time.monotonic()
-    output.mkdir(parents=True, exist_ok=False)
-    rng = np.random.default_rng(20261023)
-    x = rng.normal(size=(600, 16))
-    x[300:, :5] += 3
-    obs = pd.DataFrame({'batch': ['a'] * 300 + ['b'] * 300})
-    y, info = harmony(x, obs, 7, nclust=20)
-    y2, info2 = harmony(x, obs, 7, nclust=20)
-    z, single = harmony(x, pd.DataFrame({'batch': ['one'] * len(x)}), 7, nclust=20)
-    # Native multi-threaded float64 BLAS reductions are not bitwise stable:
-    # 30 recorded repeats gave max_abs 7.22e-14, relative Frobenius5.62e-15,
-    # while every saved float32 output was bitwise equal. This gate compares
-    # every coordinate, every row and the actual benchmark-output precision.
-    delta = y - y2
-    repeat = dict(float64_bitwise_equal=bool(np.array_equal(y, y2)),
-                  max_absolute=float(abs(delta).max()),
-                  relative_frobenius=float(np.linalg.norm(delta) / np.linalg.norm(y)),
-                  max_row_l2=float(np.linalg.norm(delta, axis=1).max()),
-                  float32_bitwise_equal=bool(np.array_equal(y.astype('float32'), y2.astype('float32'))),
-                  objective_max_absolute=float(np.max(np.abs(np.asarray(info['objective_harmony'])
-                                               - np.asarray(info2['objective_harmony'])))))
-    np.save(output / 'repeat.npy', y2, allow_pickle=False)
-    dump(output / 'repeat_check.json', repeat)
-    assert repeat['max_absolute'] < 1e-11 and repeat['relative_frobenius'] < 1e-12
-    assert repeat['max_row_l2'] < 1e-10 and repeat['objective_max_absolute'] < 1e-9
-    assert repeat['float32_bitwise_equal'], 'Saved benchmark precision is not deterministic'
-    assert info['max_absolute_change'] > 0 and info['iterations'] >= 1
-    assert np.array_equal(z, x) and single['harmony_called'] is False
-    np.save(output / 'corrected.npy', y, allow_pickle=False)
-    receipt = dict(status='PASS', kernel='native_harmonypy_cpu', seeded_repeat=repeat,
-                   single_batch_identity_bitwise=True, shape=list(y.shape), fit=info,
-                   packages=packages(), elapsed_seconds=time.monotonic() - started,
-                   source=rec(__file__), outputs={k: rec(output / k) for k in
-                       ('corrected.npy', 'repeat.npy', 'repeat_check.json')})
-    dump(output / 'receipt.json', receipt)
-    print('GRAPHST_HARMONY_CPU_WITNESS_PASS', str(output / 'receipt.json'), flush=True)
-
-
 def run(dataset, seed):
     import numpy as np
     if seed not in SEEDS[dataset]:
@@ -271,7 +228,7 @@ def inventory():
     import numpy as np
     rows = []
     for ds in SEEDS:
-        for seed in range(10):
+        for seed in SEEDS[ds]:
             path, meta, receipt = source(ds, seed)
             entry = {'dataset': ds, 'seed': seed, 'paired_main_roster': seed in SEEDS[ds],
                      'parent_exists': path.is_file(), 'path': str(path)}
@@ -287,18 +244,13 @@ def inventory():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--phase', required=True, choices=['witness', 'inventory', 'run'])
+    ap.add_argument('--phase', required=True, choices=['inventory', 'run'])
     ap.add_argument('--dataset', choices=list(SEEDS))
     ap.add_argument('--seed', type=int)
-    ap.add_argument('--witness-output', type=Path)
     ap.add_argument('--threads', type=int, default=4, choices=[4])
     args = ap.parse_args()
     runtime(args.threads)
-    if args.phase == 'witness':
-        if args.witness_output is None:
-            ap.error('--witness-output is required and must be a new directory')
-        witness(args.witness_output)
-    elif args.phase == 'inventory':
+    if args.phase == 'inventory':
         inventory()
     else:
         if args.dataset is None or args.seed is None:

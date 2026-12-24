@@ -35,12 +35,12 @@ def train_one(args):
     destination.mkdir(parents=True, exist_ok=True)
     cfg = config(args.dataset)
     write(destination / 'started.json', dict(dataset=args.dataset, seed=args.seed, config=cfg,
-          smoke_only=bool(args.smoke_epochs), input_receipt=record(prepared / 'receipt.json')))
+          input_receipt=record(prepared / 'receipt.json')))
     try:
         data = ad.read_h5ad(prepared / 'input.h5ad')
         if args.dataset == 'CRC':
             from model.crc import train_crc
-            train_crc(data, cfg, args.seed, destination, args.smoke_epochs,
+            train_crc(data, cfg, args.seed, destination,
                       frozen_targets=prepared / "targets", rebuild_targets=args.rebuild_crc_targets)
         else:
             NicheEnergy.setup_anndata(data, batch_key='batch')
@@ -51,8 +51,6 @@ def train_one(args):
             model.module.dirichlet_encoder_detach = False
             model.module.dirichlet_energy_recompute = False
             training = dict(cfg['train'])
-            if args.smoke_epochs:
-                training['max_epochs'] = min(training['max_epochs'], args.smoke_epochs)
             begin = time.monotonic()
             losses, validation = model.train(graph, **training)
             torch.cuda.synchronize()
@@ -67,8 +65,8 @@ def train_one(args):
         np.save(destination / 'obs_names.npy', np.asarray(data.obs_names.astype(str), dtype=str), allow_pickle=False)
         outputs=[record(p, relative_to=destination) for p in sorted(destination.rglob('*')) if p.is_file() and p.name != 'receipt.json']
         write(destination / 'receipt.json', dict(status='COMPLETE', dataset=args.dataset, method='NicheEnergy',
-              seed=args.seed, n_obs=data.n_obs, smoke_only=bool(args.smoke_epochs),
-              full_protocol_run=not bool(args.smoke_epochs), manuscript_adoption=False, config=cfg, input_receipt=input_receipt, outputs=outputs))
+              seed=args.seed, n_obs=data.n_obs,
+              full_protocol_run=True, manuscript_adoption=False, config=cfg, input_receipt=input_receipt, outputs=outputs))
     except Exception as exc:
         import traceback
         write(destination / 'failure.json', dict(status='TRAINING_FAILED', error=repr(exc), traceback=traceback.format_exc()))
@@ -84,13 +82,12 @@ def main():
     parser.add_argument('--seed', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--gpu', default='0', help='Visible GPU ID for this new execution; no server-specific restriction')
     parser.add_argument('--threads', type=int, default=4)
-    parser.add_argument('--smoke-epochs', type=int, help='Short execution test; output is explicitly not a manuscript run')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--rebuild-crc-targets', action='store_true', help='Recompute label-free CRC multi-hop expression targets directly from input.h5ad before training')
     parser.add_argument('--fail-fast', action='store_true', help='Stop after a failed seed; default attempts every requested seed')
     args = parser.parse_args()
-    if args.threads < 1 or (args.smoke_epochs is not None and args.smoke_epochs < 1):
-        parser.error("threads and smoke-epochs must be positive")
+    if args.threads < 1:
+        parser.error("threads must be positive")
     if args.seed is not None:
         if args.seed not in range(10):
             parser.error('seed must be from 0 to 9')
@@ -101,8 +98,6 @@ def main():
         command=[sys.executable, '-m', 'model.benchmarking.train', '--dataset', args.dataset,
             '--data-root', str(args.data_root), '--output', str(args.output), '--seed', str(seed),
             '--gpu', args.gpu, '--threads', str(args.threads)]
-        if args.smoke_epochs:
-            command += ['--smoke-epochs', str(args.smoke_epochs)]
         if args.rebuild_crc_targets:
             command += ['--rebuild-crc-targets']
         print(' '.join(command), flush=True)

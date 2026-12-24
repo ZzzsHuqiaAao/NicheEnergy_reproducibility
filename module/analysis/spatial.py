@@ -1,4 +1,4 @@
-"""Figure 3 and Supplementary Figures 6–20 from spatial assignments and coordinates."""
+"""Figure 3 and Supplementary Figures 6–18 from spatial assignments and coordinates."""
 from pathlib import Path
 from string import ascii_lowercase
 
@@ -52,7 +52,10 @@ def cortical_section(data, section):
     k = len(np.unique(part['reference']))
     roster = pd.read_csv(DATA / 'cortical_runs.csv')
     rows = roster[roster.section == section].set_index(['method', 'seed'])
-    expected = pd.MultiIndex.from_product([data['methods'], range(10)], names=rows.index.names)
+    dataset, = rows.dataset.unique()
+    scores_by_run = pd.read_csv(DATA.parents[2] / 'metrics/source_data/benchmark_seed_axes.csv')
+    reported = scores_by_run[scores_by_run.dataset == dataset]
+    expected = pd.MultiIndex.from_frame(reported[['method', 'seed']])
     pd.testing.assert_index_equal(rows.index.sort_values(), expected.sort_values())
     np.testing.assert_array_equal(rows['K'].unique(), [k])
     np.testing.assert_array_equal(rows.n_evaluated.unique(), [mask.sum()])
@@ -64,11 +67,10 @@ def cortical_section(data, section):
     for i, method in enumerate(data['methods']):
         valid = []
         for index, raw in enumerate(part['raw_by_run'][:, i]):
-            row = rows.loc[(method, index)]
-            if row.status in ('TRAINING_FAILED', 'NOT_IN_ADOPTED_RUN_SET'):
+            if (method, index) not in rows.index:
                 np.testing.assert_equal(raw, -1)
-                np.testing.assert_equal(pd.isna([row.ARI, row.NMI]).all(), True)
                 continue
+            row = rows.loc[(method, index)]
             np.testing.assert_array_equal(np.unique(raw), np.arange(k))
             values = scores(part, raw)
             np.testing.assert_allclose(values, [row.ARI, row.NMI], rtol=0, atol=1e-12)

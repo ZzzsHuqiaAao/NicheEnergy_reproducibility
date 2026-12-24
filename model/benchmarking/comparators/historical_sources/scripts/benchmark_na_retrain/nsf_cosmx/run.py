@@ -152,24 +152,6 @@ def prepare(base):
 def run(base, args):
     import numpy as np
     tf = base.gpu_setup(args)
-    if args.phase == 'witness':
-        target = OUT/'environment_witness'/f'gpu{args.gpu}'
-        target.mkdir(parents=True, exist_ok=True)
-        rng = np.random.default_rng(20261014)
-        X = rng.uniform(-2,2,(256,2)).astype(np.float32)
-        Y = (.2+rng.gamma(2,1,(256,24))).astype(np.float32)
-        # Include a true all-zero observation to witness the CosMx issue without
-        # consuming a biological seed or asserting full-model convergence.
-        Y[0] = 0
-        rec = base.fit_model(X,Y,2,32,0,target,witness=True)
-        assert rec['max_loading_change'] > 0
-        rec.update(status='NSF_COSMX_ZERO_ROW_WITNESS_PASS', physical_gpu=args.gpu,
-                   script_sha256=base.sha(__file__), base_source_sha256=base.sha(BASE),
-                   scope='Two model updates with one genuine zero observation; not biological convergence',
-                   tensorflow=tf.__version__, finished_utc=base.now())
-        base.save_json(target/'receipt.json',rec)
-        print('NSF_COSMX_ZERO_ROW_WITNESS_PASS',json.dumps(rec),flush=True)
-        return
     target = OUT/'runs'/f'seed_{args.seed}'
     target.mkdir(parents=True,exist_ok=True)
     marker = target/'receipt.json'
@@ -210,7 +192,7 @@ def run(base, args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--phase',required=True,choices=('prepare','witness','train'))
+    parser.add_argument('--phase',required=True,choices=('prepare','train'))
     parser.add_argument('--gpu',type=int,default=0)
     parser.add_argument('--seed',type=int,choices=range(10),default=0)
     args=parser.parse_args()

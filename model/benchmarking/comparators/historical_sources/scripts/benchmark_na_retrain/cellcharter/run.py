@@ -107,22 +107,13 @@ def official_functions():
         wheels={str(p): h for p,h in WHEELS.items()})
     return mod.TRVAE, ns['_aggregate_neighbors'], graph_ns['_build_connectivity'], evidence
 
-def load_data(witness=False):
+def load_data():
     import anndata as ad
     import numpy as np
     a = ad.read_h5ad(INPUT)
     assert a.shape == (253819,56) and a.obs_names.is_unique
     assert a.obs['patients'].nunique()==35 and a.obs['patient_spot'].nunique()==140
     assert np.isfinite(a.X).all()
-    if witness:
-        # Four separate cores, each with >=128 cells, fixed first128 percore; no labels.
-        groups = a.obs['patient_spot'].astype(str).to_numpy()
-        chosen = []
-        for core in sorted(set(groups)):
-            idx = np.flatnonzero(groups==core)
-            if len(idx)>=128: chosen.extend(idx[:128])
-            if len(chosen)==512: break
-        a = a[np.sort(chosen)].copy()
     return a
 
 def prepare_data(a, builder):
@@ -182,7 +173,7 @@ def nonnegative_gpu(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--phase',choices=('train','witness','prepare'),default='train')
+    parser.add_argument('--phase',choices=('train','prepare'),default='train')
     parser.add_argument('--gpu', type=nonnegative_gpu, default=0)
     parser.add_argument('--seed',type=int,choices=range(10),required=True)
     args = parser.parse_args()
@@ -192,7 +183,6 @@ def main():
     import scipy.sparse as sp
     torch.set_num_threads(4); torch.set_num_interop_threads(2)
     target = OUT / ('runs' if args.phase=='train' else args.phase) / f'seed_{args.seed}'
-    if args.phase=='witness': target = target / f'gpu_{args.gpu}'
     receipt_path=target/'receipt.json'
     if receipt_path.exists():
         old=json.loads(receipt_path.read_text())
@@ -221,7 +211,7 @@ def main():
             x=torch.ones((16,16),device='cuda'); assert float((x@x)[0,0])==16
         random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
         if torch.cuda.is_available(): torch.cuda.manual_seed_all(args.seed)
-        a=load_data(args.phase=='witness')
+        a=load_data()
         train_a,adj,scaling,details=prepare_data(a,builder)
         receipt['preprocessing']=details
         names=np.asarray(a.obs_names.astype(str),dtype=str); np.save(target/'obs_names.npy',names,allow_pickle=False)
@@ -234,7 +224,6 @@ def main():
         model=TRVAE(train_a,**MODEL)
         initial={k:v.detach().cpu().clone() for k,v in model.model.state_dict().items()}
         params=dict(TRAIN); params['seed']=args.seed
-        if args.phase=='witness': params.update(n_epochs=2,alpha_epoch_anneal=2,use_early_stopping=False,reload_best=False)
         receipt['actual_train_parameters']=params
         train_start=time.perf_counter(); print('CELLCHARTER_NATIVE_TRAIN_START',args.seed,len(a),flush=True)
         model.train(**params)
@@ -260,7 +249,7 @@ def main():
             outputs={name:dict(sha256=sha(target/name),bytes=(target/name).stat().st_size) for name in
                 ['embedding.npy','latent.npy','obs_names.npy','var_names.npy','obs.csv','spatial_graph.npz','scaling.npz','training_history.npz','checkpoint.pt']})
         save_json(receipt_path,receipt)
-        print('CELLCHARTER_CRC_GPU_WITNESS_PASS' if args.phase=='witness' else 'CELLCHARTER_CRC_TRAIN_COMPLETE',json.dumps(receipt),flush=True)
+        print('CELLCHARTER_CRC_TRAIN_COMPLETE',json.dumps(receipt),flush=True)
     except BaseException as exc:
         if model is not None and model.trainer is not None:
             np.savez_compressed(target/'failed_training_history.npz',**{k:np.asarray(v) for k,v in model.trainer.logs.items()})

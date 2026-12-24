@@ -1,4 +1,4 @@
-"""Patient-level plots for Figure 6 and Supplementary Figure 25."""
+"""Patient-level plots for Figure 6 and Supplementary Figure 23."""
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
@@ -201,7 +201,7 @@ def figure6(data):
     return canvas.fig
 
 
-def figure_s25(data):
+def figure_s23(data):
     """Compare all 34 states with CLR minus DII effects in percentage points."""
     states = data["states"]
     rows = np.arange(len(states))
