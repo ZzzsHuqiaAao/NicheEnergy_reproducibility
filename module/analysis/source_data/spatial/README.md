@@ -12,14 +12,14 @@ Run `python -m analysis.spatial --output results` from the repository root. This
 | Supplementary Fig. 13 | STG 3 | L3–L6 | 4 | 3,504 | 3,918 |
 
 - Supplementary Figs. 14–16 show the fine Allen CCF regions of mouse whole-brain sections 2.026, 2.037 and 2.040 (K = 66, 120 and 133).
-- Fig. 3d and Supplementary Figs. 17–18 use CRC CODEX K = 9, fitted on 253,819 cells across 140 cores and scored on 9,595 cells in cores `4_8_B`, `9_17_B` and `18_36_A`.
+- Fig. 3d and Supplementary Figs. 17–18 use CRC CODEX K = 9, fitted on 253,819 cells across 140 cores and displayed on cores `4_8_B` (3,370 cells, scored in Fig. 3d), `9_17_B` (2,834 cells) and `18_36_A` (3,391 cells).
 - Fig. 3e uses CosMx lymph node K = 4, fitted and scored on 19,718 cells.
 
 ## Source arrays and run coverage
 
 - `raw` contains one displayed partition per method. `mapped` contains display indices matched to reference colors by maximum overlap after scoring. CRC uses full-cohort counts from `CRC_full_cohort_counts.csv`. Missing methods appear as N/A.
 - In `MTG.npz` and `STG.npz`, `raw_by_run` is indexed by training run (0–9), method and cell. Filter by `section` and `evaluated` before scoring. A value of −1 denotes an excluded cell or an unavailable run. Cluster identifiers are local to each section.
-- `cortical_runs.csv` contains the 609 reported section-level partitions. The `shown` column marks the shared run with the highest mean of NicheEnergy ARI and NMI among runs available for all 12 methods.
+- `cortical_runs.csv` contains the 609 reported section-level partitions, with `shown` marking the displayed run in each section.
 - `energy_raw` stores per-cell energies across ten runs (three for CRC). Values are converted to within-section or within-core rank percentiles before averaging.
 - `Figure3_all_method_metrics.csv` and `Figure3_cluster_display_numbers.csv` give the main-panel scores, cell counts and legend numbers. `spatial_runs.csv` lists the clustering settings used by the maps.
 

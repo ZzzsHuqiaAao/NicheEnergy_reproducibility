@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgb
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
@@ -248,24 +249,42 @@ def regional_summary():
 def umaps():
     with np.load(SOURCE / "section_umap.npz") as source:
         data = dict(source)
-    fig, axes = plt.subplots(1, 3, figsize=(14, 6.5))
-    palettes = [dict(zip(sorted(set(data["cell_type"])), plt.get_cmap("tab20").colors)),
-                {"Replicate 1": "#4477AA", "Replicate 2": "#EE6677"},
-                {"Unannotated": "#dddddd", "DCIS #1": "#377EB8",
-                 "DCIS #2": "#E41A1C", "Invasive carcinoma": "#4DAF4A"}]
-    for ax, key, title, state, palette in zip(axes, ["cell_type", "batch", "tumour_class"],
-            ["a   Cell type", "b   Section", "c   Tumor class"], "zzs", palettes):
-        if set(data[key]) != set(palette):
-            raise ValueError(f"Incomplete color map for {key}")
-        for label, color in palette.items():
-            xy = data[state][data[key] == label]
-            ax.scatter(*xy.T, s=2.1, color=color, linewidths=0, alpha=.8,
-                       label=label.replace("_", " ").replace("Replicate", "Section"))
-        ax.set_title(f"{title}  ({state})")
+    if len(np.unique(data["batch"])) != 1:
+        raise ValueError("Expected one Xenium section")
+    palette = dict(zip(sorted(set(data["cell_type"])), plt.get_cmap("tab20").colors))
+    tumor = {"DCIS 1": "#009E73", "DCIS 2": "#E69F00",
+             "Invasive carcinoma": "#0072B2", "Other cells": "#d3d3d3"}
+    names = {"B_cells": "B cells", "CD4+T": "CD4 T", "CD8+T": "CD8 T", "MØ": "Macrophage",
+             "Invasive carcinoma": "Invasive"}
+    panels = [("z", "cell_type", palette, "Intrinsic representation ($z$)", 3),
+              ("s", "tumour_class", tumor, "Niche representation ($s$)", 1)]
+    fig = plt.figure(figsize=(180 / 25.4, 111 / 25.4))
+    order = np.random.default_rng(20261101).permutation(len(data["obs_name"]))
+    for i, (state, key, colors, title, columns) in enumerate(panels):
+        left = 4 + 92 * i
+        ax = fig.add_axes([left / 180, 22 / 111, 80 / 180, 80 / 111])
+        xy, labels = data[state], data[key]
+        if set(labels) != set(colors) or xy.shape != (len(order), 2):
+            raise ValueError(f"Invalid {key} annotations or coordinates")
+        codes = pd.Categorical(labels, categories=list(colors)).codes
+        rows = order
+        if state == "s":
+            rows = order[np.argsort(labels[order] != "Other cells", kind="stable")]
+        rgb = np.array([to_rgb(c) for c in colors.values()])
+        ax.scatter(*xy[rows].T, c=rgb[codes[rows]], s=.29, linewidths=0,
+                   alpha=.82, rasterized=True)
+        lo, hi = xy.min(axis=0), xy.max(axis=0)
+        x, y = (lo + hi) / 2
+        r = .525 * (hi - lo).max()
+        ax.set(xlim=(x - r, x + r), ylim=(y - r, y + r), aspect="equal")
         ax.set_axis_off()
-        ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(.5, -.015),
-                  ncol=2 if key == "cell_type" else 1, markerscale=4, handlelength=.8)
-    fig.subplots_adjust(bottom=.32, wspace=.06)
+        fig.text(left / 180, 105 / 111, "ab"[i], fontsize=11, weight="bold", va="center")
+        fig.text((left + 40) / 180, 105 / 111, title, fontsize=9, ha="center", va="center")
+        handles = [Line2D([], [], marker="o", color=c, markersize=4, markeredgewidth=0,
+                          linestyle="", label=names.get(k, k)) for k, c in colors.items()]
+        fig.legend(handles=handles, loc="center", bbox_to_anchor=((left + 40) / 180, 11 / 111),
+                   frameon=False, ncol=columns, fontsize=7.5, handletextpad=.45,
+                   handlelength=.8, columnspacing=1.3, labelspacing=.42)
     return fig
 
 

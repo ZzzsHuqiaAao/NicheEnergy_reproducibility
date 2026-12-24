@@ -1,121 +1,121 @@
 dataset,method,raw_cluster,display_number,matched_reference,color,displayed_cells
-CRC,CellCharter,6,1,Bulk tumor,#1f77b4,1122
-CRC,CellCharter,0,2,Follicle,#ff7f0e,185
-CRC,CellCharter,5,3,Granulocyte enriched,#2ca02c,254
-CRC,CellCharter,7,4,Immune-infiltrated stroma,#d62728,310
-CRC,CellCharter,2,5,Macrophage enriched,#9467bd,521
-CRC,CellCharter,1,6,Smooth muscle,#8c564b,185
-CRC,CellCharter,3,7,T cell enriched,#e377c2,349
-CRC,CellCharter,8,8,Tumor boundary,#7f7f7f,166
-CRC,CellCharter,4,9,Vascularized smooth muscle,#bcbd22,278
-CRC,DECIPHER,2,1,Bulk tumor,#1f77b4,1050
-CRC,DECIPHER,0,2,Follicle,#ff7f0e,137
-CRC,DECIPHER,6,3,Granulocyte enriched,#2ca02c,241
-CRC,DECIPHER,4,4,Immune-infiltrated stroma,#d62728,87
-CRC,DECIPHER,3,5,Macrophage enriched,#9467bd,1091
-CRC,DECIPHER,8,6,Smooth muscle,#8c564b,21
-CRC,DECIPHER,5,7,T cell enriched,#e377c2,474
-CRC,DECIPHER,1,8,Tumor boundary,#7f7f7f,108
-CRC,DECIPHER,7,9,Vascularized smooth muscle,#bcbd22,161
-CRC,GraphST,1,1,Bulk tumor,#1f77b4,1805
+CRC,CellCharter,8,1,Bulk tumor,#1f77b4,1025
+CRC,CellCharter,0,2,Follicle,#ff7f0e,200
+CRC,CellCharter,5,3,Granulocyte enriched,#2ca02c,229
+CRC,CellCharter,2,4,Immune-infiltrated stroma,#d62728,265
+CRC,CellCharter,6,5,Macrophage enriched,#9467bd,463
+CRC,CellCharter,1,6,Smooth muscle,#8c564b,125
+CRC,CellCharter,3,7,T cell enriched,#e377c2,291
+CRC,CellCharter,7,8,Tumor boundary,#7f7f7f,207
+CRC,CellCharter,4,9,Vascularized smooth muscle,#bcbd22,565
+CRC,DECIPHER,2,1,Bulk tumor,#1f77b4,1360
+CRC,DECIPHER,3,2,Follicle,#ff7f0e,831
+CRC,DECIPHER,5,3,Granulocyte enriched,#2ca02c,129
+CRC,DECIPHER,0,4,Immune-infiltrated stroma,#d62728,91
+CRC,DECIPHER,8,5,Macrophage enriched,#9467bd,275
+CRC,DECIPHER,1,6,Smooth muscle,#8c564b,35
+CRC,DECIPHER,6,7,T cell enriched,#e377c2,161
+CRC,DECIPHER,7,8,Tumor boundary,#7f7f7f,21
+CRC,DECIPHER,4,9,Vascularized smooth muscle,#bcbd22,467
+CRC,GraphST,6,1,Bulk tumor,#1f77b4,1870
 CRC,GraphST,0,2,Follicle,#ff7f0e,0
-CRC,GraphST,4,3,Granulocyte enriched,#2ca02c,106
-CRC,GraphST,2,4,Immune-infiltrated stroma,#d62728,47
-CRC,GraphST,7,5,Macrophage enriched,#9467bd,508
-CRC,GraphST,6,6,Smooth muscle,#8c564b,0
-CRC,GraphST,3,7,T cell enriched,#e377c2,568
-CRC,GraphST,5,8,Tumor boundary,#7f7f7f,40
-CRC,GraphST,8,9,Vascularized smooth muscle,#bcbd22,296
-CRC,GraphST+Harmony,4,1,Bulk tumor,#1f77b4,637
-CRC,GraphST+Harmony,0,2,Follicle,#ff7f0e,109
-CRC,GraphST+Harmony,1,3,Granulocyte enriched,#2ca02c,371
-CRC,GraphST+Harmony,7,4,Immune-infiltrated stroma,#d62728,5
-CRC,GraphST+Harmony,6,5,Macrophage enriched,#9467bd,151
-CRC,GraphST+Harmony,3,6,Smooth muscle,#8c564b,127
-CRC,GraphST+Harmony,5,7,T cell enriched,#e377c2,659
-CRC,GraphST+Harmony,8,8,Tumor boundary,#7f7f7f,978
-CRC,GraphST+Harmony,2,9,Vascularized smooth muscle,#bcbd22,333
-CRC,Harmony,4,1,Bulk tumor,#1f77b4,803
-CRC,Harmony,6,2,Follicle,#ff7f0e,120
-CRC,Harmony,7,3,Granulocyte enriched,#2ca02c,155
-CRC,Harmony,1,4,Immune-infiltrated stroma,#d62728,373
-CRC,Harmony,8,5,Macrophage enriched,#9467bd,475
-CRC,Harmony,5,6,Smooth muscle,#8c564b,49
-CRC,Harmony,0,7,T cell enriched,#e377c2,93
-CRC,Harmony,2,8,Tumor boundary,#7f7f7f,355
-CRC,Harmony,3,9,Vascularized smooth muscle,#bcbd22,947
-CRC,NSF,8,1,Bulk tumor,#1f77b4,474
-CRC,NSF,6,2,Follicle,#ff7f0e,32
-CRC,NSF,7,3,Granulocyte enriched,#2ca02c,158
-CRC,NSF,1,4,Immune-infiltrated stroma,#d62728,149
-CRC,NSF,3,5,Macrophage enriched,#9467bd,464
-CRC,NSF,5,6,Smooth muscle,#8c564b,50
-CRC,NSF,0,7,T cell enriched,#e377c2,1727
-CRC,NSF,4,8,Tumor boundary,#7f7f7f,158
-CRC,NSF,2,9,Vascularized smooth muscle,#bcbd22,158
-CRC,NicheEnergy,4,1,Bulk tumor,#1f77b4,1612
-CRC,NicheEnergy,0,2,Follicle,#ff7f0e,1
-CRC,NicheEnergy,2,3,Granulocyte enriched,#2ca02c,934
-CRC,NicheEnergy,5,4,Immune-infiltrated stroma,#d62728,281
-CRC,NicheEnergy,3,5,Macrophage enriched,#9467bd,39
-CRC,NicheEnergy,6,6,Smooth muscle,#8c564b,313
-CRC,NicheEnergy,7,7,T cell enriched,#e377c2,13
-CRC,NicheEnergy,8,8,Tumor boundary,#7f7f7f,0
-CRC,NicheEnergy,1,9,Vascularized smooth muscle,#bcbd22,177
-CRC,SIMVI,4,1,Bulk tumor,#1f77b4,871
-CRC,SIMVI,0,2,Follicle,#ff7f0e,69
-CRC,SIMVI,6,3,Granulocyte enriched,#2ca02c,620
-CRC,SIMVI,7,4,Immune-infiltrated stroma,#d62728,8
-CRC,SIMVI,1,5,Macrophage enriched,#9467bd,252
-CRC,SIMVI,5,6,Smooth muscle,#8c564b,199
-CRC,SIMVI,3,7,T cell enriched,#e377c2,364
-CRC,SIMVI,8,8,Tumor boundary,#7f7f7f,684
-CRC,SIMVI,2,9,Vascularized smooth muscle,#bcbd22,303
-CRC,STAGATE,4,1,Bulk tumor,#1f77b4,21
+CRC,GraphST,2,3,Granulocyte enriched,#2ca02c,10
+CRC,GraphST,8,4,Immune-infiltrated stroma,#d62728,0
+CRC,GraphST,7,5,Macrophage enriched,#9467bd,533
+CRC,GraphST,5,6,Smooth muscle,#8c564b,18
+CRC,GraphST,3,7,T cell enriched,#e377c2,623
+CRC,GraphST,4,8,Tumor boundary,#7f7f7f,113
+CRC,GraphST,1,9,Vascularized smooth muscle,#bcbd22,203
+CRC,GraphST+Harmony,2,1,Bulk tumor,#1f77b4,622
+CRC,GraphST+Harmony,0,2,Follicle,#ff7f0e,159
+CRC,GraphST+Harmony,7,3,Granulocyte enriched,#2ca02c,9
+CRC,GraphST+Harmony,6,4,Immune-infiltrated stroma,#d62728,223
+CRC,GraphST+Harmony,3,5,Macrophage enriched,#9467bd,94
+CRC,GraphST+Harmony,1,6,Smooth muscle,#8c564b,71
+CRC,GraphST+Harmony,5,7,T cell enriched,#e377c2,749
+CRC,GraphST+Harmony,8,8,Tumor boundary,#7f7f7f,1057
+CRC,GraphST+Harmony,4,9,Vascularized smooth muscle,#bcbd22,386
+CRC,Harmony,4,1,Bulk tumor,#1f77b4,791
+CRC,Harmony,2,2,Follicle,#ff7f0e,121
+CRC,Harmony,5,3,Granulocyte enriched,#2ca02c,147
+CRC,Harmony,1,4,Immune-infiltrated stroma,#d62728,378
+CRC,Harmony,8,5,Macrophage enriched,#9467bd,481
+CRC,Harmony,6,6,Smooth muscle,#8c564b,49
+CRC,Harmony,0,7,T cell enriched,#e377c2,96
+CRC,Harmony,3,8,Tumor boundary,#7f7f7f,353
+CRC,Harmony,7,9,Vascularized smooth muscle,#bcbd22,954
+CRC,NSF,4,1,Bulk tumor,#1f77b4,445
+CRC,NSF,1,2,Follicle,#ff7f0e,61
+CRC,NSF,8,3,Granulocyte enriched,#2ca02c,136
+CRC,NSF,2,4,Immune-infiltrated stroma,#d62728,155
+CRC,NSF,3,5,Macrophage enriched,#9467bd,447
+CRC,NSF,5,6,Smooth muscle,#8c564b,49
+CRC,NSF,0,7,T cell enriched,#e377c2,1769
+CRC,NSF,6,8,Tumor boundary,#7f7f7f,148
+CRC,NSF,7,9,Vascularized smooth muscle,#bcbd22,160
+CRC,NicheEnergy,4,1,Bulk tumor,#1f77b4,1601
+CRC,NicheEnergy,0,2,Follicle,#ff7f0e,3
+CRC,NicheEnergy,2,3,Granulocyte enriched,#2ca02c,981
+CRC,NicheEnergy,5,4,Immune-infiltrated stroma,#d62728,189
+CRC,NicheEnergy,3,5,Macrophage enriched,#9467bd,96
+CRC,NicheEnergy,6,6,Smooth muscle,#8c564b,265
+CRC,NicheEnergy,7,7,T cell enriched,#e377c2,1
+CRC,NicheEnergy,1,8,Tumor boundary,#7f7f7f,0
+CRC,NicheEnergy,8,9,Vascularized smooth muscle,#bcbd22,234
+CRC,SIMVI,8,1,Bulk tumor,#1f77b4,998
+CRC,SIMVI,1,2,Follicle,#ff7f0e,81
+CRC,SIMVI,2,3,Granulocyte enriched,#2ca02c,281
+CRC,SIMVI,5,4,Immune-infiltrated stroma,#d62728,197
+CRC,SIMVI,6,5,Macrophage enriched,#9467bd,122
+CRC,SIMVI,3,6,Smooth muscle,#8c564b,105
+CRC,SIMVI,0,7,T cell enriched,#e377c2,521
+CRC,SIMVI,4,8,Tumor boundary,#7f7f7f,669
+CRC,SIMVI,7,9,Vascularized smooth muscle,#bcbd22,396
+CRC,STAGATE,4,1,Bulk tumor,#1f77b4,61
 CRC,STAGATE,0,2,Follicle,#ff7f0e,0
-CRC,STAGATE,1,3,Granulocyte enriched,#2ca02c,1898
-CRC,STAGATE,5,4,Immune-infiltrated stroma,#d62728,776
-CRC,STAGATE,3,5,Macrophage enriched,#9467bd,418
-CRC,STAGATE,6,6,Smooth muscle,#8c564b,251
-CRC,STAGATE,2,7,T cell enriched,#e377c2,0
-CRC,STAGATE,8,8,Tumor boundary,#7f7f7f,0
-CRC,STAGATE,7,9,Vascularized smooth muscle,#bcbd22,6
-CRC,STAGATE+Harmony,8,1,Bulk tumor,#1f77b4,1514
+CRC,STAGATE,3,3,Granulocyte enriched,#2ca02c,321
+CRC,STAGATE,7,4,Immune-infiltrated stroma,#d62728,13
+CRC,STAGATE,5,5,Macrophage enriched,#9467bd,871
+CRC,STAGATE,1,6,Smooth muscle,#8c564b,1914
+CRC,STAGATE,2,7,T cell enriched,#e377c2,1
+CRC,STAGATE,6,8,Tumor boundary,#7f7f7f,0
+CRC,STAGATE,8,9,Vascularized smooth muscle,#bcbd22,189
+CRC,STAGATE+Harmony,6,1,Bulk tumor,#1f77b4,1444
 CRC,STAGATE+Harmony,0,2,Follicle,#ff7f0e,2
-CRC,STAGATE+Harmony,7,3,Granulocyte enriched,#2ca02c,410
-CRC,STAGATE+Harmony,3,4,Immune-infiltrated stroma,#d62728,522
-CRC,STAGATE+Harmony,5,5,Macrophage enriched,#9467bd,499
-CRC,STAGATE+Harmony,6,6,Smooth muscle,#8c564b,383
-CRC,STAGATE+Harmony,2,7,T cell enriched,#e377c2,15
-CRC,STAGATE+Harmony,4,8,Tumor boundary,#7f7f7f,0
-CRC,STAGATE+Harmony,1,9,Vascularized smooth muscle,#bcbd22,25
-CRC,STARLING,7,1,Bulk tumor,#1f77b4,302
-CRC,STARLING,1,2,Follicle,#ff7f0e,51
-CRC,STARLING,5,3,Granulocyte enriched,#2ca02c,13
-CRC,STARLING,8,4,Immune-infiltrated stroma,#d62728,34
-CRC,STARLING,3,5,Macrophage enriched,#9467bd,212
-CRC,STARLING,6,6,Smooth muscle,#8c564b,0
-CRC,STARLING,0,7,T cell enriched,#e377c2,2553
-CRC,STARLING,2,8,Tumor boundary,#7f7f7f,88
-CRC,STARLING,4,9,Vascularized smooth muscle,#bcbd22,117
-CRC,SpiceMix,4,1,Bulk tumor,#1f77b4,279
-CRC,SpiceMix,5,2,Follicle,#ff7f0e,2
-CRC,SpiceMix,2,3,Granulocyte enriched,#2ca02c,930
-CRC,SpiceMix,0,4,Immune-infiltrated stroma,#d62728,469
-CRC,SpiceMix,3,5,Macrophage enriched,#9467bd,1245
-CRC,SpiceMix,1,6,Smooth muscle,#8c564b,132
-CRC,SpiceMix,6,7,T cell enriched,#e377c2,85
-CRC,SpiceMix,7,8,Tumor boundary,#7f7f7f,204
-CRC,SpiceMix,8,9,Vascularized smooth muscle,#bcbd22,24
-CRC,scVI,4,1,Bulk tumor,#1f77b4,1101
-CRC,scVI,0,2,Follicle,#ff7f0e,90
-CRC,scVI,2,3,Granulocyte enriched,#2ca02c,313
-CRC,scVI,6,4,Immune-infiltrated stroma,#d62728,290
-CRC,scVI,1,5,Macrophage enriched,#9467bd,178
-CRC,scVI,7,6,Smooth muscle,#8c564b,150
-CRC,scVI,8,7,T cell enriched,#e377c2,129
-CRC,scVI,5,8,Tumor boundary,#7f7f7f,899
-CRC,scVI,3,9,Vascularized smooth muscle,#bcbd22,220
+CRC,STAGATE+Harmony,7,3,Granulocyte enriched,#2ca02c,178
+CRC,STAGATE+Harmony,3,4,Immune-infiltrated stroma,#d62728,776
+CRC,STAGATE+Harmony,1,5,Macrophage enriched,#9467bd,431
+CRC,STAGATE+Harmony,8,6,Smooth muscle,#8c564b,115
+CRC,STAGATE+Harmony,2,7,T cell enriched,#e377c2,73
+CRC,STAGATE+Harmony,4,8,Tumor boundary,#7f7f7f,3
+CRC,STAGATE+Harmony,5,9,Vascularized smooth muscle,#bcbd22,348
+CRC,STARLING,4,1,Bulk tumor,#1f77b4,349
+CRC,STARLING,2,2,Follicle,#ff7f0e,49
+CRC,STARLING,7,3,Granulocyte enriched,#2ca02c,28
+CRC,STARLING,6,4,Immune-infiltrated stroma,#d62728,37
+CRC,STARLING,1,5,Macrophage enriched,#9467bd,293
+CRC,STARLING,8,6,Smooth muscle,#8c564b,34
+CRC,STARLING,0,7,T cell enriched,#e377c2,2440
+CRC,STARLING,5,8,Tumor boundary,#7f7f7f,21
+CRC,STARLING,3,9,Vascularized smooth muscle,#bcbd22,119
+CRC,SpiceMix,4,1,Bulk tumor,#1f77b4,239
+CRC,SpiceMix,3,2,Follicle,#ff7f0e,0
+CRC,SpiceMix,8,3,Granulocyte enriched,#2ca02c,233
+CRC,SpiceMix,1,4,Immune-infiltrated stroma,#d62728,1025
+CRC,SpiceMix,0,5,Macrophage enriched,#9467bd,227
+CRC,SpiceMix,2,6,Smooth muscle,#8c564b,135
+CRC,SpiceMix,6,7,T cell enriched,#e377c2,379
+CRC,SpiceMix,7,8,Tumor boundary,#7f7f7f,144
+CRC,SpiceMix,5,9,Vascularized smooth muscle,#bcbd22,988
+CRC,scVI,4,1,Bulk tumor,#1f77b4,1008
+CRC,scVI,0,2,Follicle,#ff7f0e,62
+CRC,scVI,3,3,Granulocyte enriched,#2ca02c,352
+CRC,scVI,2,4,Immune-infiltrated stroma,#d62728,117
+CRC,scVI,5,5,Macrophage enriched,#9467bd,225
+CRC,scVI,7,6,Smooth muscle,#8c564b,37
+CRC,scVI,8,7,T cell enriched,#e377c2,281
+CRC,scVI,1,8,Tumor boundary,#7f7f7f,919
+CRC,scVI,6,9,Vascularized smooth muscle,#bcbd22,369
 CosMx,CellCharter,3,1,Germinal Center,#2ca02c,4469
 CosMx,CellCharter,2,2,T cell Zone,#d62728,5104
 CosMx,CellCharter,1,3,B cell Zone,#1f77b4,8272
@@ -160,75 +160,75 @@ CosMx,scVI,0,1,Germinal Center,#2ca02c,4272
 CosMx,scVI,3,2,T cell Zone,#d62728,4130
 CosMx,scVI,2,3,B cell Zone,#1f77b4,7458
 CosMx,scVI,1,4,Medulla,#9467bd,3858
-MTG,CellCharter,2,1,L1,#1f77b4,549
-MTG,CellCharter,0,2,L2,#ff7f0e,950
-MTG,CellCharter,1,3,L3,#2ca02c,564
-MTG,CellCharter,5,4,L4,#d62728,247
-MTG,CellCharter,4,5,L5,#9467bd,489
-MTG,CellCharter,3,6,L6,#8c564b,654
-MTG,DECIPHER,5,1,L1,#1f77b4,318
-MTG,DECIPHER,3,2,L2,#ff7f0e,575
-MTG,DECIPHER,0,3,L3,#2ca02c,605
-MTG,DECIPHER,1,4,L4,#d62728,504
-MTG,DECIPHER,2,5,L5,#9467bd,796
-MTG,DECIPHER,4,6,L6,#8c564b,655
-MTG,GraphST,0,1,L1,#1f77b4,481
-MTG,GraphST,2,2,L2,#ff7f0e,465
-MTG,GraphST,1,3,L3,#2ca02c,776
-MTG,GraphST,5,4,L4,#d62728,644
-MTG,GraphST,4,5,L5,#9467bd,581
-MTG,GraphST,3,6,L6,#8c564b,506
-MTG,GraphST+Harmony,0,1,L1,#1f77b4,510
-MTG,GraphST+Harmony,4,2,L2,#ff7f0e,449
-MTG,GraphST+Harmony,3,3,L3,#2ca02c,725
-MTG,GraphST+Harmony,5,4,L4,#d62728,667
-MTG,GraphST+Harmony,1,5,L5,#9467bd,529
-MTG,GraphST+Harmony,2,6,L6,#8c564b,573
-MTG,Harmony,2,1,L1,#1f77b4,545
-MTG,Harmony,1,2,L2,#ff7f0e,1019
-MTG,Harmony,4,3,L3,#2ca02c,534
-MTG,Harmony,3,4,L4,#d62728,236
-MTG,Harmony,5,5,L5,#9467bd,454
-MTG,Harmony,0,6,L6,#8c564b,665
-MTG,NSF,3,1,L1,#1f77b4,213
-MTG,NSF,4,2,L2,#ff7f0e,123
-MTG,NSF,5,3,L3,#2ca02c,1772
-MTG,NSF,0,4,L4,#d62728,359
-MTG,NSF,2,5,L5,#9467bd,815
-MTG,NSF,1,6,L6,#8c564b,171
-MTG,NicheEnergy,3,1,L1,#1f77b4,242
-MTG,NicheEnergy,5,2,L2,#ff7f0e,590
-MTG,NicheEnergy,0,3,L3,#2ca02c,676
-MTG,NicheEnergy,4,4,L4,#d62728,591
-MTG,NicheEnergy,2,5,L5,#9467bd,1036
-MTG,NicheEnergy,1,6,L6,#8c564b,318
-MTG,SIMVI,4,1,L1,#1f77b4,298
-MTG,SIMVI,3,2,L2,#ff7f0e,631
-MTG,SIMVI,2,3,L3,#2ca02c,599
-MTG,SIMVI,0,4,L4,#d62728,541
-MTG,SIMVI,1,5,L5,#9467bd,972
-MTG,SIMVI,5,6,L6,#8c564b,412
-MTG,STAGATE,4,1,L1,#1f77b4,493
-MTG,STAGATE,1,2,L2,#ff7f0e,745
-MTG,STAGATE,3,3,L3,#2ca02c,834
-MTG,STAGATE,0,4,L4,#d62728,470
-MTG,STAGATE,5,5,L5,#9467bd,557
-MTG,STAGATE,2,6,L6,#8c564b,354
+MTG,CellCharter,3,1,L1,#1f77b4,766
+MTG,CellCharter,2,2,L2,#ff7f0e,568
+MTG,CellCharter,4,3,L3,#2ca02c,532
+MTG,CellCharter,5,4,L4,#d62728,428
+MTG,CellCharter,1,5,L5,#9467bd,494
+MTG,CellCharter,0,6,L6,#8c564b,665
+MTG,DECIPHER,4,1,L1,#1f77b4,558
+MTG,DECIPHER,0,2,L2,#ff7f0e,697
+MTG,DECIPHER,3,3,L3,#2ca02c,691
+MTG,DECIPHER,1,4,L4,#d62728,435
+MTG,DECIPHER,5,5,L5,#9467bd,569
+MTG,DECIPHER,2,6,L6,#8c564b,503
+MTG,GraphST,5,1,L1,#1f77b4,467
+MTG,GraphST,3,2,L2,#ff7f0e,463
+MTG,GraphST,2,3,L3,#2ca02c,777
+MTG,GraphST,1,4,L4,#d62728,649
+MTG,GraphST,0,5,L5,#9467bd,596
+MTG,GraphST,4,6,L6,#8c564b,501
+MTG,GraphST+Harmony,3,1,L1,#1f77b4,501
+MTG,GraphST+Harmony,4,2,L2,#ff7f0e,434
+MTG,GraphST+Harmony,5,3,L3,#2ca02c,728
+MTG,GraphST+Harmony,1,4,L4,#d62728,685
+MTG,GraphST+Harmony,0,5,L5,#9467bd,551
+MTG,GraphST+Harmony,2,6,L6,#8c564b,554
+MTG,Harmony,1,1,L1,#1f77b4,545
+MTG,Harmony,3,2,L2,#ff7f0e,1020
+MTG,Harmony,0,3,L3,#2ca02c,534
+MTG,Harmony,2,4,L4,#d62728,236
+MTG,Harmony,4,5,L5,#9467bd,453
+MTG,Harmony,5,6,L6,#8c564b,665
+MTG,NSF,3,1,L1,#1f77b4,182
+MTG,NSF,0,2,L2,#ff7f0e,753
+MTG,NSF,5,3,L3,#2ca02c,1328
+MTG,NSF,4,4,L4,#d62728,114
+MTG,NSF,2,5,L5,#9467bd,864
+MTG,NSF,1,6,L6,#8c564b,212
+MTG,NicheEnergy,0,1,L1,#1f77b4,235
+MTG,NicheEnergy,3,2,L2,#ff7f0e,678
+MTG,NicheEnergy,5,3,L3,#2ca02c,640
+MTG,NicheEnergy,2,4,L4,#d62728,548
+MTG,NicheEnergy,1,5,L5,#9467bd,1025
+MTG,NicheEnergy,4,6,L6,#8c564b,327
+MTG,SIMVI,3,1,L1,#1f77b4,393
+MTG,SIMVI,1,2,L2,#ff7f0e,708
+MTG,SIMVI,2,3,L3,#2ca02c,606
+MTG,SIMVI,4,4,L4,#d62728,463
+MTG,SIMVI,0,5,L5,#9467bd,895
+MTG,SIMVI,5,6,L6,#8c564b,388
+MTG,STAGATE,3,1,L1,#1f77b4,494
+MTG,STAGATE,0,2,L2,#ff7f0e,742
+MTG,STAGATE,4,3,L3,#2ca02c,821
+MTG,STAGATE,1,4,L4,#d62728,474
+MTG,STAGATE,2,5,L5,#9467bd,568
+MTG,STAGATE,5,6,L6,#8c564b,354
 MTG,STAGATE+Harmony,3,1,L1,#1f77b4,495
-MTG,STAGATE+Harmony,2,2,L2,#ff7f0e,739
-MTG,STAGATE+Harmony,0,3,L3,#2ca02c,832
-MTG,STAGATE+Harmony,5,4,L4,#d62728,473
-MTG,STAGATE+Harmony,4,5,L5,#9467bd,559
-MTG,STAGATE+Harmony,1,6,L6,#8c564b,355
-MTG,SpiceMix,2,1,L1,#1f77b4,547
-MTG,SpiceMix,0,2,L2,#ff7f0e,999
-MTG,SpiceMix,5,3,L3,#2ca02c,530
-MTG,SpiceMix,4,4,L4,#d62728,247
-MTG,SpiceMix,3,5,L5,#9467bd,476
-MTG,SpiceMix,1,6,L6,#8c564b,654
-MTG,scVI,1,1,L1,#1f77b4,549
-MTG,scVI,3,2,L2,#ff7f0e,951
-MTG,scVI,4,3,L3,#2ca02c,563
-MTG,scVI,5,4,L4,#d62728,247
-MTG,scVI,2,5,L5,#9467bd,487
-MTG,scVI,0,6,L6,#8c564b,656
+MTG,STAGATE+Harmony,0,2,L2,#ff7f0e,760
+MTG,STAGATE+Harmony,5,3,L3,#2ca02c,824
+MTG,STAGATE+Harmony,4,4,L4,#d62728,472
+MTG,STAGATE+Harmony,1,5,L5,#9467bd,545
+MTG,STAGATE+Harmony,2,6,L6,#8c564b,357
+MTG,SpiceMix,5,1,L1,#1f77b4,544
+MTG,SpiceMix,0,2,L2,#ff7f0e,1000
+MTG,SpiceMix,2,3,L3,#2ca02c,533
+MTG,SpiceMix,4,4,L4,#d62728,246
+MTG,SpiceMix,3,5,L5,#9467bd,478
+MTG,SpiceMix,1,6,L6,#8c564b,652
+MTG,scVI,5,1,L1,#1f77b4,547
+MTG,scVI,0,2,L2,#ff7f0e,954
+MTG,scVI,2,3,L3,#2ca02c,556
+MTG,scVI,4,4,L4,#d62728,252
+MTG,scVI,3,5,L5,#9467bd,487
+MTG,scVI,1,6,L6,#8c564b,657

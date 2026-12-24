@@ -34,8 +34,8 @@ def energy(data, section):
     return data['energy_xy'][mask], percentiles.mean(axis=0)
 
 
-def scores(data, raw):
-    use = data['evaluated']
+def scores(data, raw, mask=None):
+    use = data['evaluated'] if mask is None else (data['evaluated'] & mask)
     y, z = data['reference'][use], raw[use]
     return (adjusted_rand_score(y, z),
             normalized_mutual_info_score(y, z, average_method='arithmetic'))
@@ -109,7 +109,11 @@ def _key(data, dataset, main):
         by_name = mapping[mapping.dataset == dataset].drop_duplicates('matched_reference')
         lookup = by_name.set_index('matched_reference')['display_number']
         labels = [f'{lookup[label]}   {label}' for label in labels]
-    return [Patch(color=color, label=label) for color, label in zip(data['colors'], labels)]
+    pairs = list(zip(data['colors'], labels))
+    if not main and dataset in ('MTG', 'STG'):
+        present = set(np.unique(data['reference']).tolist())
+        pairs = [pairs[idx] for idx in range(len(pairs)) if idx in present]
+    return [Patch(color=color, label=label) for color, label in pairs]
 
 
 def matched_colors(data, dataset):
@@ -178,11 +182,10 @@ def partition(dataset, section, main=False):
             if main:
                 row = metrics.loc[method]
                 if cortical:
-                    ari, nmi = means[method]
                     np.testing.assert_equal((row.K, row.n_fit), (len(np.unique(d['reference'])), selected.sum()))
-                else:
-                    ari, nmi = scores(d, d['raw'][i])
-                np.testing.assert_equal((selected.sum(), d['evaluated'].sum()),
+                ari, nmi = scores(d, d['raw'][i], selected)
+                n_eval = int((selected & d['evaluated']).sum())
+                np.testing.assert_equal((selected.sum(), n_eval),
                                         (row.n_displayed, row.n_evaluated))
                 np.testing.assert_allclose([ari, nmi], [row.ARI, row.NMI], rtol=0, atol=1e-12)
                 ax.text(.5, -.045, f'{ari:.2f} / {nmi:.2f}', ha='center', transform=ax.transAxes)
@@ -190,11 +193,8 @@ def partition(dataset, section, main=False):
     if cortical:
         label += f"   ·   K = {len(np.unique(d['reference']))}"
     if main:
-        if cortical:
-            label += "   ·   Mean ARI / NMI over 10 runs"
-            label += f" ({selected.sum():,} cells)"
-        else:
-            label += f"   ·   ARI / NMI across {d['evaluated'].sum():,} cells"
+        n_eval = int((selected & d['evaluated']).sum())
+        label += f"   ·   ARI / NMI across {n_eval:,} cells"
     else:
         ax = axes.flat[len(methods) + 1]
         coords, values = energy(d, section)
@@ -203,8 +203,9 @@ def partition(dataset, section, main=False):
         cax = axes.flat[-1].inset_axes([.06, .48, .85, .08])
         fig.colorbar(points, cax=cax, orientation='horizontal', label='Energy', ticks=[0, .5, 1])
     if not dataset.startswith('WB'):
-        fig.legend(handles=_key(d, dataset, main), frameon=False, loc='lower center',
-                   ncol=3 if dataset == 'CRC' else len(colors), fontsize=10)
+        handles = _key(d, dataset, main)
+        fig.legend(handles=handles, frameon=False, loc='lower center',
+                   ncol=3 if dataset == 'CRC' else len(handles), fontsize=10)
     fig.suptitle(label, y=.98, fontsize=15)
     return fig
 
