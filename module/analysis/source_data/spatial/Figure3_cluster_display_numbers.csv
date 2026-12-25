@@ -136,10 +136,10 @@ CosMx,Harmony,3,1,Germinal Center,#2ca02c,4888
 CosMx,Harmony,1,2,T cell Zone,#d62728,4766
 CosMx,Harmony,0,3,B cell Zone,#1f77b4,8649
 CosMx,Harmony,2,4,Medulla,#9467bd,1415
-CosMx,NSF,3,1,Germinal Center,#2ca02c,269
-CosMx,NSF,2,2,T cell Zone,#d62728,763
-CosMx,NSF,0,3,B cell Zone,#1f77b4,17392
-CosMx,NSF,1,4,Medulla,#9467bd,1294
+CosMx,NSF,2,1,Germinal Center,#2ca02c,2364
+CosMx,NSF,1,2,T cell Zone,#d62728,4807
+CosMx,NSF,3,3,B cell Zone,#1f77b4,11529
+CosMx,NSF,0,4,Medulla,#9467bd,1018
 CosMx,NicheEnergy,0,1,Germinal Center,#2ca02c,1277
 CosMx,NicheEnergy,1,2,T cell Zone,#d62728,5747
 CosMx,NicheEnergy,2,3,B cell Zone,#1f77b4,10555

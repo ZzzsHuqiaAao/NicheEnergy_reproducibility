@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""NSF CosMx reruns on every original cell, with fixed historical HVG selection.
-
-Shared NSF math is imported read-only from the separate frozen October14 runner.
-Neither its code nor its queue/results are modified. z remains nonspatial and s
-remains spatial; the prespecified CosMx scorer uses z, without renaming arrays.
-"""
+"""Fit NSF on all 19,718 CosMx cells with fixed historical HVGs."""
 import argparse
 from datetime import datetime, timezone
 import importlib.util
@@ -25,7 +20,7 @@ LIBS = ROOT / 'envs/nsf_cuda11_libs/nvidia'
 PROTOCOL = dict(dataset='CosMx', n_cells=19718, epochs=1000, inducing=500,
                 likelihood='gau', L=16, T=8, batch_size=512, nugget=1e-4,
                 length_scale=.1, learning_rate=.001, shrinkage=.3,
-                S=3, maxtry=10, scoring_representation='z',
+                S=3, maxtry=10, scoring_representation={'CT': 'z', 'Niche': 's'},
                 z_semantics='nonspatial factor posterior draw',
                 s_semantics='spatial GP posterior draw')
 
@@ -170,7 +165,7 @@ def run(base, args):
                obs_names_sha256=base.sha(target/'obs_names.npy'), input=inp, protocol=PROTOCOL,
                source_hashes={str(p):base.sha(p) for parent in ('models','utils')
                               for p in (ROOT/'nsf-paper'/parent).glob('*.py')},
-               scoring_representation='z', scoring_n_cells=19718,
+               scoring_representation=PROTOCOL['scoring_representation'], scoring_n_cells=19718,
                output_name_policy='Do not rename z/s. z is nonspatial, s is spatial in this local implementation.',
                eligibility_note='Every valid run retained, no score selection and no automatic paper adoption')
     base.save_json(marker,rec)

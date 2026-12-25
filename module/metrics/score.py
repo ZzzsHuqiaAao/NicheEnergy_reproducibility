@@ -18,10 +18,7 @@ def resolve_routes(method, dataset, *, single=False, ct=None, niche=None, batch=
     """Resolve saved factors by scientific method, not by the supplied filename order."""
     if single:
         routes = dict(CT='embedding.npy', Niche='embedding.npy', Batch='embedding.npy')
-    elif method.casefold() == 'nsf':
-        factor = 'z.npy' if dataset == 'CosMx' else 's.npy'
-        routes = dict(CT=factor, Niche=factor, Batch=factor)
-    elif method in ('NicheEnergy', 'SIMVI', 'DECIPHER'):
+    elif method in ('NicheEnergy', 'SIMVI', 'DECIPHER') or method.casefold() == 'nsf':
         routes = dict(CT='z.npy', Niche='s.npy', Batch='z.npy')
     elif method in ('Harmony', 'scVI', 'GraphST', 'GraphST+Harmony', 'STAGATE', 'STAGATE+Harmony', 'CellCharter', 'SpiceMix', 'STARLING'):
         routes = dict(CT='embedding.npy', Niche='embedding.npy', Batch='embedding.npy')

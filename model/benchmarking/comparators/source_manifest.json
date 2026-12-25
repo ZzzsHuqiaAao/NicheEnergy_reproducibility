@@ -614,8 +614,8 @@
       "source": "scripts/benchmark_na_retrain/nsf_cosmx/run.py",
       "source_sha256": "f6fceb2bf073ba8f7a0fc24daeb3dcac8f0cd8a55248609ede8b3ff5bc9f60a8",
       "packaged": "benchmarking/comparators/historical_sources/scripts/benchmark_na_retrain/nsf_cosmx/run.py",
-      "packaged_sha256": "e7d4426adbe1d13e7f00ccdc9a28b6061621c960e533f9b2e633346c37e6b751",
-      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed synthetic zero-row check. Real zero rows retained."
+      "packaged_sha256": "fbdf335048a04f6f5d6f44f58654a42c97f0d35804679c134986dbf4dc8673a1",
+      "transform": "Machine-path placeholders where applicable; scientific code and copyright notices preserved. Removed synthetic zero-row check. Real zero rows retained. Updated the per-axis NSF scoring metadata."
     },
     {
       "source": "scripts/benchmark_na_retrain/spicemix/run.py",
@@ -635,8 +635,8 @@
       "source": "scripts/nsf_na_rerun/run.py",
       "source_sha256": "8007aa4ca9f77e0e8c71ad6f65a3f161dcb48c2cd26f3aaa4c752e320b48d3d7",
       "packaged": "benchmarking/comparators/historical_sources/scripts/nsf_na_rerun/run.py",
-      "packaged_sha256": "cd8d5250a29fbcb74eec45e24f321c08f7cf7013586164e171e6ef3ced50621f",
-      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved. Removed standalone synthetic two-step training check."
+      "packaged_sha256": "4be75cdde812c5bb33abee5cfeed9dea23c887eef3eab1f0e5bbe46700c19fa8",
+      "transform": "Machine-path placeholders; GPU CLI accepts any nonnegative index (default 0). Scientific parameters, preprocessing, training and output checks preserved. Removed standalone synthetic two-step training check. Copy verified observation IDs alongside z and s for scoring."
     },
     {
       "source": "results/benchmark_na_retrain/cellcharter/PROTOCOL.md",

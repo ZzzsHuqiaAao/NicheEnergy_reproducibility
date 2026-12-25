@@ -188,7 +188,8 @@ def partition(dataset, section, main=False):
                 np.testing.assert_equal((selected.sum(), n_eval),
                                         (row.n_displayed, row.n_evaluated))
                 np.testing.assert_allclose([ari, nmi], [row.ARI, row.NMI], rtol=0, atol=1e-12)
-                ax.text(.5, -.045, f'{ari:.2f} / {nmi:.2f}', ha='center', transform=ax.transAxes)
+                label_scores = f'{ari:.2f} / {nmi:.2f}'.replace('-0.00', '0.00')
+                ax.text(.5, -.045, label_scores, ha='center', transform=ax.transAxes)
         _scatter(ax, xy, colors[indices[selected]], size, invert=not (main and dataset == 'CRC'))
     if cortical:
         label += f"   ·   K = {len(np.unique(d['reference']))}"

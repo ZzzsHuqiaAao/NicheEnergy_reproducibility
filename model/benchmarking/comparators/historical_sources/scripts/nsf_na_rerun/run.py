@@ -232,6 +232,8 @@ def main():
     pre = OUT / 'input' / args.dataset
     inp = json.loads((pre / 'receipt.json').read_text())
     assert inp['prepared_sha256'] == sha(pre / 'training.npz')
+    assert inp['obs_names_sha256'] == sha(pre / 'obs_names.npy')
+    (target / 'obs_names.npy').write_bytes((pre / 'obs_names.npy').read_bytes())
     rec = dict(status='RUNNING', dataset=args.dataset, seed=args.seed, started_utc=now(),
         pid=os.getpid(), gpu_physical=args.gpu, input=inp, protocol=cfg,
         script_sha256=sha(__file__), seed_policy='Python + NumPy legacy + NSF sf.rng/cf.rng + TensorFlow all reset',
