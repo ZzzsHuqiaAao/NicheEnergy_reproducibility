@@ -123,7 +123,7 @@ def plot_interface_metrics(metrics):
     return fig
 
 
-def plot_energy(data):
+def plot_energy(data, *, label='Energy percentile'):
     fig, ax = plt.subplots(figsize=(8, 5.3))
     xy = data['energy_xy']
     scatter = ax.scatter(*xy.T, c=data['energy_percentile'], s=1.3, linewidths=0,
@@ -132,7 +132,7 @@ def plot_energy(data):
     ax.set_title('Dirichlet energy')
     colorbar = fig.colorbar(scatter, ax=ax, orientation='horizontal', shrink=.5, pad=.02,
                            fraction=.04, ticks=[0, .5, 1])
-    colorbar.set_label('Dirichlet energy')
+    colorbar.set_label(label)
     fig.subplots_adjust(left=.02, right=.98, top=.92, bottom=.13)
     return fig
 
@@ -145,7 +145,7 @@ def plot_regional_energy(summary):
     ax.bar([0, 1], values, color=['#197F83', '#DEAC56'], width=.6)
     ax.errorbar([0, 1], values, yerr=[values-low, high-values], fmt='none',
                 color='#30363B', capsize=4, linewidth=1.2)
-    ax.set(ylim=(0, 1), ylabel='Energy score', title='Invasive tumor cells')
+    ax.set(ylim=(0, 1), ylabel='Energy percentile', title='Invasive tumor cells')
     ax.set_xticks([0, 1], ['Interface\n(0–20 µm)', 'Core\n(50–100 µm)'])
     ax.spines[['top', 'right']].set_visible(False)
     ax.grid(axis='y', color='#E0E5E9', linewidth=.6)

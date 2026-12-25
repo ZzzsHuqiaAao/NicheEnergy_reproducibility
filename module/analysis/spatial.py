@@ -97,7 +97,7 @@ def main_energy():
     fig, ax = plt.subplots(figsize=(6.2, 4.2))
     points = _scatter(ax, xy, values, 9, cmap='magma', vmin=0, vmax=1)
     ax.set_title('Cell-wise energy · MTG replicate 3')
-    fig.colorbar(points, ax=ax, fraction=.035, pad=.04, label='Energy', ticks=[0, .5, 1])
+    fig.colorbar(points, ax=ax, fraction=.035, pad=.04, label='Energy percentile', ticks=[0, .5, 1])
     fig.tight_layout()
     return fig
 

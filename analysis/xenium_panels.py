@@ -24,7 +24,7 @@ def panels(data, summary):
 def complementary(section1):
     yield "a, b", x.scale_bar(x.plot_tumor_niches(section1), 2)
     yield "c, d", x.scale_bar(x.plot_interfaces(section1), 2)
-    yield "e", x.scale_bar(x.plot_energy(section1), 1)
+    yield "e", x.scale_bar(x.plot_energy(section1, label="Dirichlet energy"), 1)
     yield "f", x.plot_interface_metrics(x.interface_metrics(1))
 
 
