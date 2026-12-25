@@ -117,7 +117,7 @@ def _composition(canvas, data):
         for group, color in enumerate(GROUP_COLORS):
             values = data["fractions"].loc[data["y"] == group, label].sort_index() * 100
             _violin(ax, group, values, color, 101 + 2 * i + group, composition=True)
-        title = label.replace(" macrophages", "\nmacrophages")
+        title = label.replace("+", r"$^{+}$").replace(" macrophages", "\nmacrophages")
         ax.set_title(title[0].upper() + title[1:], fontsize=6.15, pad=4, linespacing=1.15)
         upper = [10, 5, 5, 25, 1.5][i]
         assert data["fractions"][label].max() * 100 <= upper

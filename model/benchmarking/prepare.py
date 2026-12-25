@@ -1,6 +1,6 @@
 """Verify original processed study inputs, reconstruct counts/annotations, and export a portable benchmark input.
 
-Usage: python -m model.benchmarking.prepare --dataset MTG --data-root /path/to/study_inputs --output /path/to/work/prepared
+Usage: python -m model.benchmarking.prepare --dataset MTG --data-root /path/to/inputs --output /path/to/work/prepared
 """
 from __future__ import annotations
 import argparse

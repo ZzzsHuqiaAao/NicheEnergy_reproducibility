@@ -248,43 +248,53 @@ def regional_summary():
 
 def umaps():
     with np.load(SOURCE / "section_umap.npz") as source:
-        data = dict(source)
-    if len(np.unique(data["batch"])) != 1:
-        raise ValueError("Expected one Xenium section")
-    palette = dict(zip(sorted(set(data["cell_type"])), plt.get_cmap("tab20").colors))
+        d = dict(source)
+    if not np.array_equal(d["obs_name"][d["section"] == 1], d["section1_obs_name"]):
+        raise ValueError("Section 1 cell order mismatch")
+
+    types = dict(zip(sorted(set(d["cell_type"])), plt.get_cmap("tab20").colors))
+    sections = {1: "#4477AA", 2: "#EE6677"}
     tumor = {"DCIS 1": "#009E73", "DCIS 2": "#E69F00",
              "Invasive carcinoma": "#0072B2", "Other cells": "#d3d3d3"}
-    names = {"B_cells": "B cells", "CD4+T": "CD4 T", "CD8+T": "CD8 T", "MØ": "Macrophage",
-             "Invasive carcinoma": "Invasive"}
-    panels = [("z", "cell_type", palette, "Intrinsic representation ($z$)", 3),
-              ("s", "tumour_class", tumor, "Niche representation ($s$)", 1)]
-    fig = plt.figure(figsize=(180 / 25.4, 111 / 25.4))
-    order = np.random.default_rng(20261101).permutation(len(data["obs_name"]))
+    names = {1: "Section 1", 2: "Section 2", "B_cells": "B cells", "CD4+T": "CD4 T",
+             "CD8+T": "CD8 T", "MØ": "Macrophage", "Invasive carcinoma": "Invasive"}
+    panels = [("z", "cell_type", types, "Cell type", 2),
+              ("z", "section", sections, "Section (batch)", 1),
+              ("section1_s", "section1_tumour_class", tumor, "Tumor subtype", 1)]
+    fig = plt.figure(figsize=(180 / 25.4, 98 / 25.4))
+    for left, right, title in [(2, 118, "Intrinsic representation ($z$)"),
+                               (122, 178, "Niche representation ($s$)")]:
+        fig.text((left + right) / 360, 93 / 98, title, ha="center", va="center", fontsize=8.5)
+        fig.add_artist(Line2D([left / 180, right / 180], [89 / 98] * 2,
+                              transform=fig.transFigure, linewidth=.6, color="#77818B"))
+    order = np.random.default_rng(20261101).permutation(len(d["z"]))
     for i, (state, key, colors, title, columns) in enumerate(panels):
-        left = 4 + 92 * i
-        ax = fig.add_axes([left / 180, 22 / 111, 80 / 180, 80 / 111])
-        xy, labels = data[state], data[key]
-        if set(labels) != set(colors) or xy.shape != (len(order), 2):
+        left = 2 + 60 * i
+        center = (left + 28) / 180
+        ax = fig.add_axes([left / 180, 25 / 98, 56 / 180, 56 / 98])
+        xy, labels = d[state], d[key]
+        if set(labels) != set(colors) or xy.shape != (len(labels), 2):
             raise ValueError(f"Invalid {key} annotations or coordinates")
-        codes = pd.Categorical(labels, categories=list(colors)).codes
         rows = order
-        if state == "s":
-            rows = order[np.argsort(labels[order] != "Other cells", kind="stable")]
+        if state == "section1_s":
+            rows = np.random.default_rng(20261101).permutation(len(labels))
+            rows = rows[np.argsort(labels[rows] != "Other cells", kind="stable")]
+        codes = pd.Categorical(labels, categories=list(colors)).codes
         rgb = np.array([to_rgb(c) for c in colors.values()])
-        ax.scatter(*xy[rows].T, c=rgb[codes[rows]], s=.29, linewidths=0,
-                   alpha=.82, rasterized=True)
+        ax.scatter(*xy[rows].T, c=rgb[codes[rows]], s=.11 if state == "z" else .15,
+                   linewidths=0, alpha=.82, rasterized=True)
         lo, hi = xy.min(axis=0), xy.max(axis=0)
         x, y = (lo + hi) / 2
         r = .525 * (hi - lo).max()
         ax.set(xlim=(x - r, x + r), ylim=(y - r, y + r), aspect="equal")
         ax.set_axis_off()
-        fig.text(left / 180, 105 / 111, "ab"[i], fontsize=11, weight="bold", va="center")
-        fig.text((left + 40) / 180, 105 / 111, title, fontsize=9, ha="center", va="center")
+        fig.text(left / 180, 85 / 98, "abc"[i], fontsize=10, weight="bold", va="center")
+        fig.text(center, 85 / 98, title, fontsize=8.5, ha="center", va="center")
         handles = [Line2D([], [], marker="o", color=c, markersize=4, markeredgewidth=0,
                           linestyle="", label=names.get(k, k)) for k, c in colors.items()]
-        fig.legend(handles=handles, loc="center", bbox_to_anchor=((left + 40) / 180, 11 / 111),
-                   frameon=False, ncol=columns, fontsize=7.5, handletextpad=.45,
-                   handlelength=.8, columnspacing=1.3, labelspacing=.42)
+        fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(center, 24 / 98),
+                   borderaxespad=0, borderpad=0, frameon=False, ncol=columns, fontsize=7.5,
+                   handletextpad=.45, handlelength=.8, columnspacing=1.1, labelspacing=.42)
     return fig
 
 

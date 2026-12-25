@@ -54,24 +54,35 @@ def ablation():
 def sensitivity(dataset):
     data = pd.read_csv(DATA / "sensitivity.csv")
     data = data.loc[data.dataset == dataset]
-    check_runs(data, "run_id", 23, {"MTG": 5, "STG": 3}[dataset])
+    n = {"MTG": 5, "STG": 3}[dataset]
+    check_runs(data, "run_id", 23, n)
     columns = data[["panel_column", "run_id", "label"]].drop_duplicates()
     shown = columns.sort_values("panel_column")
-    if len(columns) != 23 or shown.panel_column.tolist() != list(range(1, 24)):
+    if (shown.panel_column.tolist() != list(range(1, 23 + 1))
+            or shown.run_id.iloc[-1] != "canonical_full"):
         raise ValueError(f"{dataset}: inconsistent panel assignments")
     runs = data.groupby("run_id")
-    fig, axes = plt.subplots(3, 1, figsize=(10, 6), sharex=True, layout="constrained")
-    positions = np.arange(len(shown))
+    fig, axes = plt.subplots(3, 1, sharex=True, figsize=(7.1, 4.05))
+    fig.subplots_adjust(left=.115, right=.985, bottom=.325, top=.945, hspace=.28)
+    positions = np.arange(len(shown), dtype=float)
+    positions[-1] += .55
+    colors = plt.cm.viridis(np.linspace(.035, .95, len(shown)))
     for ax, letter, metric in zip(axes, "abc", AXES):
         scores = runs[metric].agg(["mean", "std"]).loc[shown.run_id]
-        ax.bar(positions, scores["mean"], yerr=scores["std"], width=.66,
-               color=plt.cm.viridis(np.linspace(.03, .95, len(shown))),
-               error_kw={"elinewidth": .85, "capsize": 2, "capthick": .85})
-        ax.axvline(len(shown)-1.5, color=".7", ls=":", lw=.75)
-        ax.set(xlim=(-.6, len(shown)-.4), ylim=(0, 1), yticks=[0, .5, 1],
+        ax.bar(positions, scores["mean"], yerr=scores["std"], width=.64,
+               color=colors, edgecolor="none",
+               error_kw={"elinewidth": .55, "capsize": 1.3, "capthick": .55, "ecolor": "#222222"})
+        ax.axvline(positions[-2:].mean(), color="#8c8c8c", lw=.55, ls=(0, (3, 3)))
+        ax.set(xlim=(-.65, positions[-1]+.65), ylim=(0, 1),
                ylabel=AXES[metric].replace(" ", "\n"))
-        ax.text(-.085, 1.04, letter, transform=ax.transAxes, fontsize=14, fontweight="bold")
-    axes[-1].set_xticks(positions, shown.label, rotation=90)
+        ax.set_yticks([0, .5, 1], ["0", "0.5", "1"])
+        ax.tick_params(axis="y", length=2.5, width=.5, labelsize=8)
+        ax.tick_params(axis="x", length=2.5, width=.5, labelsize=7.6)
+        for side in ["left", "bottom"]:
+            ax.spines[side].set_linewidth(.55)
+        ax.text(-.11, 1.01, letter, transform=ax.transAxes, fontsize=12,
+                fontweight="bold", va="bottom")
+    axes[-1].set_xticks(positions, shown.label, rotation=90, ha="center", va="top")
     return fig
 
 

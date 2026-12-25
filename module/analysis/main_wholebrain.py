@@ -58,5 +58,8 @@ def plot_thbs4(data):
     axes[2].spines[['top', 'right']].set_visible(False)
     for bar, value in zip(bars, values):
         axes[2].text(bar.get_x()+bar.get_width()/2, value+3, f'{value:.1f}%', ha='center')
-    fig.suptitle('Thbs4 in telencephalic astrocytes', y=.98)
-    fig.tight_layout(rect=(0, 0, 1, .93)); return fig
+    # Keep the panel positions independent of mathtext's extra line padding.
+    title = fig.suptitle(r'$\it{Thbs4}$ in telencephalic astrocytes', y=.98, parse_math=False)
+    fig.tight_layout(rect=(0, 0, 1, .93))
+    title.set_parse_math(True)
+    return fig
