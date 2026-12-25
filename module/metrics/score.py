@@ -19,7 +19,7 @@ def resolve_routes(method, dataset, *, single=False, ct=None, niche=None, batch=
     if single:
         routes = dict(CT='embedding.npy', Niche='embedding.npy', Batch='embedding.npy')
     elif method.casefold() == 'nsf':
-        factor = 'z.npy' if dataset == 'CosMx' else 's.npy'  # On the CosMx dataset, NSF returned NaNs for the spatial components.
+        factor = 'z.npy' if dataset == 'CosMx' else 's.npy'
         routes = dict(CT=factor, Niche=factor, Batch=factor)
     elif method in ('NicheEnergy', 'SIMVI', 'DECIPHER'):
         routes = dict(CT='z.npy', Niche='s.npy', Batch='z.npy')
