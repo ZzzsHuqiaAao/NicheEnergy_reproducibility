@@ -70,16 +70,37 @@ def plot_marker_profiles(data):
     means = np.array([expression[d['niche'] == n].mean(axis=0) for n in NICHES])
     fractions = np.array([(expression[d['niche'] == n] > 0).mean(axis=0) for n in NICHES])
     z = (means - means.mean(axis=0)) / np.maximum(means.std(axis=0), 1e-8)
-    fig, ax = plt.subplots(figsize=(6.1, 7.1))
-    for j, gene in enumerate(d['genes']):
-        ax.scatter(np.arange(4), np.repeat(j, 4), c=z[:, j], s=16 + 130 * fractions[:, j], cmap='RdBu_r', vmin=-2, vmax=2, edgecolors='none')
-    ax.set(xticks=range(4), xticklabels=[f'Niche {j+1}' for j in range(4)], yticks=range(len(d['genes'])), yticklabels=d['genes'], ylim=(len(d['genes'])-.5, -.5), xlim=(-.5, 3.5))
-    ax.grid(axis='y', color='#DDE3E9', linewidth=.4); ax.set_axisbelow(True)
+    # The standalone plot is twice the manuscript scale.
+    def dot_size(fraction):
+        return 4 * (4 + 29 * fraction)
+
+    fig = plt.figure(figsize=(3, 4.4))
+    ax = fig.add_axes([.35, .18, .352, .764])
+    dots = ax.scatter(*np.indices(z.shape), c=z, s=dot_size(fractions),
+                      cmap='RdBu_r', vmin=-2, vmax=2, edgecolors='none')
+    ax.set_xticks(range(4), [f'Niche {j+1}' for j in range(4)], rotation=65,
+                  ha='right', rotation_mode='anchor')
+    ax.set_yticks(range(len(d['genes'])), d['genes'])
+    ax.set(xlim=(-.55, 3.55), ylim=(len(d['genes'])-.45, -.55))
+    ax.grid(axis='y', color='#DDE3E9', linewidth=.5)
+    ax.set_axisbelow(True)
     ax.spines[['top', 'right']].set_visible(False)
-    fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(-2, 2), cmap='RdBu_r'), ax=ax, fraction=.04, pad=.05, label='Relative mean', ticks=[-2, 0, 2])
-    handles = [ax.scatter([], [], s=16+130*v, color='#999999', label=f'{int(100*v)}%') for v in [0, .5, 1]]
-    ax.legend(handles=handles, title='Detected cells', frameon=False, bbox_to_anchor=(1.15, -.07), ncol=3, fontsize=9)
-    fig.tight_layout(); return fig
+
+    color = ax.inset_axes([1.12, .47, .07, .5])
+    fig.colorbar(dots, cax=color, ticks=[-2, 0, 2], label='Relative mean')
+    key = ax.inset_axes([1.12, .045, .07, .34])
+    levels = np.array([10, 25, 50, 75])
+    key.scatter(np.zeros(4), range(4), s=dot_size(levels / 100),
+                color='0.42', edgecolors='none', clip_on=False)
+    key.set(xticks=[], ylim=(0, 3), ylabel='Detection (%)')
+    key.set_yticks(range(4), levels)
+    key.yaxis.tick_right()
+    key.yaxis.set_label_position('right')
+    key.spines[:].set_visible(False)
+    key.tick_params(axis='y', length=0, pad=5)
+    for legend in (color, key):
+        legend.yaxis.set_label_coords(6.6, .5)
+    return fig
 
 
 def plot_ifit2(data):
